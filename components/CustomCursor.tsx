@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [hovering, setHovering] = useState(false);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -16,52 +15,84 @@ export default function CustomCursor() {
     let my = -100;
     let rx = -100;
     let ry = -100;
+    let isHover = false;
+    let isPressed = false;
+    let isVisible = false;
     let rafId = 0;
 
-    const onMove = (e: MouseEvent) => {
+    const updateDot = () => {
+      if (!dotRef.current) return;
+      const scale = isPressed ? 0.75 : 1;
+      dotRef.current.style.opacity = isVisible ? "1" : "0";
+      dotRef.current.style.transform = `translate3d(${mx - 3.5}px, ${my - 3.5}px, 0) scale(${scale})`;
+    };
+
+    const onMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mx - 3.5}px, ${my - 3.5}px, 0)`;
+      if (!isVisible) {
+        rx = mx;
+        ry = my;
+        isVisible = true;
       }
+      const target = e.target as HTMLElement | null;
+      const interactive = Boolean(
+        target?.closest("a, button, [role='tab'], input, select"),
+      );
+      if (interactive !== isHover) {
+        isHover = interactive;
+        ringRef.current?.classList.toggle("cursor-ring-hover", isHover);
+      }
+      updateDot();
     };
 
-    const onOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("a, button, [role='tab'], input, select")) {
-        setHovering(true);
-      }
+    const onDown = () => {
+      isPressed = true;
+      ringRef.current?.classList.add("cursor-ring-pressed");
+      updateDot();
     };
 
-    const onOut = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("a, button, [role='tab'], input, select")) {
-        setHovering(false);
-      }
+    const onUp = () => {
+      isPressed = false;
+      ringRef.current?.classList.remove("cursor-ring-pressed");
+      updateDot();
+    };
+
+    const onLeave = () => {
+      isVisible = false;
+      if (dotRef.current) dotRef.current.style.opacity = "0";
+      if (ringRef.current) ringRef.current.style.opacity = "0";
     };
 
     const loop = () => {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
+      rx += (mx - rx) * 0.65;
+      ry += (my - ry) * 0.65;
+      if (Math.abs(mx - rx) < 0.5) rx = mx;
+      if (Math.abs(my - ry) < 0.5) ry = my;
+
       if (ringRef.current) {
-        const half = hovering ? 24 : 16;
-        ringRef.current.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0)`;
+        const half = isHover ? 22 : 15;
+        const scale = isPressed ? 0.85 : 1;
+        ringRef.current.style.opacity = isVisible ? "1" : "0";
+        ringRef.current.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0) scale(${scale})`;
       }
       rafId = requestAnimationFrame(loop);
     };
 
-    window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseover", onOver);
-    document.addEventListener("mouseout", onOut);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
     rafId = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onOver);
-      document.removeEventListener("mouseout", onOut);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      document.removeEventListener("mouseleave", onLeave);
     };
-  }, [hovering]);
+  }, []);
 
   if (!enabled) return null;
 
@@ -70,16 +101,12 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="fixed top-0 left-0 w-[7px] h-[7px] rounded-full bg-primary pointer-events-none z-[9999] transition-transform duration-75"
+        className="fixed top-0 left-0 w-[7px] h-[7px] rounded-full bg-primary pointer-events-none z-[9999] opacity-0 will-change-transform"
       />
       <div
         ref={ringRef}
         aria-hidden="true"
-        className={`fixed top-0 left-0 rounded-full border-[1.5px] border-primary pointer-events-none z-[9998] transition-[width,height,background-color,box-shadow] duration-200 ease-out ${
-          hovering
-            ? "w-12 h-12 bg-primary/15 shadow-[0_0_20px_-4px_var(--brand-glow)]"
-            : "w-8 h-8 bg-transparent"
-        }`}
+        className="fixed top-0 left-0 w-[30px] h-[30px] rounded-full border-[1.5px] border-primary bg-transparent pointer-events-none z-[9998] opacity-0 transition-[width,height,background-color,box-shadow] duration-100 ease-out [&.cursor-ring-hover]:w-[44px] [&.cursor-ring-hover]:h-[44px] [&.cursor-ring-hover]:bg-primary/15 [&.cursor-ring-hover]:shadow-[0_0_20px_-4px_var(--brand-glow)] will-change-transform"
       />
     </>
   );

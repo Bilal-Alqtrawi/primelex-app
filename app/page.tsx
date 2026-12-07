@@ -21,8 +21,8 @@ export default function Page() {
       <main className="flex-1">
         <Hero onOpenConsult={() => setConsultOpen(true)} />
         <Practice onOpenConsult={() => setConsultOpen(true)} />
-        <WhyPrimeLex />
-        <Clients />
+        {/* <WhyPrimeLex />
+        <Clients /> */}
       </main>
       <Footer onOpenConsult={() => setConsultOpen(true)} />
       <ThemeSwitcher />
