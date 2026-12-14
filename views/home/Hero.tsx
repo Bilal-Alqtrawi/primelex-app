@@ -22,7 +22,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] rounded-full bg-primary/15 blur-[130px]" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] rounded-full ambient-light" />
         <Logo className="absolute top-12 left-1/2 -translate-x-1/2 size-[34rem] opacity-[0.035] animate-logo-aura" />
       </div>
 
@@ -34,9 +34,9 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight leading-[1.1] max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight leading-[1.1] rtl:leading-[1.4] text-balance max-w-4xl mx-auto">
             {t.hero.titleTop} <br className="hidden sm:inline" />
-            <span className="italic font-normal text-primary">
+            <span className="italic rtl:not-italic rtl:block font-normal text-primary">
               {t.hero.titleAccent}
             </span>
           </h1>
@@ -80,7 +80,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
                     item.accent ? "text-primary" : "text-foreground"
                   }`}
                 >
-                  {item.value}
+                  <bdi dir="auto">{item.value}</bdi>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{item.sub}</p>
               </div>

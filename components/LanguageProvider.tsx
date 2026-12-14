@@ -3,49 +3,31 @@
 import {
   createContext,
   useContext,
-  useEffect,
-  useState,
   type ReactNode,
 } from "react";
 import { DICTIONARY, type Lang } from "@/lib/i18n";
 
 interface LanguageContextValue {
   lang: Lang;
+  home: string;
   t: (typeof DICTIONARY)[Lang];
   toggleLang: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en");
-
-  const applyDir = (next: Lang) => {
-    document.documentElement.lang = next;
-    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-  };
-
-  useEffect(() => {
-    try {
-      const saved = (localStorage.getItem("primelex-lang") as Lang) || "en";
-      setLang(saved);
-      applyDir(saved);
-    } catch {
-      applyDir("en");
-    }
-  }, []);
-
+export function LanguageProvider({ children, lang }: { children: ReactNode; lang: Lang }) {
+  const home = lang === "ar" ? "/ar" : "/";
   const toggleLang = () => {
-    const next: Lang = lang === "en" ? "ar" : "en";
-    setLang(next);
-    applyDir(next);
-    try {
-      localStorage.setItem("primelex-lang", next);
-    } catch {}
+    const url = new URL(location.href);
+    url.pathname = lang === "en"
+      ? "/ar" + (url.pathname === "/" ? "" : url.pathname)
+      : url.pathname.slice(3) || "/";
+    location.assign(url);
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, t: DICTIONARY[lang], toggleLang }}>
+    <LanguageContext.Provider value={{ lang, home, t: DICTIONARY[lang], toggleLang }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -1,3 +1,8 @@
+## Project context
+
+Read `INIT.md` first: it maps the whole codebase (structure, stack, i18n, design
+tokens, known gaps) so you don't need to re-scan files. Keep it updated.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

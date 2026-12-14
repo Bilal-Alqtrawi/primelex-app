@@ -12,12 +12,12 @@ interface SiteHeaderProps {
 
 export default function Header({ onOpenConsult }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { lang, t, toggleLang } = useLang();
+  const { home, lang, t, toggleLang } = useLang();
 
   return (
     <header className="sticky top-4 z-40 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto nash-pill-nav rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-        <Link href="#hero" className="flex items-center gap-2.5 shrink-0">
+        <Link href={home + "#hero"} className="flex items-center gap-2.5 shrink-0">
           <Logo className="size-8" />
           <span className="font-semibold tracking-tight text-base">
             Prime<span className="text-primary">Lex</span>
@@ -25,13 +25,13 @@ export default function Header({ onOpenConsult }: SiteHeaderProps) {
         </Link>
 
         <nav
-          aria-label="Primary Navigation"
+          aria-label={lang === "ar" ? "القائمة الرئيسية" : "Primary navigation"}
           className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground"
         >
           {t.nav.map((item) => (
             <Link
               key={item.label}
-              href={item.href}
+              href={home + item.href}
               className="hover:text-foreground transition-colors"
             >
               {item.label}
@@ -43,7 +43,7 @@ export default function Header({ onOpenConsult }: SiteHeaderProps) {
           <button
             type="button"
             onClick={toggleLang}
-            aria-label="Toggle language"
+            aria-label={lang === "ar" ? "English" : "العربية"}
             className="font-mono text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground transition-colors"
           >
             {lang === "en" ? "AR" : "EN"}
@@ -78,7 +78,7 @@ export default function Header({ onOpenConsult }: SiteHeaderProps) {
           {t.nav.map((item) => (
             <Link
               key={item.label}
-              href={item.href}
+              href={home + item.href}
               onClick={() => setMobileOpen(false)}
               className="block px-3 py-2 rounded-lg text-sm hover:bg-white/5"
             >

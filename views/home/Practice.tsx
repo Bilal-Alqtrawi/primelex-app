@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   Building2,
@@ -26,7 +26,7 @@ const ICONS = {
 } as const;
 
 export default function Practice({ onOpenConsult }: PracticeProps) {
-  const { t } = useLang();
+  const { home, t } = useLang();
   const [activeKey, setActiveKey] = useState<PillarKey>("ip");
   const active = t.practice.pillars[activeKey];
   const ActiveIcon = ICONS[activeKey];
@@ -38,7 +38,7 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[44rem] h-[24rem] rounded-full bg-primary/10 blur-[130px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[44rem] h-[24rem] rounded-full ambient-light"
       />
 
       <div className="max-w-6xl mx-auto relative">
@@ -78,14 +78,7 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
                       }`}
                     >
                       {selected && (
-                        <motion.span
-                          layoutId="activePracticeTab"
-                          transition={{
-                            type: "spring",
-                            stiffness: 360,
-                            damping: 30,
-                          }}
-                          className="absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--brand-glow)]"
+                        <span className="absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--brand-glow)]"
                         />
                       )}
                       <span className="relative z-10">
@@ -101,14 +94,9 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
               </span>
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
+              <div
                 key={activeKey}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
+                className="animate-panel p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
               >
                 <div className="lg:col-span-5">
                   <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary mb-5">
@@ -121,7 +109,7 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
                     {active.desc}
                   </p>
 
-                  <div className="mt-7 flex items-center gap-4">
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
                     <button
                       type="button"
                       onClick={onOpenConsult}
@@ -130,27 +118,29 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
                       <span>{t.practice.cta}</span>
                       <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
                     </button>
+                    {activeKey === "construction" && (
+                      <Link href={(home === "/" ? "" : home) + "/services/real-estate-registry"} className="text-primary text-sm font-semibold hover:underline">
+                        {t.registry.title} <ArrowRight className="inline size-4 rtl:rotate-180" />
+                      </Link>
+                    )}
                   </div>
                 </div>
 
                 <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
-                  {active.items.map((deliv, i) => (
-                    <motion.div
+                  {active.items.map((deliv) => (
+                    <div
                       key={deliv.title}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: i * 0.05 }}
                       className="p-4 sm:p-5 rounded-2xl border border-border bg-white/[0.02] nash-surface-hover"
                     >
                       <p className="font-semibold text-sm">{deliv.title}</p>
                       <p className="text-xs mt-1.5 text-muted-foreground leading-relaxed">
                         {deliv.sub}
                       </p>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+
           </div>
         </Reveal>
       </div>

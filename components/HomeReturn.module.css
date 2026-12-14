@@ -1,0 +1,56 @@
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  place-items: center;
+  background: var(--background);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(var(--brand-glow), transparent 70%);
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-top-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play {
+    display: grid;
+    animation: revealHome 500ms ease-out forwards;
+  }
+  .play .mark {
+    position: relative;
+    animation: settle 460ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .play .mark::before {
+    animation: sweep 500ms ease-out both;
+  }
+}
+
+@keyframes revealHome {
+  0%, 36% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes settle {
+  from { transform: scale(.75) rotate(-45deg); }
+  to { transform: scale(1) rotate(0); }
+}
+
+@keyframes sweep {
+  from { transform: rotate(-120deg) scale(.85); }
+  to { transform: rotate(120deg) scale(1.1); }
+}

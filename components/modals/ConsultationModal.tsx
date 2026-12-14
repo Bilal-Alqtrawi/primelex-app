@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 
 interface ConsultationModalProps {
+  registrySubject?: string;
   open: boolean;
   onClose: () => void;
 }
@@ -12,6 +13,7 @@ interface ConsultationModalProps {
 export default function ConsultationModal({
   open,
   onClose,
+  registrySubject,
 }: ConsultationModalProps) {
   const [submitted, setSubmitted] = useState(false);
   const { t } = useLang();
@@ -40,13 +42,20 @@ export default function ConsultationModal({
 
         <p className="nash-eyebrow">{t.modal.eyebrow}</p>
         <h3 id="modalTitle" className="mt-1.5 text-xl font-semibold">
-          {t.modal.title}
+          {registrySubject ? t.registry.title : t.modal.title}
         </h3>
 
         <form
           className="mt-5 space-y-3.5"
           onSubmit={(e) => {
             e.preventDefault();
+            if (registrySubject) {
+              const form = new FormData(e.currentTarget);
+              const service = e.currentTarget.querySelector("select")?.selectedOptions[0].text ?? registrySubject;
+              const body = [form.get("name"), form.get("email"), service].join("\n");
+              window.location.href = `mailto:advisory@primelexlawyers.com?subject=${encodeURIComponent(service)}&body=${encodeURIComponent(body)}`;
+              return;
+            }
             setSubmitted(true);
           }}
         >
@@ -59,6 +68,7 @@ export default function ConsultationModal({
             </label>
             <input
               id="clientName"
+              name="name"
               type="text"
               required
               placeholder={t.modal.namePlaceholder}
@@ -75,6 +85,7 @@ export default function ConsultationModal({
             </label>
             <input
               id="clientEmail"
+              name="email"
               type="email"
               required
               placeholder="name@company.com"
@@ -90,9 +101,11 @@ export default function ConsultationModal({
               {t.modal.practiceLabel}
             </label>
             <select
+              defaultValue={registrySubject ? "registry" : "ip"}
               id="practiceSelect"
               className="w-full px-3.5 py-2.5 rounded-xl border border-border bg-card text-foreground text-sm outline-none focus:border-primary"
             >
+              {registrySubject && <option value="registry">{registrySubject}</option>}
               <option value="ip">{t.practice.pillars.ip.title}</option>
               <option value="construction">
                 {t.practice.pillars.construction.title}
@@ -105,7 +118,7 @@ export default function ConsultationModal({
             type="submit"
             className="w-full mt-2 py-2.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground transition-transform active:scale-95"
           >
-            {t.modal.submit}
+            {registrySubject ? t.registry.email : t.modal.submit}
           </button>
         </form>
 

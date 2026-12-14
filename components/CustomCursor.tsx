@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    setEnabled(true);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.hardwareConcurrency <= 4) return;
+    const root = dotRef.current?.parentElement;
+    root?.classList.add("custom-pointer");
 
     let mx = -100;
     let my = -100;
@@ -43,19 +44,19 @@ export default function CustomCursor() {
         isHover = interactive;
         ringRef.current?.classList.toggle("cursor-ring-hover", isHover);
       }
-      updateDot();
+      if (!rafId) rafId = requestAnimationFrame(loop);
     };
 
     const onDown = () => {
       isPressed = true;
       ringRef.current?.classList.add("cursor-ring-pressed");
-      updateDot();
+      if (!rafId) rafId = requestAnimationFrame(loop);
     };
 
     const onUp = () => {
       isPressed = false;
       ringRef.current?.classList.remove("cursor-ring-pressed");
-      updateDot();
+      if (!rafId) rafId = requestAnimationFrame(loop);
     };
 
     const onLeave = () => {
@@ -64,7 +65,8 @@ export default function CustomCursor() {
       if (ringRef.current) ringRef.current.style.opacity = "0";
     };
 
-    const loop = () => {
+    function loop() {
+      updateDot();
       rx += (mx - rx) * 0.65;
       ry += (my - ry) * 0.65;
       if (Math.abs(mx - rx) < 0.5) rx = mx;
@@ -76,16 +78,16 @@ export default function CustomCursor() {
         ringRef.current.style.opacity = isVisible ? "1" : "0";
         ringRef.current.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0) scale(${scale})`;
       }
-      rafId = requestAnimationFrame(loop);
+      rafId = isVisible && (rx !== mx || ry !== my) ? requestAnimationFrame(loop) : 0;
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.addEventListener("mouseleave", onLeave);
-    rafId = requestAnimationFrame(loop);
 
     return () => {
+      root?.classList.remove("custom-pointer");
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
@@ -94,7 +96,7 @@ export default function CustomCursor() {
     };
   }, []);
 
-  if (!enabled) return null;
+
 
   return (
     <>

@@ -1,67 +1,67 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
+import { useLang } from "./LanguageProvider";
 import { Contrast, Moon, Sun } from "lucide-react";
 
 type ThemeMode = "system" | "light" | "dark";
 
+const key = "primelex-theme";
+let temporary: ThemeMode | undefined;
+
+function readTheme(): ThemeMode {
+  if (temporary) return temporary;
+  try {
+    const mode = localStorage.getItem(key);
+    if (mode === "light" || mode === "system") return mode;
+  } catch {}
+  return "dark";
+}
+
+function subscribe(update: () => void) {
+  window.addEventListener("storage", update);
+  window.addEventListener(key, update);
+  return () => {
+    window.removeEventListener("storage", update);
+    window.removeEventListener(key, update);
+  };
+}
+
+function handleSelect(mode: ThemeMode) {
+  try {
+    localStorage.setItem(key, mode);
+    temporary = undefined;
+  } catch {
+    temporary = mode;
+  }
+  window.dispatchEvent(new Event(key));
+}
+
 export default function ThemeSwitcher() {
-  const [mode, setMode] = useState<ThemeMode>("dark");
+  const ar = useLang().lang === "ar";
+  const mode = useSyncExternalStore(subscribe, readTheme, () => "dark");
 
-  const applyTheme = (nextMode: ThemeMode) => {
-    const root = document.documentElement;
-    if (nextMode === "light") {
-      root.classList.add("light");
-    } else if (nextMode === "dark") {
-      root.classList.remove("light");
-    } else {
-      const prefersLight = window.matchMedia(
-        "(prefers-color-scheme: light)",
-      ).matches;
-      root.classList.toggle("light", prefersLight);
-    }
-  };
-
-  useEffect(() => {
-    try {
-      const saved =
-        (localStorage.getItem("primelex-theme") as ThemeMode) || "dark";
-      setMode(saved);
-      applyTheme(saved);
-    } catch {
-      applyTheme("dark");
-    }
-
-    const media = window.matchMedia("(prefers-color-scheme: light)");
-    const onSystemChange = () => {
-      try {
-        const current = localStorage.getItem("primelex-theme") as ThemeMode;
-        if (current === "system") applyTheme("system");
-      } catch {}
-    };
-
-    media.addEventListener("change", onSystemChange);
-    return () => media.removeEventListener("change", onSystemChange);
-  }, []);
-
-  const handleSelect = (nextMode: ThemeMode) => {
-    setMode(nextMode);
-    applyTheme(nextMode);
-    try {
-      localStorage.setItem("primelex-theme", nextMode);
-    } catch {}
-  };
+  useLayoutEffect(() => {
+    const media = matchMedia("(prefers-color-scheme: light)");
+    const apply = () => document.documentElement.classList.toggle(
+      "light", mode === "light" || (mode === "system" && media.matches)
+    );
+    apply();
+    if (mode !== "system") return;
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [mode]);
 
   const options: { id: ThemeMode; label: string; Icon: typeof Contrast }[] = [
-    { id: "system", label: "System theme", Icon: Contrast },
-    { id: "light", label: "Light theme", Icon: Sun },
-    { id: "dark", label: "Dark theme", Icon: Moon },
+    { id: "system", label: ar ? "حسب الجهاز" : "System theme", Icon: Contrast },
+    { id: "light", label: ar ? "فاتح" : "Light theme", Icon: Sun },
+    { id: "dark", label: ar ? "داكن" : "Dark theme", Icon: Moon },
   ];
 
   return (
     <div
       role="group"
-      aria-label="Theme switcher"
+      aria-label={ar ? "المظهر" : "Theme switcher"}
       className="fixed bottom-5 right-5 z-40 nash-pill-nav p-1 flex items-center gap-0.5 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
     >
       {options.map(({ id, label, Icon }) => {

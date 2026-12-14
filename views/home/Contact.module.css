@@ -1,0 +1,83 @@
+.contact {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+  background:
+    radial-gradient(ellipse 48% 62% at 72% 48%, color-mix(in srgb, var(--primary) 10%, transparent), transparent),
+    linear-gradient(transparent, color-mix(in srgb, var(--primary) 4%, transparent));
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(var(--grid-dot) 1px, transparent 1px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(transparent, black 40%, transparent);
+}
+.contact::selection { background: var(--brand-glow); }
+.contact summary::-webkit-details-marker { display: none; }
+.contact details[open] summary svg:last-child { transform: rotate(180deg); }
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-weight: 500;
+}
+.row > svg {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: .75rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 9%, var(--background));
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  color: var(--primary);
+}
+.row span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: .8rem;
+  margin-bottom: .15rem;
+}
+.row a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.form {
+  min-width: 0;
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 5%, var(--card)), var(--card) 40%);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  box-shadow: 0 24px 56px -28px rgb(0 0 0 / 26%);
+}
+.form::before {
+  content: "";
+  position: absolute;
+  inset: -1px 10% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+.form label { min-width: 0; font-size: .875rem; font-weight: 500; }
+.form small { color: var(--muted-foreground); }
+.form :is(input, select, textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin-top: .45rem;
+  padding: .7rem .8rem;
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: .8rem;
+  border: 1px solid var(--input);
+  background: var(--background);
+  color: var(--foreground);
+}
+.form :is(input, select, textarea, button) { scroll-margin-block: 6rem; }
+.form textarea { resize: vertical; min-height: 6rem; }
+.form :is(input, select, textarea):focus {
+  outline: 2px solid var(--brand-glow);
+  border-color: var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .form button { transition: transform .2s, box-shadow .2s; }
+  .form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -6px var(--brand-glow); }
+}

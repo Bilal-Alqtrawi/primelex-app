@@ -14,7 +14,7 @@ export default function WhyPrimeLex() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-0 w-[32rem] h-[20rem] rounded-full bg-primary/10 blur-[130px]"
+        className="pointer-events-none absolute top-24 right-0 w-[32rem] h-[20rem] rounded-full ambient-light"
       />
 
       <div className="max-w-6xl mx-auto relative">

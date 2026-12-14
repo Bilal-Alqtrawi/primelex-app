@@ -1,71 +1,51 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/ui/Reveal";
 import { useLang } from "@/components/LanguageProvider";
 
-interface SiteFooterProps {
-  onOpenConsult: () => void;
+function FooterColumn({ registry, delay, children }: {
+  registry?: boolean;
+  delay: number;
+  children: ReactNode;
+}) {
+  return registry ? <div>{children}</div> : <Reveal delay={delay}>{children}</Reveal>;
 }
 
-export default function Footer({ onOpenConsult }: SiteFooterProps) {
-  const { t } = useLang();
+interface SiteFooterProps {
+  registry?: boolean;
+}
+
+export default function Footer({ registry }: SiteFooterProps) {
+  const { home, t } = useLang();
+  const brand = (
+    <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
+      <Logo className="size-8" />
+      <span className="font-semibold tracking-tight text-lg">
+        Prime<span className="text-primary">Lex</span>
+      </span>
+    </div>
+  );
 
   return (
     <div id="footer" className="relative">
-      {/* 1. Pre-Footer Atmospheric CTA Band (Nash.ai style) */}
-      <section className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.05] to-primary/[0.08]"
-        />
-        <div className="max-w-5xl mx-auto relative">
-          <Reveal variant="scale">
-            <div className="nash-cta-mesh rounded-[28px] px-6 py-16 sm:py-20 text-center relative overflow-hidden">
-              <Logo className="pointer-events-none absolute -right-12 -bottom-12 size-64 opacity-[0.06] animate-logo-aura" />
-
-              <p className="nash-eyebrow mb-4">{t.footer.eyebrow}</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight max-w-2xl mx-auto leading-[1.12]">
-                {t.footer.ctaTitle}
-              </h2>
-
-              <div className="mt-8 flex justify-center">
-                <button
-                  type="button"
-                  onClick={onOpenConsult}
-                  className="nash-orbit-btn inline-flex active:scale-95"
-                >
-                  <span className="nash-orbit-btn-inner px-7 py-3 text-sm font-semibold">
-                    {t.footer.ctaBtn}
-                  </span>
-                </button>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 2. Contrasting Footer Band (Matches image_abad25.jpg) */}
-      <footer className="nash-footer-bg pt-14 pb-10 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <Reveal>
-            <div className="mb-10 flex items-center gap-2.5">
-              <Logo className="size-8" />
-              <span className="font-semibold tracking-tight text-lg">
-                Prime<span className="text-primary">Lex</span>
-              </span>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-border text-sm">
-            <Reveal delay={40}>
-              <p className="text-xs leading-relaxed text-muted-foreground max-w-xs">
+      <footer className={registry ? "text-foreground pb-24" : "nash-footer-bg pt-14 pb-10 px-4 sm:px-6"}>
+        <div className={`max-w-6xl mx-auto ${registry ? "px-4 sm:px-6" : ""}`}>
+          {!registry && <Reveal>{brand}</Reveal>}
+          <div className={registry
+            ? "grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_.7fr_1fr] text-sm leading-relaxed [&_ul]:text-sm [&_.font-mono]:text-primary [&_.font-mono]:font-semibold"
+            : "grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-border text-sm"
+          }>
+            <FooterColumn registry={registry} delay={40}>
+              {registry && <Link href={home}>{brand}</Link>}
+              <p className={`leading-relaxed text-muted-foreground max-w-xs ${registry ? "text-sm" : "text-xs"}`}>
                 {t.footer.about}
               </p>
-            </Reveal>
+            </FooterColumn>
 
-            <Reveal delay={90}>
+            <FooterColumn registry={registry} delay={90}>
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider mb-3 text-foreground/80">
                   {t.footer.colPractice}
@@ -73,7 +53,7 @@ export default function Footer({ onOpenConsult }: SiteFooterProps) {
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   <li>
                     <Link
-                      href="#practice-os"
+                      href={home + "#practice-os"}
                       className="hover:text-foreground transition-colors"
                     >
                       {t.practice.pillars.ip.tab}
@@ -81,7 +61,7 @@ export default function Footer({ onOpenConsult }: SiteFooterProps) {
                   </li>
                   <li>
                     <Link
-                      href="#practice-os"
+                      href={home + "#practice-os"}
                       className="hover:text-foreground transition-colors"
                     >
                       {t.practice.pillars.construction.tab}
@@ -89,17 +69,22 @@ export default function Footer({ onOpenConsult }: SiteFooterProps) {
                   </li>
                   <li>
                     <Link
-                      href="#practice-os"
+                      href={home + "#practice-os"}
                       className="hover:text-foreground transition-colors"
                     >
                       {t.practice.pillars.entry.tab}
                     </Link>
                   </li>
+                  <li>
+                    <Link href={(home === "/" ? "" : home) + "/services/real-estate-registry"} className="hover:text-foreground">
+                      {t.registry.title}
+                    </Link>
+                  </li>
                 </ul>
               </div>
-            </Reveal>
+            </FooterColumn>
 
-            <Reveal delay={140}>
+            <FooterColumn registry={registry} delay={140}>
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider mb-3 text-foreground/80">
                   {t.footer.colFirm}
@@ -107,7 +92,7 @@ export default function Footer({ onOpenConsult }: SiteFooterProps) {
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   <li>
                     <Link
-                      href="#practice-os"
+                      href={home + "#practice-os"}
                       className="hover:text-foreground transition-colors"
                     >
                       {t.nav[0].label}
@@ -115,41 +100,37 @@ export default function Footer({ onOpenConsult }: SiteFooterProps) {
                   </li>
                   <li>
                     <Link
-                      href="#practice-os"
+                      href={home + "#why-primelex"}
                       className="hover:text-foreground transition-colors"
                     >
-                      {t.nav[1].label}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="#why-primelex"
-                      className="hover:text-foreground transition-colors"
-                    >
-                      {t.nav[3].label}
+                      {t.nav[2].label}
                     </Link>
                   </li>
                 </ul>
               </div>
-            </Reveal>
+            </FooterColumn>
 
-            <Reveal delay={190}>
+            <FooterColumn registry={registry} delay={190}>
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider mb-3 text-foreground/80">
                   {t.footer.colContact}
                 </p>
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   <li>{t.footer.address}</li>
-                  <li>advisory@primelexlawyers.com</li>
+                  {registry ? <li className="wrap-anywhere">
+                    <a href="mailto:advisory@primelexlawyers.com" className="hover:text-primary" dir="ltr">
+                      advisory@primelexlawyers.com
+                    </a>
+                  </li> : <li className="wrap-anywhere"><a href="mailto:info@primelexlawyers.com" dir="ltr">info@primelexlawyers.com</a></li>}
                   <li>{t.footer.hours}</li>
                 </ul>
               </div>
-            </Reveal>
+            </FooterColumn>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
             <p>{t.footer.rights}</p>
-            <p className="font-mono">{t.footer.address}</p>
+            {!registry && <p className="font-mono">{t.footer.address}</p>}
           </div>
         </div>
       </footer>

@@ -6,7 +6,7 @@ export default function Logo({ className = "w-8 h-8" }: PrimeLexLogoProps) {
   return (
     <svg
       viewBox="0 0 100 100"
-      className={`text-primary shrink-0 ${className}`}
+      className={`text-[color:var(--logo-mark,var(--primary))] shrink-0 ${className}`}
       fill="currentColor"
       aria-hidden="true"
     >
