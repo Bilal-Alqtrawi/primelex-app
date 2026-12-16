@@ -75,6 +75,7 @@
 
 /* The photo grows from the steps once, then the arches open around it. Only transform and
    opacity move, so nothing is repainted, and the photo is visible from the first frame. */
+/* Off for now, see AboutPage.tsx.
 @media (prefers-reduced-motion: no-preference) {
   .photo, .line { transform-origin: bottom; }
   .photo { animation: rise .8s cubic-bezier(.22, 1, .36, 1) backwards; }
@@ -87,3 +88,4 @@
 @keyframes arch {
   from { transform: scale(.92); opacity: 0; }
 }
+*/
