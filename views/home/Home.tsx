@@ -1,36 +1,23 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import CustomCursor from "@/components/CustomCursor";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import { useVisibility } from "@/components/useVisibility";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import About from "@/views/home/About";
 import Contact from "@/views/home/Contact";
 import Hero from "@/views/home/Hero";
 import Practice from "@/views/home/Practice";
+import Process from "@/views/home/Process";
+import Services from "@/views/home/Services";
+import TrustedBy from "@/views/home/TrustedBy";
 import WhyPrimeLex from "@/views/home/WhyPrimeLex";
-import Clients from "@/views/home/Clients";
 
 export default function Home() {
   const home = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!home.current || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.toggleAttribute("data-visible", entry.isIntersecting);
-        if (entry.isIntersecting && entry.target.hasAttribute("data-reveal")) {
-          observer.unobserve(entry.target);
-        }
-      }
-    });
-    const observe = (selector: string) =>
-      home.current?.querySelectorAll(selector).forEach(node => observer.observe(node));
-    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-      observe("main > section:not(#hero) [data-reveal], footer [data-reveal], .animate-logo-aura");
-    }
-    observe(".animate-marquee, .nash-orbit-btn");
-    return () => observer.disconnect();
-  }, []);
+  useVisibility(home);
 
   function openContact() {
     window.location.hash = "contact";
@@ -43,9 +30,12 @@ export default function Home() {
       <Header onOpenConsult={openContact} />
       <main className="flex-1">
         <Hero onOpenConsult={openContact} />
-        <Practice onOpenConsult={openContact} />
+        <TrustedBy />
+        <Services onOpenConsult={openContact} />
+        {/* <Practice onOpenConsult={openContact} /> */}
+        <About />
         <WhyPrimeLex />
-        <Clients />
+        <Process />
         <Contact />
       </main>
       <Footer />

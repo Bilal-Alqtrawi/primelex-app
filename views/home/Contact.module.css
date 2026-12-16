@@ -78,6 +78,8 @@
   border-color: var(--primary);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .contact summary svg:last-child { transition: transform .3s ease; }
+  .form :is(input, select, textarea) { transition: border-color .2s; }
   .form button { transition: transform .2s, box-shadow .2s; }
   .form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -6px var(--brand-glow); }
 }

@@ -1,17 +1,39 @@
 "use client";
 
-import type { FormEvent } from "react";
-import { ArrowUpRight, BadgeCheck, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { useEffect, useRef, type FormEvent } from "react";
+import { ArrowUpRight, BadgeCheck, CalendarDays, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
+import { takeRequest } from "@/lib/consultation";
+import type { ServiceSlug } from "@/lib/routes";
 import styles from "./Contact.module.css";
 
 const email = "info@primelexlawyers.com";
 const number = "966530028660";
 
+/** Position in `t.contact.services` of each service page. Intellectual property covers several, so it stays open. */
+const OPTIONS: Partial<Record<ServiceSlug, number>> = {
+  "real-estate-registry": 9,
+  "construction-law": 10,
+  "market-entry": 11,
+};
+
 export default function Contact() {
   const { t } = useLang();
   const c = t.contact;
+  const form = useRef<HTMLFormElement>(null);
+
+  // Fill in what the visitor chose on a service page.
+  useEffect(() => {
+    const request = takeRequest();
+    if (!request || !form.current) return;
+    const { service, message } = form.current.elements as unknown as {
+      service: HTMLSelectElement;
+      message: HTMLTextAreaElement;
+    };
+    service.value = String(OPTIONS[request.slug] ?? "");
+    message.value = request.message ?? "";
+  }, []);
 
   function prepareEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,7 +42,7 @@ export default function Contact() {
     const service = c.services[Number(value("service"))];
     const subject = encodeURIComponent(`${c.subject} — ${service}`);
     const body = [
-      t.modal.nameLabel + ": " + value("name"),
+      c.name + ": " + value("name"),
       value("company") && c.company + ": " + value("company"),
       c.email + ": " + value("email"),
       c.phone + ": " + value("code") + " " + value("phone"),
@@ -74,10 +96,10 @@ export default function Contact() {
           </details>
         </div>
 
-        <form className={styles.form} onSubmit={prepareEmail} aria-labelledby="request-title">
+        <form ref={form} className={styles.form} onSubmit={prepareEmail} aria-labelledby="request-title">
           <h3 id="request-title" className="text-xl sm:text-2xl font-semibold mb-6">{c.form}</h3>
           <div className="grid sm:grid-cols-2 gap-x-4 gap-y-5">
-            <label>{t.modal.nameLabel}
+            <label>{c.name}
               <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={80} />
             </label>
             <label>{c.company} <small>({c.optional})</small>
@@ -109,6 +131,14 @@ export default function Contact() {
             {c.submit}<ArrowUpRight className="size-4 rtl:-scale-x-100" />
           </button>
           <p className="text-center text-xs leading-5 mt-3 text-muted-foreground">{c.note}</p>
+          <a
+            href="https://calendly.com/primelexlawyers-info/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-border py-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
+          >
+            <CalendarDays size={16} aria-hidden="true" />{c.book}
+          </a>
         </form>
       </div>
     </section>
