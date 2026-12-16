@@ -87,6 +87,21 @@
     --grid-dot: rgba(46, 50, 56, 0.08);
   }
 
+  /* Real Estate Registry's own palette, on its detail page. Never put it on html or body. */
+  .registry-theme {
+    --background: #131217;
+    --foreground: #faf9f6;
+    --card: #201e25;
+    --muted-foreground: #d1cdd4;
+    --primary: #eac47c;
+    --primary-foreground: #19181d;
+    --border: #403d46;
+    --ring: var(--primary);
+    --brand-glow: rgb(164 146 172 / 6%);
+    --logo-mark: var(--primary);
+    color-scheme: dark;
+  }
+
   @theme inline {
     --font-sans: var(--font-geist-sans), sans-serif;
     --font-mono: var(--font-geist-mono), monospace;
@@ -182,30 +197,17 @@
     color: var(--primary);
   }
 
+  /* Outside the base layer, so it wins over the monospace styles above: Geist Mono has no Arabic. */
+  html[lang="ar"] :is(.font-mono, .nash-eyebrow) {
+    font-family: var(--font-arabic), var(--font-geist-sans), sans-serif;
+    letter-spacing: 0;
+  }
+
   /* ================= Custom Cursor & Nash Animations ================= */
   @media (pointer: fine) {
     .custom-pointer, .custom-pointer :is(a, button, [role="tab"], select) {
       cursor: none !important;
     }
-  }
-
-  @keyframes marqueeScroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-marquee {
-    display: flex;
-    width: max-content;
-    animation: marqueeScroll 28s linear infinite;
-  }
-
-  .marquee-wrap:hover .animate-marquee {
-    animation-play-state: paused;
   }
 
   @keyframes panelFadeUp {
@@ -360,6 +362,9 @@
       radial-gradient(circle at 82% 65%, rgba(46, 50, 56, 0.08), transparent 55%),
       linear-gradient(135deg, #fff7ed 0%, #f4f4f2 100%);
     border: 1px solid rgba(46, 50, 56, 0.1);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 30px 60px -36px rgba(46, 50, 56, 0.35);
   }
 
   /* Nash.ai Animated Orbiting-Glow Pill Button */
@@ -413,11 +418,24 @@
     animation: slowLogoSpin 3.6s linear infinite;
   }
   .nash-orbit-btn:not([data-visible])::before,
-  :is(.animate-logo-aura, .animate-marquee):not([data-visible]) {
+  .animate-logo-aura:not([data-visible]) {
     animation-play-state: paused;
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     [data-reveal][data-visible] { animation: panelFadeUp .42s ease-out backwards; }
+  }
+  /* Every <details> opens and closes smoothly; browsers without support switch at once. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      details { interpolate-size: allow-keywords; }
+      details::details-content {
+        height: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: height .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, content-visibility .45s allow-discrete;
+      }
+      details[open]::details-content { height: auto; opacity: 1; }
+    }
   }
   @media (hover: none) {
     .nash-pill-nav {
@@ -429,5 +447,5 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html.scroll-smooth { scroll-behavior: auto; }
-    .animate-logo-aura, .animate-marquee, .animate-panel, .nash-orbit-btn::before { animation: none; }
+    .animate-logo-aura, .animate-panel, .nash-orbit-btn::before { animation: none; }
   }
