@@ -1,0 +1,576 @@
+/* Service pages follow the site theme. `.gold` (with the global `.registry-theme` tokens)
+   is the Real Estate Registry's own palette; everything below reads these variables. */
+.page {
+  min-height: 100dvh;
+  --metal: var(--primary);
+  --ink: var(--card);
+  --tone: color-mix(in srgb, var(--primary) 16%, var(--card));
+  --wash: color-mix(in srgb, var(--primary) 5%, transparent);
+  --sky: color-mix(in srgb, var(--primary) 10%, transparent);
+  --face: var(--primary);
+  --face-shadow: 0 8px 24px -10px color-mix(in srgb, var(--primary) 55%, transparent);
+  --rim: conic-gradient(from 30deg, var(--primary) 0deg 115deg, #fff 186deg, var(--primary) 255deg);
+  --spark: var(--primary);
+  --footer: color-mix(in srgb, var(--foreground) 3%, var(--background));
+  background:
+    radial-gradient(ellipse 65% 35rem at 85% calc(100% - 29rem), var(--wash), transparent),
+    radial-gradient(ellipse 65% 42rem at 0% calc(100dvh + 70rem), var(--wash), transparent),
+    var(--background);
+  background-repeat: no-repeat;
+  color: var(--foreground);
+}
+.gold {
+  --ink: var(--primary-foreground);
+  --tone: #37323d;
+  --wash: rgb(164 146 172 / 6%);
+  --sky: rgb(161 139 179 / 13%);
+  --face: linear-gradient(115deg, #f5dba3, var(--primary) 56%, #dbb369);
+  --face-shadow: 0 8px 24px -10px rgb(235 196 115 / 46%);
+  --rim: conic-gradient(from 30deg, #a87736 0deg, #efc879 115deg, #fffbe3 160deg, #fff 186deg, #e9b457 213deg, #90612b 255deg, #a87736);
+  --spark: #fff6d6;
+  --footer: linear-gradient(#100f13, #0d0c10);
+}
+
+/* Use the platform pointer without a per-frame cursor loop. */
+.page { cursor: auto; }
+.page :is(a, button, summary, select) { cursor: pointer !important; }
+
+.registry {
+  display: flow-root;
+  min-height: 100vh;
+}
+
+.page header :global(.nash-pill-nav),
+.page header :global(.nash-card) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--card);
+  border-color: var(--border);
+  box-shadow: 0 10px 32px -16px rgb(37 30 41 / 21%);
+}
+
+.page button:global(.bg-primary),
+.action {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--face);
+  color: var(--primary-foreground);
+  box-shadow: inset 0 1px rgb(255 255 255 / 30%), var(--face-shadow);
+}
+
+/* Rotate a static gradient under the button face, leaving only its rim visible. */
+.action.orbit {
+  background: var(--primary);
+  box-shadow: var(--face-shadow);
+}
+.orbit::before, .orbit::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.orbit::before {
+  z-index: -2;
+  width: 110%;
+  aspect-ratio: 1;
+  left: -5%;
+  top: 50%;
+  background: var(--rim);
+  transform: translateY(-50%);
+}
+.orbit::after {
+  z-index: -1;
+  inset: 2px;
+  border-radius: inherit;
+  background: var(--face);
+}
+@keyframes orbit {
+  to { transform: translateY(-50%) rotate(1turn); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit::before { animation: orbit 3.8s linear infinite paused; }
+  .orbit[data-visible]::before { animation-play-state: running; }
+}
+
+.audienceCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--metal) 38%, transparent);
+  color: var(--metal);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 40rem) {
+  .stepNumber { margin-bottom: 1rem; }
+}
+
+.page footer {
+  background: var(--footer);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 5vw, 5rem);
+  padding-block: 2rem clamp(5rem, 9vw, 8rem);
+}
+
+.registry h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.page > header {
+  position: fixed;
+  inset-inline: 0;
+}
+
+.page > header ~ .registry { --header-space: 5.5rem; }
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--header-space, 0px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--foreground);
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.scrollCue:hover, .scrollCue:focus-visible {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.controls, .heroContent {
+  position: relative;
+  width: 100%;
+}
+.controls { padding-block: 1rem; }
+.heroContent { margin-block: auto; }
+
+.copy h1 { color: var(--foreground); }
+.copy h1 span { color: var(--primary); }
+.copy h1:dir(rtl) { line-height: 1.45; }
+
+.copy {
+  position: relative;
+  padding-block: clamp(1.5rem, 4vh, 4rem) clamp(5rem, 10vh, 7rem);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 78% at 50% 0%, var(--sky), transparent);
+}
+
+.city {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 56%;
+  mask-image: linear-gradient(var(--fade, to right), transparent 5%, #0001 16%, #000a 40%, black 64%);
+}
+
+.city img {
+  object-fit: cover;
+  object-position: 65% 15%;
+}
+
+/* Finish the transition before the section edge, even on fractional viewport heights. */
+.city::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--background) 38%, transparent),
+    transparent 38%, transparent 55%,
+    color-mix(in srgb, var(--background) 18%, transparent) 66%,
+    color-mix(in srgb, var(--background) 80%, transparent) 84%,
+    var(--background) 96%);
+}
+.hero:dir(rtl) { --fade: to left; }
+
+@media (min-width: 56rem) {
+  .copy { width: 53%; padding-inline-end: 4%; }
+}
+
+@media (max-width: 55.999rem) {
+  .photo { background: none; }
+  /* The photo runs behind the breadcrumb here, so it needs its own surface. */
+  .controls nav {
+    padding: .3rem;
+    padding-inline-start: .9rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    background: var(--card);
+  }
+  .city { width: 100%; height: 46%; mask-image: none; }
+  .city img { object-position: 65% 2%; }
+  .city::after { background: linear-gradient(transparent 24%, var(--background) 92%); }
+  .heroContent { padding-top: clamp(6rem, 20svh, 15rem); }
+  .copy { padding-top: 0; }
+}
+
+@media (max-width: 40rem) {
+  /* Keep the path on one line: home, then the current service. */
+  .controls nav li:nth-child(2) { display: none; }
+  .controls nav ol { font-size: .8rem; }
+  .copy p { font-size: .93rem; line-height: 1.65; margin-block: 1rem; }
+  .copy .action, .copy a[href^="mailto:"], .copy a[href^="https://wa.me/"] {
+    padding-inline: .9rem;
+    font-size: .82rem;
+  }
+  .page > header ~ .registry { --header-space: 4.5rem; }
+  .hero { min-height: 100svh; }
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  border-radius: 2rem;
+  padding: .85rem 1.35rem;
+  font-size: .9rem;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.panel {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+
+.registry details { border-top: 1px solid var(--border); }
+.registry summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  font-weight: 600;
+}
+.registry summary::-webkit-details-marker { display: none; }
+.registry summary::after { content: "+"; color: var(--primary); font-size: 1.25rem; line-height: 1; align-self: center; }
+.registry details[open] > summary::after { rotate: 45deg; }
+.registry details > button:last-child { margin-bottom: .75rem; }
+
+.properties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: .65rem;
+}
+
+.properties button, .search {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: .65rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 1rem;
+  padding: 1rem .65rem;
+  font-size: .875rem;
+}
+
+.properties button {
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.properties button:hover, .search:focus-within { border-color: var(--primary); }
+.properties button[aria-pressed=true] {
+  color: var(--metal);
+  background: color-mix(in srgb, var(--metal) 9%, var(--ink));
+  border-color: var(--primary);
+}
+
+.search {
+  background: var(--background);
+  padding: .85rem;
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+}
+.search input { width: 100%; min-width: 0; outline: none; color: var(--foreground); }
+.catalogue { max-height: min(34rem, 55vh); overflow: hidden auto; padding-inline-end: .5rem; scrollbar-width: thin; }
+.catalogue summary { font-size: .93rem; }
+.catalogue button { border-radius: .7rem; }
+
+.faq, .booking, .insights {
+  display: grid;
+  gap: 1.25rem;
+}
+.faq {
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.question + .question { border-top: 1px solid var(--border); }
+.question button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: start;
+  padding: 1.6rem 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.question svg {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--card);
+  padding: .4rem;
+  color: var(--primary);
+}
+.question button[aria-expanded=true] svg {
+  transform: rotate(45deg);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.question > div { display: grid; grid-template-rows: 0fr; opacity: 0; }
+.question > div[aria-hidden=false] { grid-template-rows: 1fr; opacity: 1; }
+
+.insights button {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  text-align: start;
+  padding: clamp(1.2rem, 2vw, 2rem);
+  border-radius: 1.4rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.insights button:first-child {
+  background: radial-gradient(ellipse at top right, var(--tone), var(--ink) 75%);
+  color: var(--foreground);
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+}
+.insights button:first-child > span:last-child > span:first-child { color: var(--metal); }
+.insights button:first-child > span:last-child > span:nth-child(2) { font-size: 1.65rem; }
+.art {
+  border-radius: 1rem;
+  display: grid;
+  place-items: center;
+  width: 24%;
+  align-self: stretch;
+  flex: none;
+  color: var(--primary);
+  background: var(--background);
+}
+.art svg { width: 50%; height: auto; }
+.insights button:first-child .art {
+  width: 100%;
+  min-height: 10rem;
+  color: var(--metal);
+  background: repeating-radial-gradient(circle, transparent 0 22px, color-mix(in srgb, var(--metal) 15%, transparent) 23px 24px);
+}
+.insights button:first-child .art svg { width: 4.5rem; }
+.insights button:hover { border-color: var(--primary); }
+ .art { perspective: 500px; }
+.art svg {
+  padding: 7%;
+  box-sizing: content-box;
+  border-radius: 24%;
+  border: 1px solid currentColor;
+  background: var(--card);
+  box-shadow: -3px 4px var(--border), -6px 8px var(--brand-glow);
+  transform: rotateX(24deg) rotateY(22deg) rotateZ(-12deg);
+}
+.insights button:first-child .art svg {
+  padding: 1rem;
+  background: var(--ink);
+  box-shadow: -4px 5px var(--tone), -8px 10px var(--ink), -12px 15px var(--brand-glow);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .insights button:hover .art svg { transform: translateZ(18px) rotateX(8deg) rotateY(8deg); }
+}
+
+.booking {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 4.5vw, 4rem);
+  border-radius: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--metal) 26%, transparent);
+  background:
+    radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--metal) 15%, transparent), transparent 52%),
+    radial-gradient(ellipse at 92% 96%, var(--sky), transparent 60%),
+    linear-gradient(120deg, var(--card), var(--ink));
+  box-shadow: inset 0 1px rgb(255 255 255 / 6%), 0 22px 45px -30px rgb(0 0 0 / 56%);
+}
+/* Follow the rounded edge with a small moving highlight. */
+@keyframes trace {
+  to { offset-distance: 100%; }
+}
+@supports (offset-path: inset(0 round 1rem)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .booking::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      width: clamp(8rem, 22vw, 17rem);
+      height: 2px;
+      offset-path: inset(1.5px round 1.65rem);
+      background: linear-gradient(90deg, transparent, var(--metal) 55%, var(--spark) 75%, transparent);
+      filter: drop-shadow(0 0 5px var(--metal));
+      animation: trace 10s linear infinite paused;
+    }
+    .booking[data-visible]::before { animation-play-state: running; }
+  }
+}
+
+.bookingLabel {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1.2rem;
+  color: var(--metal);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.bookingLabel:dir(ltr) {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.bookingLabel::after {
+  content: "";
+  height: 1px;
+  width: 3rem;
+  background: currentColor;
+  opacity: .45;
+}
+.bookingSummary .action { width: 100%; }
+.bookingSummary h3 { text-wrap: balance; }
+.bookingSummary a { text-align: end; }
+.parcels {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  height: 120%;
+  top: -10%;
+  inset-inline-end: 18%;
+  color: var(--metal);
+  opacity: .32;
+  mask-image: radial-gradient(ellipse, black 8%, transparent 70%);
+}
+.booking h2 { text-wrap: balance; }
+.booking p { color: var(--muted-foreground); }
+
+.bookingSummary {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  color: var(--foreground);
+  background: radial-gradient(ellipse at 100% 0%, var(--tone), var(--ink) 80%);
+  box-shadow: 0 20px 44px -24px rgb(0 0 0 / 38%);
+  min-width: 0;
+}
+@media (max-width: 47.999rem) {
+  .parcels { width: 100%; height: auto; top: 25%; inset-inline-end: -20%; }
+  .bookingSummary .action { padding-inline: .65rem; }
+}
+.booking a { color: var(--metal); }
+
+@media (min-width: 48rem) {
+  .faq { grid-template-columns: 2fr 3fr; }
+  .insights { grid-template-columns: 4fr 5fr; }
+  .insights button:first-child { grid-row: span 2; }
+  .booking { grid-template-columns: 1.2fr 1fr; }
+}
+@media (max-width: 40rem) {
+  .properties { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .properties button:last-child { grid-column: 1 / -1; flex-direction: row; }
+  .insights button { gap: .8rem; }
+  .catalogue { max-height: 42vh; }
+}
+
+/* A single pass on entry, replayed on interaction without an idle animation. */
+@keyframes glint {
+  to { transform: translateX(310%); }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result { animation: arrive .26s ease-out; }
+  .page header button:global(.bg-primary)::before,
+  .page button:global(.bg-primary)::after,
+  .action:not(.orbit)::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 34%;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 12%, rgb(255 255 255 / 56%), transparent 88%);
+    transform: translateX(-110%);
+  }
+  .page header button:global(.bg-primary)::before {
+    animation: glint 1s .25s ease-out;
+  }
+  .page :is(button:global(.bg-primary), .action:not(.orbit)):is(:hover, :focus-visible)::after {
+    animation: glint .75s ease-out;
+  }
+  .question > div { transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
+  .question button, .catalogue button { transition: color .25s, background-color .25s; }
+  .question button:hover { color: var(--primary); }
+  .registry summary::after { transition: rotate .3s ease; }
+  .properties button, .question svg, .insights button, .art svg, .action {
+    transition: transform .3s ease, background-color .25s, color .25s, border-color .25s;
+  }
+  .properties button:hover, .action:hover { transform: translateY(-2px); }
+  @media (hover: hover) and (pointer: fine) {
+    @supports (animation-timeline: view()) {
+      .sections > section:not(.faq, [id]) {
+        animation: arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+  }
+}

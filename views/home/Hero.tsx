@@ -59,7 +59,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
               <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
             </button>
 
-            <Link href="#practice-os" className="nash-orbit-btn inline-flex">
+            <Link href="#services" className="nash-orbit-btn inline-flex">
               <span className="nash-orbit-btn-inner px-6 py-3 text-sm font-medium">
                 <span>{t.hero.ctaSecondary}</span>
                 <Layers className="w-4 h-4 text-primary" />
@@ -87,25 +87,6 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={450}>
-          <div
-            dir="ltr"
-            className="mt-12 overflow-hidden border-y border-border py-3.5 marquee-wrap"
-          >
-            <div className="animate-marquee gap-8 text-xs font-mono tracking-wider uppercase text-muted-foreground">
-              {[...t.hero.marquee, ...t.hero.marquee].map((text, idx) => (
-                <span
-                  key={`${text}-${idx}`}
-                  className="flex items-center gap-2.5 shrink-0"
-                >
-                  <Logo className="size-3.5 opacity-90" />
-                  {text}
-                </span>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

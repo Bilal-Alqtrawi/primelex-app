@@ -1,68 +1,119 @@
 import type { Metadata } from "next";
-import type { Lang } from "./i18n";
+import type { Article } from "./insights";
+import { ABOUT_PATH, articlePath, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, localePath, servicePath, type Lang, type ServiceSlug } from "./routes";
+import { SERVICES } from "./services";
 
 export const origin = new URL(process.env.SITE_URL || "https://primelexlawyers.com").origin;
-const servicePath = "/services/real-estate-registry";
 
-export function urls(registry: boolean) {
-  const path = registry ? servicePath : "";
-  return { en: origin + (path || "/"), "ar-SA": origin + "/ar" + path };
+/** A page other than the homepage. */
+type PageKey = ServiceSlug | "about" | "insights";
+
+const allLanguages = (path: string): Record<string, string> =>
+  Object.fromEntries(LANGS.map(lang => [LOCALES[lang].hrefLang, origin + localePath(lang, path)]));
+
+export const articleUrls = (slug: string) => allLanguages(articlePath(slug));
+
+/** Absolute URL of a page in every language, keyed by hreflang. */
+export function urls(page?: PageKey): Record<string, string> {
+  return allLanguages(
+    !page ? "/" : page === "about" ? ABOUT_PATH : page === "insights" ? INSIGHTS_PATH : servicePath(page)
+  );
 }
 
-const copy = {
-  ar: {
-    home: {
-      title: "برايم ليكس | استشارات قانونية في الرياض للشركات والأفراد",
-      description: "تحتاج مشورة قانونية في السعودية؟ فريق برايم ليكس في الرياض يساعدك في حماية علامتك التجارية ومراجعة عقود الإنشاءات وتسجيل عقارك ودخول السوق السعودي.",
-    },
-    registry: {
-      title: "خدمات السجل العقاري في السعودية والتسجيل العيني للعقار | برايم ليكس",
-      description: "تبي تسجّل عقارك لأول مرة أو تنقل ملكيته أو تفكّ الرهن؟ اختر نوع عقارك وتعرّف على خطوات المعاملة، واطلب استشارة من فريق برايم ليكس في الرياض.",
-    },
-  },
+const home = {
   en: {
-    home: {
-      title: "PrimeLex Advisory | Legal Counsel in Riyadh, Saudi Arabia",
-      description: "Get legal support in Saudi Arabia for intellectual property, construction contracts, real estate registration and international market entry.",
-    },
-    registry: {
-      title: "Real Estate Registry Services in Saudi Arabia | PrimeLex",
-      description: "Explore first property registration, title checks, transfers and mortgage releases. Discuss your property with a PrimeLex advisor in Riyadh.",
-    },
+    title: "PrimeLex Advisory | Legal Counsel in Riyadh, Saudi Arabia",
+    description: "Get legal support in Saudi Arabia for intellectual property, construction contracts, real estate registration and international market entry.",
+    firm: "PrimeLex Advisory", city: "Riyadh",
   },
-};
+  ar: {
+    title: "برايم ليكس | استشارات قانونية في الرياض للشركات والأفراد",
+    description: "تحتاج مشورة قانونية في السعودية؟ فريق برايم ليكس في الرياض يساعدك في حماية علامتك التجارية ومراجعة عقود الإنشاءات وتسجيل عقارك ودخول السوق السعودي.",
+    firm: "برايم ليكس للاستشارات القانونية", city: "الرياض",
+  },
+} satisfies Record<Lang, object>;
 
-export function pageMetadata(lang: Lang, kind: "home" | "registry" | "standalone"): Metadata {
-  const registry = kind !== "home";
-  const words = copy[lang][registry ? "registry" : "home"];
-  const languages = urls(registry);
-  const canonical = languages[lang === "ar" ? "ar-SA" : "en"];
+const about = {
+  en: {
+    title: "Who We Are | PrimeLex Advisory, Riyadh",
+    description: "Meet PrimeLex: a boutique legal practice in Riyadh founded by a licensed Saudi attorney and former SAIP trademark examiner. Our story, vision, values and licences.",
+  },
+  ar: {
+    title: "من نحن | برايم ليكس للاستشارات القانونية في الرياض",
+    description: "تعرّف على برايم ليكس: مكتب قانوني متخصص في الرياض أسسه محامٍ سعودي مرخّص وفاحص علامات تجارية سابق. قصتنا ورؤيتنا وقيمنا وتراخيصنا.",
+  },
+} satisfies Record<Lang, object>;
+
+const insights = {
+  en: {
+    title: "Legal Insights for Business in Saudi Arabia | PrimeLex",
+    description: "Practical articles on trademarks, construction contracts, property registration and market entry in Saudi Arabia, from the PrimeLex team in Riyadh.",
+  },
+  ar: {
+    title: "مقالات قانونية للأعمال في السعودية | برايم ليكس",
+    description: "مقالات عملية عن العلامات التجارية وعقود الإنشاءات وتسجيل العقار ودخول السوق السعودي من فريق برايم ليكس في الرياض.",
+  },
+} satisfies Record<Lang, object>;
+
+const pageWords = (lang: Lang, page?: PageKey) =>
+  !page ? home[lang] : page === "about" ? about[lang] : page === "insights" ? insights[lang] : SERVICES[page][lang].meta;
+
+const shareImage = (image?: string | null) => new URL(image ?? "/registry-riyadh.webp", origin).href;
+
+export function pageMetadata(lang: Lang, page?: PageKey): Metadata {
+  const { title, description } = pageWords(lang, page);
+  return metadata(lang, urls(page), { title, description });
+}
+
+export function articleMetadata(lang: Lang, article: Article): Metadata {
+  const { slug, title, excerpt, image, publishedAt } = article;
+  const words = { title: title + " | " + (lang === "ar" ? "برايم ليكس" : "PrimeLex"), description: excerpt };
+  return metadata(lang, articleUrls(slug), words, { image, publishedTime: publishedAt });
+}
+
+function metadata(
+  lang: Lang,
+  languages: Record<string, string>,
+  words: { title: string; description: string },
+  article?: { image: string | null; publishedTime: string },
+): Metadata {
+  const images = [shareImage(article?.image)];
+  const canonical = languages[LOCALES[lang].hrefLang];
   return {
     ...words,
-    alternates: { canonical, languages: { ...languages, "x-default": languages.en } },
+    alternates: { canonical, languages: { ...languages, "x-default": languages[LOCALES[DEFAULT_LANG].hrefLang] } },
     openGraph: {
-      ...words, url: canonical, type: "website", siteName: "PrimeLex",
-      locale: lang === "ar" ? "ar_SA" : "en_US",
-      images: [origin + "/registry-riyadh.webp"],
+      ...words, url: canonical, siteName: "PrimeLex",
+      locale: LOCALES[lang].openGraph,
+      images,
+      ...(article ? { type: "article", publishedTime: article.publishedTime } : { type: "website" }),
     },
-    twitter: { ...words, card: "summary_large_image", images: [origin + "/registry-riyadh.webp"] },
+    twitter: { ...words, card: "summary_large_image", images },
   };
 }
 
-export function StructuredData({ lang, registry }: { lang: Lang; registry: boolean }) {
-  const ar = lang === "ar";
-  const key = ar ? "ar-SA" : "en";
+export function StructuredData({ lang, page, article }: { lang: Lang; page?: PageKey; article?: Article }) {
+  const key = LOCALES[lang].hrefLang;
   const firm = {
-    "@type": "LegalService", "@id": origin + "/#firm", url: urls(false)[key],
-    name: ar ? "برايم ليكس للاستشارات القانونية" : "PrimeLex Advisory",
-    address: { "@type": "PostalAddress", addressLocality: ar ? "الرياض" : "Riyadh", addressCountry: "SA" },
+    "@type": "LegalService", "@id": origin + "/#firm", url: urls()[key],
+    name: home[lang].firm,
+    address: { "@type": "PostalAddress", addressLocality: home[lang].city, addressCountry: "SA" },
     areaServed: "SA", telephone: "+966530028660", email: "info@primelexlawyers.com",
   };
-  const data = registry ? {
-    "@type": "Service", provider: firm, url: urls(true)[key], areaServed: "SA",
-    name: ar ? "خدمات السجل العقاري" : "Real Estate Registry Services",
-    description: copy[lang].registry.description,
-  } : firm;
+  const data = article ? {
+    "@type": "BlogPosting", url: articleUrls(article.slug)[key], inLanguage: key,
+    headline: article.title, description: article.excerpt,
+    datePublished: article.publishedAt, image: shareImage(article.image),
+    author: firm, publisher: firm,
+  } : !page ? firm : page === "about" || page === "insights" ? {
+    "@type": page === "about" ? "AboutPage" : "Blog", url: urls(page)[key], inLanguage: key,
+    name: pageWords(lang, page).title, description: pageWords(lang, page).description,
+    ...(page === "about" ? { mainEntity: firm } : { publisher: firm }),
+  } : {
+    "@type": "Service", provider: firm, url: urls(page)[key], areaServed: "SA",
+    name: SERVICES[page][lang].title,
+    description: SERVICES[page][lang].meta.description,
+  };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{
     __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c"),
   }} />;

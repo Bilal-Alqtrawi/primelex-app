@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
-import { urls } from "@/lib/seo";
+import { getArticleIndex } from "@/lib/insights";
+import { SERVICE_SLUGS } from "@/lib/routes";
+import { articleUrls, urls } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [urls(false), urls(true)].flatMap(languages =>
-    Object.values(languages).map(url => ({ url, alternates: { languages } }))
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages = [urls(), urls("about"), urls("insights"), ...SERVICE_SLUGS.map(slug => urls(slug))];
+  const articles = await getArticleIndex();
+  return [
+    ...pages.map(languages => ({ languages, lastModified: undefined })),
+    ...articles.map(({ slug, publishedAt }) => ({ languages: articleUrls(slug), lastModified: publishedAt })),
+  ].flatMap(({ languages, lastModified }) =>
+    Object.values(languages).map(url => ({ url, lastModified, alternates: { languages } }))
   );
 }

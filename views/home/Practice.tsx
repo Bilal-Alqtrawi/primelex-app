@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { PILLAR_SERVICES, servicePath } from "@/lib/routes";
 
 interface PracticeProps {
   onOpenConsult: () => void;
@@ -26,7 +28,7 @@ const ICONS = {
 } as const;
 
 export default function Practice({ onOpenConsult }: PracticeProps) {
-  const { home, t } = useLang();
+  const { href, t } = useLang();
   const [activeKey, setActiveKey] = useState<PillarKey>("ip");
   const active = t.practice.pillars[activeKey];
   const ActiveIcon = ICONS[activeKey];
@@ -42,17 +44,11 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
       />
 
       <div className="max-w-6xl mx-auto relative">
-        <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="nash-eyebrow">{t.practice.eyebrow}</p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
-              {t.practice.title}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-              {t.practice.subtitle}
-            </p>
-          </div>
-        </Reveal>
+        <SectionHeading
+          eyebrow={t.practice.eyebrow}
+          title={t.practice.title}
+          subtitle={t.practice.subtitle}
+        />
 
         <Reveal variant="scale" delay={100}>
           <div className="nash-card nash-glow-border rounded-[28px] overflow-hidden">
@@ -118,9 +114,14 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
                       <span>{t.practice.cta}</span>
                       <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
                     </button>
+                    {activeKey !== "vision" && (
+                      <Link href={href(servicePath(PILLAR_SERVICES[activeKey]))} className="text-primary text-sm font-semibold hover:underline">
+                        {t.service.details} <ArrowRight className="inline size-4 rtl:rotate-180" />
+                      </Link>
+                    )}
                     {activeKey === "construction" && (
-                      <Link href={(home === "/" ? "" : home) + "/services/real-estate-registry"} className="text-primary text-sm font-semibold hover:underline">
-                        {t.registry.title} <ArrowRight className="inline size-4 rtl:rotate-180" />
+                      <Link href={href(servicePath("real-estate-registry"))} className="text-primary text-sm font-semibold hover:underline">
+                        {t.service.registry} <ArrowRight className="inline size-4 rtl:rotate-180" />
                       </Link>
                     )}
                   </div>

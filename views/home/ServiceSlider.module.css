@@ -1,0 +1,58 @@
+/* Coverflow: every card sits in the same grid cell; pose() in ServiceSlider.tsx sets its transform.
+   Only transform and opacity animate, so movement stays on the GPU. */
+.stage {
+  display: grid;
+  justify-items: center;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.stage[data-dragging] { cursor: grabbing; }
+
+.slide {
+  grid-area: 1 / 1;
+  position: relative;
+  width: min(78vw, 25rem);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .4s ease;
+  will-change: transform, opacity;
+}
+.stage[data-dragging] .slide { transition: none; }
+.slide[data-hidden] { pointer-events: none; }
+
+.card {
+  position: relative;
+  height: 100%;
+  border-radius: 1.75rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+/* The active look is painted once and faded, because animating a shadow repaints every frame. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+  background: radial-gradient(ellipse 95% 70% at 50% 0%, color-mix(in srgb, var(--primary) 20%, transparent), transparent);
+  box-shadow: 0 24px 48px -30px var(--primary);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+/* Waiting cards sink into the page. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--background);
+  opacity: .45;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.slide[data-active] .card::before { opacity: 1; }
+.slide[data-active] .card::after { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .card::before, .card::after { transition: none; }
+}

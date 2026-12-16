@@ -7,12 +7,14 @@ import Logo from "@/components/Logo";
 import { useLang } from "@/components/LanguageProvider";
 
 interface SiteHeaderProps {
+  /** The `t.nav` href this page belongs to, highlighted in the menu. */
+  active?: string;
   onOpenConsult: () => void;
 }
 
-export default function Header({ onOpenConsult }: SiteHeaderProps) {
+export default function Header({ active, onOpenConsult }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { home, lang, t, toggleLang } = useLang();
+  const { home, href, lang, t, toggleLang } = useLang();
 
   return (
     <header className="sticky top-4 z-40 px-4 sm:px-6">
@@ -31,8 +33,9 @@ export default function Header({ onOpenConsult }: SiteHeaderProps) {
           {t.nav.map((item) => (
             <Link
               key={item.label}
-              href={home + item.href}
-              className="hover:text-foreground transition-colors"
+              href={item.href.startsWith("#") ? home + item.href : href(item.href)}
+              aria-current={item.href === active ? "true" : undefined}
+              className="relative py-1 transition-colors hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground aria-[current]:after:absolute aria-[current]:after:inset-x-0 aria-[current]:after:-bottom-0.5 aria-[current]:after:h-0.5 aria-[current]:after:rounded-full aria-[current]:after:bg-primary"
             >
               {item.label}
             </Link>
@@ -61,42 +64,45 @@ export default function Header({ onOpenConsult }: SiteHeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu"
+            aria-label={lang === "ar" ? "القائمة" : "Menu"}
+            aria-expanded={mobileOpen}
             className="lg:hidden p-2 rounded-full border border-border"
           >
-            {mobileOpen ? (
-              <X className="w-4 h-4" />
-            ) : (
-              <Menu className="w-4 h-4" />
-            )}
+            <span aria-hidden="true" className="grid *:[grid-area:1/1] *:size-4 *:transition *:duration-300">
+              <Menu className={mobileOpen ? "rotate-90 opacity-0" : ""} />
+              <X className={mobileOpen ? "" : "-rotate-90 opacity-0"} />
+            </span>
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="lg:hidden max-w-6xl mx-auto mt-2 nash-card rounded-2xl p-4 space-y-2">
-          {t.nav.map((item) => (
-            <Link
-              key={item.label}
-              href={home + item.href}
-              onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-sm hover:bg-white/5"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenConsult();
-            }}
-            className="w-full mt-2 py-2.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground"
+      <div
+        inert={!mobileOpen}
+        className={`lg:hidden absolute inset-x-4 top-full mt-2 nash-card bg-card! rounded-2xl p-4 space-y-2 origin-top shadow-[0_24px_48px_-24px_rgb(0_0_0/45%)] transition-[opacity,translate,scale,visibility] duration-300 ease-out motion-reduce:transition-none sm:inset-x-6 ${
+          mobileOpen ? "" : "invisible -translate-y-2 scale-[.98] opacity-0"
+        }`}>
+        {t.nav.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href.startsWith("#") ? home + item.href : href(item.href)}
+            onClick={() => setMobileOpen(false)}
+            aria-current={item.href === active ? "true" : undefined}
+            className="block px-3 py-2 rounded-lg text-sm hover:bg-white/5 aria-[current]:bg-primary/10 aria-[current]:font-semibold aria-[current]:text-primary"
           >
-            {t.ctaHeader}
-          </button>
-        </div>
-      )}
+            {item.label}
+          </Link>
+        ))}
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(false);
+            onOpenConsult();
+          }}
+          className="w-full mt-2 py-2.5 rounded-full text-sm font-semibold bg-primary text-primary-foreground"
+        >
+          {t.ctaHeader}
+        </button>
+      </div>
     </header>
   );
 }

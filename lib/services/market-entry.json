@@ -1,0 +1,318 @@
+{
+  "en": {
+    "meta": {
+      "title": "Saudi Market Entry Services for Foreign Companies | PrimeLex",
+      "description": "MISA licensing, company formation, compliance and commercial agreements for companies entering Saudi Arabia. Talk to a PrimeLex advisor in Riyadh."
+    },
+    "title": "Saudi Market Entry Services",
+    "intro": "Opening in Saudi Arabia involves more than a licence. PrimeLex helps foreign companies choose a structure, complete the steps with MISA and the Ministry of Commerce, and put the contracts and compliance in place to start operating.",
+    "cta": "Talk to us about your plans",
+    "help": "How we help",
+    "choose": "Plan your entry",
+    "type": "Your business activity",
+    "types": [
+      "Technology",
+      "Trade and retail",
+      "Industry",
+      "Professional services",
+      "Contracting",
+      "Tourism and hospitality",
+      "Another activity"
+    ],
+    "process": "How we work",
+    "steps": [
+      "Discuss your activity and goals",
+      "Choose the structure and licences",
+      "Prepare and follow up on the filings",
+      "Support your ongoing compliance"
+    ],
+    "people": [
+      "Foreign companies",
+      "Founders and startups",
+      "Regional and global groups"
+    ],
+    "questions": [
+      "Where do I start with a MISA application?",
+      "Should I open a company or a branch?",
+      "What do I need in place before hiring?",
+      "Do I need a local distributor or agent?",
+      "What should I agree with a local partner?"
+    ],
+    "booking": "Discuss your plans with a market entry advisor",
+    "bookingNote": "Request a free consultation and tell us your business activity and the service you need.",
+    "groups": [
+      {
+        "title": "Licensing and Setup",
+        "services": [
+          {
+            "title": "MISA Investment Licensing",
+            "headline": "Start with the right investment application",
+            "description": "The requirements for foreign investment depend on your activity and your company’s background. PrimeLex checks whether your activity is open to foreign ownership and on what conditions, prepares the documents and follows up on your application with MISA.",
+            "steps": [
+              "Check the conditions that apply to your activity.",
+              "Prepare the company documents and arrange their legalisation.",
+              "Submit the application and follow up on requests."
+            ],
+            "cta": "Start your application"
+          },
+          {
+            "title": "Company Formation",
+            "headline": "Set up a Saudi company that fits your plans",
+            "description": "The type of company affects liability, governance and how new partners can join. PrimeLex compares the options with you, drafts the articles of association and completes the incorporation steps with the Ministry of Commerce.",
+            "steps": [
+              "Compare company types against your plans.",
+              "Draft the articles and shareholder terms.",
+              "Complete incorporation and commercial registration."
+            ],
+            "cta": "Plan your company"
+          },
+          {
+            "title": "Branches and Regional Headquarters",
+            "headline": "Choose between a company, a branch and a regional base",
+            "description": "A branch, a subsidiary and a regional headquarters serve different purposes and carry different obligations. PrimeLex explains what each can do, what it requires from the parent company and which one fits your activity in the Kingdom.",
+            "steps": [
+              "Compare the permitted activities and obligations.",
+              "Prepare the parent company’s resolutions and documents.",
+              "Complete registration and follow up on approvals."
+            ],
+            "cta": "Compare your options"
+          }
+        ]
+      },
+      {
+        "title": "Operations and Compliance",
+        "services": [
+          {
+            "title": "Employment and Saudization",
+            "headline": "Hire with the right contracts and policies",
+            "description": "Before your first hire, you need compliant contracts, internal policies and a plan for Saudization. PrimeLex explains the requirements that apply to your activity and size, and drafts the documents your team will use.",
+            "steps": [
+              "Review the employment rules that apply to you.",
+              "Draft contracts and workplace policies.",
+              "Plan for Saudization and ongoing obligations."
+            ],
+            "cta": "Prepare to hire"
+          },
+          {
+            "title": "Commercial Permits",
+            "headline": "Get the approvals your activity needs",
+            "description": "Some activities need municipal or sector approvals as well as a commercial registration. PrimeLex maps the permits that apply to you, puts them in order and follows up with the relevant authorities.",
+            "steps": [
+              "Identify the permits your activity requires.",
+              "Prepare the documents for each authority.",
+              "Follow up on approvals and renewals."
+            ],
+            "cta": "Check your permits"
+          },
+          {
+            "title": "Corporate Governance",
+            "headline": "Keep decisions and records in order",
+            "description": "Clear authority and accurate records protect the company and its shareholders. PrimeLex sets out who can decide and sign, prepares resolutions and helps you keep up with recurring corporate filings.",
+            "steps": [
+              "Review the articles and delegated authorities.",
+              "Draft resolutions and governance policies.",
+              "Track recurring filings and updates."
+            ],
+            "cta": "Review your governance"
+          }
+        ]
+      },
+      {
+        "title": "Commercial Agreements",
+        "services": [
+          {
+            "title": "Distribution and Agency",
+            "headline": "Reach the market through a local partner",
+            "description": "A distributor or agent can be a practical way to sell before you set up, but the relationship needs clear limits. PrimeLex advises which model suits you, checks any registration requirements and drafts terms on territory, exclusivity and termination.",
+            "steps": [
+              "Compare distribution, agency and direct sales.",
+              "Draft territory, exclusivity and performance terms.",
+              "Advise on registration and how the agreement ends."
+            ],
+            "cta": "Discuss a distribution deal"
+          },
+          {
+            "title": "Joint Ventures",
+            "headline": "Agree the hard questions with your partner early",
+            "description": "A local partner can bring knowledge and access, but expectations need to be written down. PrimeLex helps you agree contributions, control, profit sharing and exit, and puts them into the shareholder documents.",
+            "steps": [
+              "Review the partner and the proposed terms.",
+              "Agree on control, funding and profit sharing.",
+              "Draft the agreement and its exit terms."
+            ],
+            "cta": "Plan a joint venture"
+          },
+          {
+            "title": "Cross-Border Contracts",
+            "headline": "Use contracts that work in both jurisdictions",
+            "description": "A contract written for another market may not work as you expect in Saudi Arabia. PrimeLex adapts your agreements, aligns the Arabic and English texts and advises on governing law and dispute resolution.",
+            "steps": [
+              "Review your existing templates.",
+              "Adapt the terms to Saudi requirements.",
+              "Align the Arabic and English versions."
+            ],
+            "cta": "Review your contracts"
+          }
+        ]
+      }
+    ]
+  },
+  "ar": {
+    "meta": {
+      "title": "خدمات دخول السوق السعودي للشركات الأجنبية | برايم ليكس",
+      "description": "تراخيص MISA وتأسيس الشركات والامتثال والعقود التجارية للشركات الراغبة في دخول السوق السعودي. استشر فريق برايم ليكس في الرياض."
+    },
+    "title": "خدمات دخول السوق السعودي",
+    "intro": "بدء نشاطك في السعودية يحتاج أكثر من ترخيص. يساعد برايم ليكس الشركات الأجنبية في اختيار الكيان المناسب، وإتمام الإجراءات لدى MISA ووزارة التجارة، وتجهيز العقود ومتطلبات الامتثال اللازمة لبدء العمل.",
+    "cta": "كلّمنا عن خطتك",
+    "help": "كيف نساعدك",
+    "choose": "وش تحتاج لدخول السوق؟",
+    "type": "نشاطك التجاري",
+    "types": [
+      "التقنية",
+      "التجارة والتجزئة",
+      "الصناعة",
+      "الخدمات المهنية",
+      "المقاولات",
+      "السياحة والضيافة",
+      "نشاط آخر"
+    ],
+    "process": "كيف نتابع طلبك؟",
+    "steps": [
+      "نناقش نشاطك وأهدافك",
+      "نختار الكيان والتراخيص",
+      "نجهز الطلبات ونتابعها",
+      "ندعم امتثالك المستمر"
+    ],
+    "people": [
+      "الشركات الأجنبية",
+      "المؤسسون والشركات الناشئة",
+      "المجموعات الإقليمية والعالمية"
+    ],
+    "questions": [
+      "من وين أبدأ بطلب MISA؟",
+      "أفتح شركة أو فرع؟",
+      "وش أجهز قبل ما أوظّف؟",
+      "أحتاج موزّع أو وكيل محلي؟",
+      "على وش أتفق مع الشريك المحلي؟"
+    ],
+    "booking": "عندك استفسار عن دخول السوق السعودي؟",
+    "bookingNote": "اطلب استشارة مجانية من فريق برايم ليكس، ووضّح لنا نشاطك والخدمة اللي تحتاجها.",
+    "groups": [
+      {
+        "title": "التراخيص والتأسيس",
+        "services": [
+          {
+            "title": "تراخيص الاستثمار لدى MISA",
+            "headline": "ابدأ بطلب الاستثمار المناسب",
+            "description": "تختلف متطلبات الاستثمار الأجنبي بحسب نشاطك وبيانات شركتك. يتحقق برايم ليكس من إمكانية التملك الأجنبي في نشاطك وشروطه، ويجهز المستندات، ويتابع طلبك لدى MISA.",
+            "steps": [
+              "نتحقق من الشروط المطبقة على نشاطك.",
+              "نجهز مستندات الشركة ونتابع تصديقها.",
+              "نقدم الطلب ونتابع الملاحظات."
+            ],
+            "cta": "ابدأ طلبك"
+          },
+          {
+            "title": "تأسيس الشركات",
+            "headline": "أسس شركة سعودية تناسب خطتك",
+            "description": "يؤثر نوع الشركة في المسؤولية والحوكمة وطريقة دخول شركاء جدد. يقارن برايم ليكس الخيارات معك، ويصوغ عقد التأسيس، ويستكمل إجراءات التأسيس لدى وزارة التجارة.",
+            "steps": [
+              "نقارن أنواع الشركات بحسب خطتك.",
+              "نصوغ عقد التأسيس وأحكام الشركاء.",
+              "نستكمل التأسيس والسجل التجاري."
+            ],
+            "cta": "خطط لتأسيس شركتك"
+          },
+          {
+            "title": "الفروع والمقرات الإقليمية",
+            "headline": "اختر بين الشركة والفرع والمقر الإقليمي",
+            "description": "للفرع والشركة التابعة والمقر الإقليمي أغراض والتزامات مختلفة. يوضح برايم ليكس ما يمكن لكل منها مزاولته، وما يلزم من الشركة الأم، وأيها أنسب لنشاطك في المملكة.",
+            "steps": [
+              "نقارن الأنشطة المسموحة والالتزامات.",
+              "نجهز قرارات الشركة الأم ومستنداتها.",
+              "نستكمل التسجيل ونتابع الموافقات."
+            ],
+            "cta": "قارن بين خياراتك"
+          }
+        ]
+      },
+      {
+        "title": "التشغيل والامتثال",
+        "services": [
+          {
+            "title": "التوظيف والتوطين",
+            "headline": "وظّف بعقود وسياسات سليمة",
+            "description": "قبل أول توظيف، تحتاج إلى عقود متوافقة مع النظام وسياسات داخلية وخطة للتوطين. يوضح برايم ليكس المتطلبات المرتبطة بنشاطك وحجم منشأتك، ويصوغ المستندات التي يحتاجها فريقك.",
+            "steps": [
+              "نراجع أنظمة العمل المطبقة عليك.",
+              "نصوغ العقود وسياسات العمل.",
+              "نخطط للتوطين والالتزامات المستمرة."
+            ],
+            "cta": "استعد للتوظيف"
+          },
+          {
+            "title": "التراخيص التجارية",
+            "headline": "احصل على الموافقات التي يحتاجها نشاطك",
+            "description": "تحتاج بعض الأنشطة إلى موافقات بلدية أو قطاعية إضافة إلى السجل التجاري. يحدد برايم ليكس التراخيص المطلوبة منك، ويرتب خطواتها، ويتابعها مع الجهات المختصة.",
+            "steps": [
+              "نحدد التراخيص المطلوبة لنشاطك.",
+              "نجهز مستندات كل جهة.",
+              "نتابع الموافقات والتجديدات."
+            ],
+            "cta": "تحقق من تراخيصك"
+          },
+          {
+            "title": "حوكمة الشركات",
+            "headline": "نظّم قرارات شركتك وسجلاتها",
+            "description": "يحمي وضوح الصلاحيات ودقة السجلات الشركة والشركاء. يحدد برايم ليكس من يملك صلاحية القرار والتوقيع، ويعد القرارات، ويساعدك في متابعة الإفصاحات والتحديثات الدورية.",
+            "steps": [
+              "نراجع عقد التأسيس والصلاحيات المفوضة.",
+              "نصوغ القرارات وسياسات الحوكمة.",
+              "نتابع المتطلبات والتحديثات الدورية."
+            ],
+            "cta": "راجع حوكمة شركتك"
+          }
+        ]
+      },
+      {
+        "title": "العقود التجارية",
+        "services": [
+          {
+            "title": "عقود التوزيع والوكالة",
+            "headline": "ادخل السوق عن طريق شريك محلي",
+            "description": "قد يكون الموزع أو الوكيل خياراً عملياً للبيع قبل تأسيس كيانك، لكن العلاقة تحتاج إلى حدود واضحة. يوضح برايم ليكس النموذج الأنسب لك، ويتحقق من متطلبات القيد، ويصوغ أحكام المنطقة والحصرية والإنهاء.",
+            "steps": [
+              "نقارن بين التوزيع والوكالة والبيع المباشر.",
+              "نصوغ أحكام المنطقة والحصرية والأداء.",
+              "نوضح متطلبات القيد وآلية إنهاء العقد."
+            ],
+            "cta": "ناقش عقد التوزيع"
+          },
+          {
+            "title": "المشاريع المشتركة",
+            "headline": "اتفق مع شريكك على الأسئلة الصعبة مبكراً",
+            "description": "يضيف الشريك المحلي معرفة بالسوق وعلاقات فيه، لكن التوقعات تحتاج إلى توثيق. يساعدك برايم ليكس في الاتفاق على المساهمات والإدارة وتوزيع الأرباح والتخارج، وإدراجها في اتفاقيات الشركاء.",
+            "steps": [
+              "نراجع بيانات الشريك والشروط المقترحة.",
+              "نحدد الإدارة والتمويل وتوزيع الأرباح.",
+              "نصوغ الاتفاقية وأحكام التخارج."
+            ],
+            "cta": "خطط لمشروع مشترك"
+          },
+          {
+            "title": "العقود العابرة للحدود",
+            "headline": "استخدم عقوداً تناسب النظامين",
+            "description": "قد لا يعمل العقد المصمم لسوق آخر كما تتوقع في السعودية. يكيّف برايم ليكس عقودك، ويوائم بين النصين العربي والإنجليزي، ويوضح خيارات القانون الواجب التطبيق وتسوية المنازعات.",
+            "steps": [
+              "نراجع نماذج عقودك الحالية.",
+              "نكيّف الشروط مع المتطلبات السعودية.",
+              "نوائم بين النسختين العربية والإنجليزية."
+            ],
+            "cta": "راجع عقودك"
+          }
+        ]
+      }
+    ]
+  }
+}
