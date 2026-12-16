@@ -1,0 +1,318 @@
+{
+  "en": {
+    "meta": {
+      "title": "Intellectual Property Services in Saudi Arabia | PrimeLex",
+      "description": "Trademark searches and filing, copyright, patents, licensing and enforcement in Saudi Arabia. Discuss your rights with a PrimeLex advisor in Riyadh."
+    },
+    "title": "Intellectual Property Services",
+    "intro": "Whether you are launching a brand, protecting an invention or dealing with a copycat, PrimeLex helps you choose the right protection and put it in place. We prepare your filings with SAIP, draft the agreements around your rights, and act when someone uses them without permission.",
+    "cta": "Talk to us about your rights",
+    "help": "How we help",
+    "choose": "Find the right protection",
+    "type": "What do you want to protect?",
+    "types": [
+      "Brand name",
+      "Logo",
+      "Invention",
+      "Product design",
+      "Creative work",
+      "Software",
+      "Something else"
+    ],
+    "process": "How we work",
+    "steps": [
+      "Discuss what you have created",
+      "Search and assess the risks",
+      "Prepare and follow up on the filing",
+      "Monitor and enforce your rights"
+    ],
+    "people": [
+      "Founders and brand owners",
+      "Creators and inventors",
+      "Companies and franchisors"
+    ],
+    "questions": [
+      "What should I check before choosing a brand name?",
+      "What if someone objects to my trademark?",
+      "When should I protect my invention?",
+      "How do I let others use my brand?",
+      "What can I do about a copycat?"
+    ],
+    "booking": "Discuss your rights with an IP advisor",
+    "bookingNote": "Request a free consultation and tell us what you want to protect and the service you need.",
+    "groups": [
+      {
+        "title": "Trademarks",
+        "services": [
+          {
+            "title": "Trademark Search and Filing",
+            "headline": "Check your name is free before you build on it",
+            "description": "An earlier mark that looks or sounds like yours can stop your application or lead to a dispute later. PrimeLex searches for conflicting marks, explains the risks and helps you choose the classes that fit your business. We then prepare the application and follow it through with SAIP.",
+            "steps": [
+              "Search for identical and similar marks.",
+              "Choose the classes that match your goods and services.",
+              "File the application and respond to requests from SAIP."
+            ],
+            "cta": "Check your trademark"
+          },
+          {
+            "title": "Opposition and Refusals",
+            "headline": "Respond when your application meets an obstacle",
+            "description": "An application can be refused by the examiner or opposed by another owner. PrimeLex reviews the grounds, tells you how strong your position is and prepares the response or appeal. We also oppose published marks that come too close to yours.",
+            "steps": [
+              "Review the refusal or opposition and its deadlines.",
+              "Assess the evidence and the options open to you.",
+              "Prepare the submissions and follow up on the decision."
+            ],
+            "cta": "Discuss an objection"
+          },
+          {
+            "title": "Renewals and Portfolio Monitoring",
+            "headline": "Keep every registration active and under watch",
+            "description": "Registrations lapse when renewals are missed, and conflicting marks can appear at any time. PrimeLex keeps track of your registrations and renewal dates, watches for similar filings and helps you align your protection across the GCC.",
+            "steps": [
+              "Review your registrations and their renewal dates.",
+              "Watch for new marks that conflict with yours.",
+              "Recommend renewals and filings in other markets."
+            ],
+            "cta": "Review your portfolio"
+          }
+        ]
+      },
+      {
+        "title": "Creative Works and Inventions",
+        "services": [
+          {
+            "title": "Copyright Protection",
+            "headline": "Record your authorship and control how your work is used",
+            "description": "Writing, designs, photographs, films and software can all raise copyright questions, especially when several people contributed. PrimeLex clarifies who owns the work, helps with voluntary registration where it is available and drafts the assignments you need.",
+            "steps": [
+              "Identify the work, its authors and its owner.",
+              "Gather the evidence of creation and ownership.",
+              "Prepare registration or assignment documents."
+            ],
+            "cta": "Protect your work"
+          },
+          {
+            "title": "Patents and Industrial Designs",
+            "headline": "Protect the invention before you reveal it",
+            "description": "Disclosing an invention too early can affect your right to protect it. PrimeLex looks at whether a patent or an industrial design suits what you have created, coordinates the technical documents with specialists and follows up on the application.",
+            "steps": [
+              "Discuss the invention in confidence and check what has been disclosed.",
+              "Choose between patent and design protection.",
+              "Coordinate the filing and respond to examination."
+            ],
+            "cta": "Discuss your invention"
+          },
+          {
+            "title": "Trade Secrets and Confidentiality",
+            "headline": "Keep valuable know-how inside your business",
+            "description": "Formulas, customer lists and methods are only as safe as the steps you take to guard them. PrimeLex reviews who has access to your confidential information and drafts the agreements and internal policies that help keep it confidential.",
+            "steps": [
+              "Identify the information that needs protection.",
+              "Draft confidentiality terms for staff and partners.",
+              "Advise on what to do after a suspected leak."
+            ],
+            "cta": "Protect your know-how"
+          }
+        ]
+      },
+      {
+        "title": "Licensing and Enforcement",
+        "services": [
+          {
+            "title": "Licensing and Franchising",
+            "headline": "Let others use your brand on clear terms",
+            "description": "A licence or franchise can grow your business, or weaken your brand if its limits are unclear. PrimeLex drafts and negotiates agreements that set the scope, fees, quality standards and what happens when the relationship ends.",
+            "steps": [
+              "Agree the scope, territory and commercial terms.",
+              "Draft or review the agreement in Arabic and English.",
+              "Advise on any recording or disclosure requirements."
+            ],
+            "cta": "Discuss a licence or franchise"
+          },
+          {
+            "title": "Infringement and Counterfeits",
+            "headline": "Act quickly when someone copies you",
+            "description": "When a copy appears in shops or online, early evidence matters. PrimeLex helps you document the infringement, sends a legal notice where appropriate and prepares complaints to the competent authorities or platforms.",
+            "steps": [
+              "Collect and preserve evidence of the infringement.",
+              "Send a notice or submit a takedown request.",
+              "File a complaint and follow up on the action taken."
+            ],
+            "cta": "Report an infringement"
+          },
+          {
+            "title": "IP Disputes",
+            "headline": "Resolve a dispute over ownership or use",
+            "description": "Disputes can arise between partners, former employees or competitors. PrimeLex assesses your rights and evidence, looks for a settlement that protects your business and prepares your case if it needs to go further.",
+            "steps": [
+              "Review the rights, contracts and evidence.",
+              "Set out the options for settlement or a claim.",
+              "Prepare the file and follow the dispute through."
+            ],
+            "cta": "Discuss a dispute"
+          }
+        ]
+      }
+    ]
+  },
+  "ar": {
+    "meta": {
+      "title": "خدمات الملكية الفكرية في السعودية | برايم ليكس",
+      "description": "تسجيل العلامات التجارية وحقوق المؤلف وبراءات الاختراع وعقود الترخيص وإنفاذ الحقوق في السعودية. ناقش حقوقك مع فريق برايم ليكس في الرياض."
+    },
+    "title": "خدمات الملكية الفكرية",
+    "intro": "تبي تطلق علامتك، تحمي اختراعك أو توقف من يقلّدك؟ في برايم ليكس نساعدك في اختيار الحماية المناسبة وإتمام إجراءاتها. نجهز طلباتك لدى SAIP ونصوغ العقود المرتبطة بحقوقك، ونتحرك عند استخدامها دون إذنك.",
+    "cta": "كلّمنا عن حقوقك",
+    "help": "كيف نساعدك",
+    "choose": "وش الحماية اللي تحتاجها؟",
+    "type": "وش تبي تحمي؟",
+    "types": [
+      "اسم تجاري",
+      "شعار",
+      "اختراع",
+      "تصميم منتج",
+      "عمل إبداعي",
+      "برنامج",
+      "شيء آخر"
+    ],
+    "process": "كيف نتابع طلبك؟",
+    "steps": [
+      "نناقش ما ابتكرته",
+      "نبحث ونقيّم المخاطر",
+      "نجهز الطلب ونتابعه",
+      "نراقب حقوقك وننفذها"
+    ],
+    "people": [
+      "المؤسسون وأصحاب العلامات",
+      "المبدعون والمخترعون",
+      "الشركات ومانحو الامتياز"
+    ],
+    "questions": [
+      "وش أراجع قبل ما أختار اسم علامتي؟",
+      "وش أسوي إذا اعترض أحد على علامتي؟",
+      "متى أحمي اختراعي؟",
+      "كيف أسمح لغيري باستخدام علامتي؟",
+      "وش أسوي إذا أحد قلّد منتجي؟"
+    ],
+    "booking": "عندك استفسار عن حماية حقوقك؟",
+    "bookingNote": "اطلب استشارة مجانية من فريق برايم ليكس، ووضّح لنا وش تبي تحمي والخدمة اللي تحتاجها.",
+    "groups": [
+      {
+        "title": "العلامات التجارية",
+        "services": [
+          {
+            "title": "فحص العلامة التجارية وتسجيلها",
+            "headline": "تأكد أن الاسم متاح قبل أن تبني عليه",
+            "description": "قد تتسبب علامة سابقة تشبه علامتك في رفض طلبك أو في نزاع لاحق. يبحث برايم ليكس عن العلامات المتعارضة ويوضح لك المخاطر، ويساعدك في اختيار الفئات المناسبة لنشاطك. ثم نجهز الطلب ونتابعه لدى SAIP.",
+            "steps": [
+              "نبحث عن العلامات المطابقة والمشابهة.",
+              "نحدد الفئات المناسبة لمنتجاتك وخدماتك.",
+              "نودع الطلب ونرد على ملاحظات SAIP."
+            ],
+            "cta": "افحص علامتك التجارية"
+          },
+          {
+            "title": "الاعتراضات وقرارات الرفض",
+            "headline": "تعامل مع ما يعيق تسجيل علامتك",
+            "description": "قد يُرفض الطلب عند الفحص أو يعترض عليه مالك علامة أخرى. يراجع برايم ليكس الأسباب ويوضح لك مدى قوة موقفك، ويعد الرد أو التظلم. كما نعترض على العلامات المنشورة التي تقترب من علامتك.",
+            "steps": [
+              "نراجع قرار الرفض أو الاعتراض والمواعيد المرتبطة به.",
+              "نقيّم الأدلة والخيارات المتاحة لك.",
+              "نعد المذكرات ونتابع القرار."
+            ],
+            "cta": "ناقش الاعتراض معنا"
+          },
+          {
+            "title": "التجديد ومراقبة المحفظة",
+            "headline": "حافظ على سريان تسجيلاتك وراقب ما يهددها",
+            "description": "قد تفقد التسجيل إذا فاتك موعد التجديد، وقد تظهر علامات متعارضة في أي وقت. يتابع برايم ليكس تسجيلاتك ومواعيد تجديدها، ويرصد الطلبات المشابهة، ويساعدك في مواءمة حمايتك في دول الخليج.",
+            "steps": [
+              "نراجع تسجيلاتك ومواعيد تجديدها.",
+              "نرصد العلامات الجديدة المتعارضة مع علامتك.",
+              "نوصي بالتجديد أو التسجيل في أسواق أخرى."
+            ],
+            "cta": "راجع محفظتك"
+          }
+        ]
+      },
+      {
+        "title": "الأعمال الإبداعية والاختراعات",
+        "services": [
+          {
+            "title": "حماية حقوق المؤلف",
+            "headline": "أثبت تأليفك وتحكّم في استخدام عملك",
+            "description": "تثير النصوص والتصاميم والصور والأفلام والبرمجيات أسئلة عن حقوق المؤلف، خاصة إذا شارك فيها أكثر من شخص. يوضح برايم ليكس من يملك العمل، ويساعدك في التسجيل الاختياري متى كان متاحاً، ويصوغ عقود التنازل اللازمة.",
+            "steps": [
+              "نحدد العمل ومؤلفيه ومالكه.",
+              "نجمع ما يثبت التأليف والملكية.",
+              "نعد مستندات التسجيل أو التنازل."
+            ],
+            "cta": "احمِ عملك"
+          },
+          {
+            "title": "براءات الاختراع والتصاميم الصناعية",
+            "headline": "احمِ اختراعك قبل أن تكشف عنه",
+            "description": "قد يؤثر الإفصاح المبكر عن الاختراع في حقك في حمايته. يدرس برايم ليكس ما إذا كانت البراءة أو التصميم الصناعي أنسب لما ابتكرته، وينسق المستندات الفنية مع المختصين، ويتابع الطلب.",
+            "steps": [
+              "نناقش الاختراع بسرية ونتحقق مما سبق الإفصاح عنه.",
+              "نحدد الأنسب بين البراءة والتصميم الصناعي.",
+              "ننسق الإيداع ونتابع ملاحظات الفحص."
+            ],
+            "cta": "ناقش اختراعك"
+          },
+          {
+            "title": "الأسرار التجارية والسرية",
+            "headline": "أبقِ معرفتك القيّمة داخل منشأتك",
+            "description": "تعتمد حماية الوصفات وقوائم العملاء وأساليب العمل على ما تتخذه من خطوات للحفاظ على سريتها. يراجع برايم ليكس من يطّلع على معلوماتك السرية، ويصوغ الاتفاقيات والسياسات الداخلية التي تساعد في حمايتها.",
+            "steps": [
+              "نحدد المعلومات التي تحتاج إلى حماية.",
+              "نصوغ أحكام السرية للموظفين والشركاء.",
+              "نوضح ما يلزم عند الاشتباه في تسريبها."
+            ],
+            "cta": "احمِ أسرارك التجارية"
+          }
+        ]
+      },
+      {
+        "title": "التراخيص وإنفاذ الحقوق",
+        "services": [
+          {
+            "title": "التراخيص والامتياز التجاري",
+            "headline": "اسمح لغيرك باستخدام علامتك بشروط واضحة",
+            "description": "قد يوسّع الترخيص أو الامتياز نشاطك، وقد يضعف علامتك إذا لم تتضح حدوده. يصوغ برايم ليكس العقود ويتفاوض عليها لتحديد النطاق والمقابل ومعايير الجودة وما يترتب على انتهاء العلاقة.",
+            "steps": [
+              "نحدد النطاق والمنطقة والشروط التجارية.",
+              "نصوغ العقد أو نراجعه بالعربية والإنجليزية.",
+              "نوضح متطلبات القيد أو الإفصاح إن وجدت."
+            ],
+            "cta": "ناقش الترخيص أو الامتياز"
+          },
+          {
+            "title": "التعدي والتقليد",
+            "headline": "تحرّك بسرعة إذا قلّدك أحد",
+            "description": "عند ظهور نسخة مقلدة في السوق أو على الإنترنت، يكون توثيق الأدلة مبكراً مهماً. يساعدك برايم ليكس في إثبات التعدي، ويوجه إنذاراً قانونياً عند الاقتضاء، ويعد الشكاوى للجهات المختصة أو المنصات.",
+            "steps": [
+              "نجمع أدلة التعدي ونحفظها.",
+              "نوجه إنذاراً أو نطلب إزالة المحتوى.",
+              "نقدم الشكوى ونتابع الإجراء المتخذ."
+            ],
+            "cta": "أبلغنا عن التعدي"
+          },
+          {
+            "title": "منازعات الملكية الفكرية",
+            "headline": "عالج الخلاف على الملكية أو الاستخدام",
+            "description": "قد ينشأ الخلاف مع شريك أو موظف سابق أو منافس. يقيّم برايم ليكس حقوقك وأدلتك، ويبحث عن تسوية تحمي نشاطك، ويجهز ملفك إذا احتاج النزاع إلى إجراء آخر.",
+            "steps": [
+              "نراجع الحقوق والعقود والأدلة.",
+              "نوضح خيارات التسوية أو المطالبة.",
+              "نجهز الملف ونتابع النزاع."
+            ],
+            "cta": "ناقش النزاع معنا"
+          }
+        ]
+      }
+    ]
+  }
+}
