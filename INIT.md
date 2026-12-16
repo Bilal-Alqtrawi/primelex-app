@@ -95,7 +95,7 @@ public/             Default create-next-app SVGs, unused
 3. `views/home/Home.tsx` passes `openContact` to Header, Hero and Services to focus `#contact`.
 4. Theme is independent of React tree: `ThemeSwitcher` toggles `.light` on
    `<html>` and persists `localStorage["primelex-theme"]`; default is **dark**.
-5. Section anchors used by nav: `#hero`, `#services`, `#about`, `#why-primelex`, `#clients` (TrustedBy), `#contact`, `#footer`.
+5. Section anchors used by nav: `#services`, `#why-primelex`, `#contact`. `#clients` (TrustedBy), `#hero` and `#footer` exist but are not in the menu.
 
 ## 5. Copy / i18n rules (important)
 
