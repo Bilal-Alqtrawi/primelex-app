@@ -2,35 +2,40 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type Ref } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, Search, Map, Blocks, Store, HardHat, Ellipsis, Plus, FileCheck2, Scale, KeyRound, CalendarDays, PanelTop, Square, ArrowUpRight, Check, ChevronRight, Building2, House, Landmark, Mail, MessageCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowDown, Search, Plus, CalendarDays, ArrowUpRight, Check, Mail, MessageCircle } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import SiteHeader from "@/components/layout/Header";
 import SiteFooter from "@/components/layout/Footer";
-import ConsultationModal from "@/components/modals/ConsultationModal";
-import type catalogue from "@/lib/registry.json";
-import styles from "./registry.module.css";
-import { redirect } from "next/navigation";
+import Breadcrumb from "@/components/ui/Breadcrumb";
+import { saveRequest } from "@/lib/consultation";
+import type { ServiceSlug } from "@/lib/routes";
+import type { Catalogue, Service } from "@/lib/services";
+import { PRESENTATION } from "./presentation";
+import styles from "./service.module.css";
 
 const Header = memo(SiteHeader);
 const Footer = memo(SiteFooter);
 const container = "max-w-6xl mx-auto px-4 sm:px-6";
 const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-const propertyIcons = [Map, House, Building2, Blocks, Store, HardHat, Ellipsis];
-const topics = [
-  { id: 11, Icon: KeyRound },
-  { id: 21, Icon: Scale },
-  { id: 26, Icon: FileCheck2 },
-];
-const peopleIcons = [House, Building2, Landmark];
 
-type Catalogue = (typeof catalogue)["en" | "ar"];
-type Service = Catalogue["groups"][number]["services"][number];
+interface ServiceDetailsProps {
+  slug: ServiceSlug;
+  data: Catalogue;
+}
 
-export default function Registry({ data, standalone = false }: { data: Catalogue; standalone?: boolean }) {
-  const { t } = useLang();
-  const r = t.registry;
+/** The detail page shared by every service: copy comes from lib/services, icons from presentation.ts. */
+export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
+  const { home, t } = useLang();
+  const router = useRouter();
+  const r = t.service;
+  const { typeIcons } = PRESENTATION[slug];
+  /** The registry keeps its own dark gold palette; other services follow the site theme. */
+  const gold = slug === "real-estate-registry";
+  /** The registry also stands on its own, without the site header and footer. */
+  const standalone = gold;
   const heroButton = useRef<HTMLButtonElement>(null);
   const booking = useRef<HTMLElement>(null);
   const bookingButton = useRef<HTMLButtonElement>(null);
@@ -49,16 +54,17 @@ export default function Registry({ data, standalone = false }: { data: Catalogue
   }, []);
 
   const services = useMemo(() => data.groups.flatMap(group => group.services), [data]);
-  const [property, setProperty] = useState(0);
+  const [type, setType] = useState(0);
   const [index, setIndex] = useState(0);
-  const [open, setOpen] = useState(false);
-  const consult = useCallback(() => setOpen(true), []);
+  /** Every request goes to the homepage contact form, with the service filled in. */
+  const consult = useCallback((message?: string) => {
+    saveRequest({ slug, message });
+    router.push(home + "#contact");
+  }, [slug, home, router]);
+  const ask = useCallback(() => consult(), [consult]);
   const current = services[index];
-  const PropertyIcon = propertyIcons[property];
-  const subject = r.types[property] + " — " + current.title;
-  const email = "mailto:advisory@primelexlawyers.com?subject=" + encodeURIComponent(subject);
-
-  
+  const TypeIcon = typeIcons[type];
+  const subject = data.types[type] + " — " + current.title;
 
   const selectService = useCallback((id: number) => {
     setIndex(id);
@@ -68,23 +74,23 @@ export default function Registry({ data, standalone = false }: { data: Catalogue
   }, []);
 
   return (
-    <div className={styles.page}>
-      {!standalone && <Header onOpenConsult={consult} />}
+    <div className={gold ? `${styles.page} ${styles.gold} registry-theme` : styles.page}>
+      {!standalone && <Header active="#services" onOpenConsult={ask} />}
       <main className={styles.registry}>
-        <RegistryHero data={data} standalone={standalone} consult={consult} heroButton={heroButton} />
+        <ServiceHero slug={slug} data={data} standalone={standalone} consult={ask} heroButton={heroButton} />
         <div className={`${container} ${styles.sections}`}>
         <section id="finder" className="scroll-mt-28">
-          <h2>{r.choose}</h2>
+          <h2>{data.choose}</h2>
           <fieldset className="mb-6">
-            <legend className="mb-3 font-semibold">{r.type}</legend>
+            <legend className="mb-3 font-semibold">{data.type}</legend>
             <div className={styles.properties}>
-              {r.types.map((type,i) => {
-                const Icon = propertyIcons[i];
+              {data.types.map((label,i) => {
+                const Icon = typeIcons[i];
                 return (
-                  <button key={type} aria-pressed={property === i} onClick={() => setProperty(i)}>
+                  <button key={label} aria-pressed={type === i} onClick={() => setType(i)}>
                     <Icon size={23} strokeWidth={1.6} />
-                    {type}
-                    {property === i && <Check size={14} className="absolute end-2 top-2" />}
+                    {label}
+                    {type === i && <Check size={14} className="absolute end-2 top-2" />}
                   </button>
                 );
               })}
@@ -101,12 +107,12 @@ export default function Registry({ data, standalone = false }: { data: Catalogue
               <ul className="space-y-3 mt-3 mb-7">
                 {current.steps.map(step => <li key={step} className="flex gap-3"><Check className="size-5 shrink-0 text-primary mt-1" />{step}</li>)}
               </ul>
-              <a className={styles.action} href={email}>{current.cta}<Mail className="shrink-0 size-4" /></a>
+              <button type="button" className={styles.action} onClick={() => consult(subject)}>{current.cta}<ArrowUpRight className="shrink-0 size-4 rtl:-scale-x-100" /></button>
               </div>
             </article>
           </div>
         </section>
-        <RegistryInfo services={services} consult={consult} selectService={selectService} />
+        <ServiceInfo slug={slug} data={data} services={services} consult={ask} selectService={selectService} />
         <section ref={booking} className={styles.booking}>
           <svg className={styles.parcels} viewBox="0 0 480 360" aria-hidden="true" fill="none" stroke="currentColor">
             <defs>
@@ -125,20 +131,20 @@ export default function Registry({ data, standalone = false }: { data: Catalogue
           </svg>
           <div>
             <div className={styles.bookingLabel}>
-              <Logo className="size-5" />{r.title}
+              <Logo className="size-5" />{data.title}
             </div>
-            <h2>{r.booking}</h2>
-            <p className="leading-7 text-muted-foreground">{r.bookingNote}</p>
+            <h2>{data.booking}</h2>
+            <p className="leading-7 text-muted-foreground">{data.bookingNote}</p>
           </div>
           <div className={styles.bookingSummary}>
             <div className="flex justify-between gap-3 text-sm">
               <span className="inline-flex items-center gap-2">
-                <PropertyIcon className="size-5 shrink-0 text-primary" />{r.types[property]}
+                <TypeIcon className="size-5 shrink-0 text-primary" />{data.types[type]}
               </span>
               <a href="#finder" className="underline underline-offset-4">{r.change}</a>
             </div>
             <h3 className="font-semibold text-xl my-4">{current.title}</h3>
-            <button ref={bookingButton} className={`${styles.action} ${styles.orbit}`} onClick={() => redirect(`/#contact`)}>
+            <button ref={bookingButton} className={`${styles.action} ${styles.orbit}`} onClick={() => consult(subject)}>
               <CalendarDays size={18} />{t.footer.ctaBtn}
             </button>
           </div>
@@ -146,12 +152,13 @@ export default function Registry({ data, standalone = false }: { data: Catalogue
         </div>
       </main>
       {!standalone && <Footer registry />}
-      <ConsultationModal open={open} onClose={() => setOpen(false)} registrySubject={subject} />
+      {!gold && <ThemeSwitcher />}
     </div>
   );
 }
 
-const RegistryHero = memo(function RegistryHero({ data, standalone, consult, heroButton }: {
+const ServiceHero = memo(function ServiceHero({ slug, data, standalone, consult, heroButton }: {
+  slug: ServiceSlug;
   data: Catalogue;
   standalone: boolean;
   consult: () => void;
@@ -160,42 +167,29 @@ const RegistryHero = memo(function RegistryHero({ data, standalone, consult, her
   const { home, lang, t, toggleLang } = useLang();
   const words = data.title.split(" ");
   const split = lang === "ar" ? 1 : 2;
-  const r = t.registry;
+  const r = t.service;
   return (
     <section className={styles.hero}>
       <div className={styles.photo} aria-hidden="true">
         <div className={styles.city}>
-          <Image src="/registry-riyadh.webp" alt="" fill preload
+          <Image src={PRESENTATION[slug].photo} alt="" fill preload
             sizes="(min-width: 896px) 56vw, 100vw" />
         </div>
       </div>
-      <div className={`${container} ${styles.controls} flex flex-wrap items-center justify-between gap-3`}>
-        {standalone ? (
-          <button onClick={toggleLang} className="rounded-full border border-border bg-card px-4 py-2 text-sm">
+      <div className={`${container} ${styles.controls} flex items-center justify-between gap-3`}>
+        <Breadcrumb
+          parents={[{ label: r.home, to: home }, { label: t.nav[1].label, to: home + t.nav[1].href }]}
+          current={data.title}
+        />
+        {standalone && (
+          <button type="button" onClick={toggleLang} aria-label={lang === "ar" ? "English" : "العربية"}
+            className="shrink-0 rounded-full border border-border bg-card px-4 py-2 text-sm">
             {lang === "en" ? "AR" : "EN"}
           </button>
-        ) : null}
-        <nav aria-label={r.display} className="inline-flex rounded-full border border-border bg-card p-1 text-xs font-semibold sm:text-sm">
-          {[
-            { label: r.full, path: "/services/real-estate-registry", active: !standalone, Icon: PanelTop },
-            { label: r.standalone, path: "/services/real-estate-registry/standalone", active: standalone, Icon: Square },
-          ].map(({ label, path, active, Icon }) => (
-            <Link key={path} prefetch={false} href={(lang === "ar" ? "/ar" : "") + path} aria-current={active ? "page" : undefined}
-              className="inline-flex items-center gap-2 rounded-full px-3 py-2 hover:bg-primary/10 aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground">
-              <Icon size={15} />{label}
-            </Link>
-          ))}
-        </nav>
+        )}
       </div>
       <div className={`${container} ${styles.heroContent}`}>
         <div className={styles.copy}>
-          {!standalone && (
-            <nav className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-5">
-              <Link href={home}>{r.home}</Link><ChevronRight className="size-3 rtl:rotate-180" />
-              <Link href={home + "#practice-os"}>{t.nav[1].label}</Link><ChevronRight className="size-3 rtl:rotate-180" />
-              <span aria-current="page">{data.title}</span>
-            </nav>
-          )}
           <h1 className="text-4xl sm:text-5xl font-semibold leading-tight text-balance">
             {words.slice(0, split).join(" ")}{" "}
             <span className="ltr:block">{words.slice(split).join(" ")}</span>
@@ -206,13 +200,13 @@ const RegistryHero = memo(function RegistryHero({ data, standalone, consult, her
               {data.cta}<ArrowUpRight className="size-4 rtl:-scale-x-100" />
             </button>
             <a className="inline-flex gap-2 items-center border border-foreground/40 rounded-full px-5 py-3 text-sm hover:bg-foreground/10"
-              href={phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(r.title) : "mailto:advisory@primelexlawyers.com?subject=" + encodeURIComponent(r.title)}>
+              href={phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(data.title) : "mailto:advisory@primelexlawyers.com?subject=" + encodeURIComponent(data.title)}>
               {phone ? <MessageCircle size={17} /> : <Mail size={17} />}{phone ? r.whatsapp : r.email}
             </a>
           </div>
         </div>
       </div>
-      <a href="#finder" aria-label={r.choose} className={styles.scrollCue}>
+      <a href="#finder" aria-label={data.choose} className={styles.scrollCue}>
         <ArrowDown size={18} strokeWidth={1.5} />
       </a>
     </section>
@@ -228,7 +222,7 @@ const ServiceSearch = memo(function ServiceSearch({ data, services, current, sel
   data: Catalogue;
   current: Service;
 }) {
-  const r = useLang().t.registry;
+  const r = useLang().t.service;
   const [query, setSearch] = useState("");
   const term = query.trim().toLowerCase();
   const groups = !term ? data.groups : data.groups.map(group => ({
@@ -264,17 +258,20 @@ const ServiceSearch = memo(function ServiceSearch({ data, services, current, sel
   );
 });
 
-const RegistryInfo = memo(function RegistryInfo({ services, consult, selectService }: ServiceSelection & {
+const ServiceInfo = memo(function ServiceInfo({ slug, data, services, consult, selectService }: ServiceSelection & {
+  slug: ServiceSlug;
+  data: Catalogue;
   consult: () => void;
 }) {
-  const r = useLang().t.registry;
+  const r = useLang().t.service;
+  const { peopleIcons, faq, topics } = PRESENTATION[slug];
   const [question, setQuestion] = useState<number | null>(0);
   return (
     <>
     <section>
-        <h2>{r.process}</h2>
+        <h2>{data.process}</h2>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {r.steps.map((step,i) => <li key={step} className="flex sm:block items-center gap-4 font-medium leading-relaxed">
+          {data.steps.map((step,i) => <li key={step} className="flex sm:block items-center gap-4 font-medium leading-relaxed">
             <span className={styles.stepNumber}>0{i+1}</span>{step}
           </li>)}
         </ol>
@@ -282,7 +279,7 @@ const RegistryInfo = memo(function RegistryInfo({ services, consult, selectServi
       <section>
         <h2>{r.audience}</h2>
         <div className="grid md:grid-cols-3 gap-4">
-          {r.people.map((person,i) => {
+          {data.people.map((person,i) => {
             const Icon = peopleIcons[i];
             return <div key={person} className={styles.audienceCard}><Icon className="text-primary" />{person}</div>;
           })}
@@ -296,7 +293,7 @@ const RegistryInfo = memo(function RegistryInfo({ services, consult, selectServi
           </button>
         </div>
         <div>
-          {r.questions.map((label,i) => (
+          {data.questions.map((label,i) => (
             <div key={i} className={styles.question}>
               <h3>
                 <button aria-expanded={question === i} aria-controls={"answer-" + i}
@@ -306,7 +303,7 @@ const RegistryInfo = memo(function RegistryInfo({ services, consult, selectServi
               </h3>
               <div id={"answer-" + i} aria-hidden={question !== i}>
                 <div className="overflow-hidden">
-                  <p className="pb-6 leading-7 text-muted-foreground">{services[[1,2,19,11,18][i]].description}</p>
+                  <p className="pb-6 leading-7 text-muted-foreground">{services[faq[i]].description}</p>
                 </div>
               </div>
             </div>

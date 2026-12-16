@@ -1,0 +1,89 @@
+/* The photo stands in an arched gateway: two outer arches, steps below,
+   and the logo radiating from the centre of the arch. Symmetrical, so it needs no RTL variant. */
+.portal {
+  --gap: clamp(.55rem, 1.2vw, 1.05rem);
+  position: relative;
+  isolation: isolate;
+  width: min(27rem, 100% - 4.5 * var(--gap));
+  margin-inline: auto;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 27 / 34;
+  overflow: hidden;
+  border-radius: 100vw 100vw 0 0;
+}
+/* Deepen the foot of the photo so it settles onto the steps, and light its edge. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(transparent 72%, rgb(9 11 16 / 45%));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%);
+}
+
+.line {
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--gap) * -1) calc(var(--gap) * -1) 0;
+  border: 1.5px solid var(--primary);
+  border-bottom: 0;
+  border-radius: 100vw 100vw 0 0;
+}
+.line + .line {
+  inset: calc(var(--gap) * -2) calc(var(--gap) * -2) 0;
+  border-width: 1px;
+  opacity: .45;
+}
+
+.steps::before, .steps::after {
+  content: "";
+  display: block;
+  height: clamp(.5rem, .9vw, .75rem);
+  margin-inline: calc(var(--gap) * -2.6);
+  background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--primary) 30%, var(--secondary)), var(--secondary));
+  border-top: 1.5px solid var(--primary);
+}
+.steps::after { margin-inline: calc(var(--gap) * -3.8); }
+.steps { filter: drop-shadow(0 28px 26px rgb(0 0 0 / 28%)); }
+
+/* Centred on the arch: its radius is half the width, which is 39.7% of the photo's height. */
+.portal .sun, .halo {
+  position: absolute;
+  z-index: -2;
+  width: 168%;
+  height: auto;
+  aspect-ratio: 1;
+  left: -34%;
+  top: 0;
+  margin-top: -34%;
+  pointer-events: none;
+}
+/* Fine lines, like the arches, with a breath of colour inside. */
+.portal .sun {
+  fill: color-mix(in srgb, currentColor 14%, transparent);
+  stroke: currentColor;
+  stroke-width: .22;
+  opacity: .8;
+}
+.halo { scale: 1.2; }
+
+/* The photo rises once, then the arches open around it. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo { animation: rise 1.2s cubic-bezier(.22, 1, .36, 1) both; }
+  .photo img { animation: settle 1.9s cubic-bezier(.22, 1, .36, 1) both; }
+  .line { transform-origin: bottom; animation: arch .9s .55s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .line + .line { animation-delay: .75s; }
+}
+@keyframes rise {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes settle {
+  from { scale: 1.12; }
+}
+@keyframes arch {
+  from { transform: scale(.92); opacity: 0; }
+}
