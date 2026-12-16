@@ -33,14 +33,16 @@ app/
   ../views/home/Home.tsx    Client composition and visibility observer, links consultation buttons to #contact
   favicon.ico       Transparent PrimeLex mark from components/Logo.tsx (16–256 px)
   globals.css       Tailwind v4 theme + ALL design-system tokens & utilities
-instrumentation-client.ts  Starts the loading bar on every client navigation
+instrumentation-client.ts  Starts the loading bar and the scroll to top on every client navigation
 components/
   NavigationProgress.tsx  Loading bar, plus the turning logo after 350 ms, mounted in the root layout. Call startProgress() (progress.ts) before a full page load
+  ScrollToTop.tsx    Opens every new page at its top, and scrolls smoothly when a header or footer link points to the page already open (Next.js does not). scroll.ts carries the flag set in instrumentation-client.ts
   HomeReturn.tsx     Brief logo transition on service-to-home navigation (respects reduced motion)
   LanguageProvider.tsx  EN/AR context and URL language switching
   ThemeSwitcher.tsx     Fixed bottom-right light/dark/system toggle (adds `.light`)
   CustomCursor.tsx      Two-layer custom cursor, fine pointer, >4 cores and motion enabled, no idle loop
   ConsultCta.tsx        Closing call-to-action card above the footer (nash-cta-mesh), links to the homepage #contact. Used on the about page
+  useLiteMode.ts        True on weak devices (4 cores or fewer, 4 GB or less, data saver, or under about 40 fps measured once after load). Home and AboutPage put it on their root as data-lite, which stops looping effects, reveals, blur and the custom cursor (end of globals.css), the moving client band (TrustedBy.module.css) and the scroll-driven steps (Process.module.css)
   useVisibility.ts      Observer hook shared by Home and AboutPage: sets data-visible for Reveal and the looping effects
   Logo.tsx              Inline SVG 8-spoke mark, currentColor, size via className
   layout/Header.tsx     Sticky glass pill nav (`active` marks the current page), mobile menu, AR/EN toggle, CTA
@@ -52,8 +54,8 @@ components/
 views/home/
   Hero.tsx          Badge, headline, CTAs, 4 metric cards
   TrustedBy.tsx     #clients, moving orange band of client groups from the live site (runs while [data-loop] is visible); switches to real logos once LOGOS is filled
-  Services.tsx      #services, full-width Real Estate Registry card (site colors, highlighted as active), then ServiceSlider
-  ServiceSlider.tsx Looping 3D coverflow of the nine live-site services: drag, keys, dots (ServiceSlider.module.css). ICONS match t.services.list by position
+  Services.tsx      #services, ServiceCards, then the full-width Real Estate Registry card (site colors, highlighted, no photo)
+  ServiceCards.tsx  3x3 grid of the nine live-site services (2 columns on tablet, 1 on mobile). A card grows into a native <dialog> with its details, whose button opens #contact with the service chosen. ICONS and the first nine t.contact.services match t.services.list by position
   Practice.tsx      NOT MOUNTED (commented out in Home.tsx). Tabbed "Legal OS" panel with 4 pillars + delivery items
   About.tsx         #about, short intro and two figures, links to /about
   WhyPrimeLex.tsx   One wide charcoal card with the large logo mark, then three cards. Icons match t.why.reasons by position
@@ -71,10 +73,10 @@ views/insights/
   ArticleCard.tsx     Card, featured card, Meta, and Cover (photo, or a drawn cover with the category icon when image is null)
   ArticleNotFound.tsx Shown with a 404 for unknown slugs
 views/services/
-  ServiceDetails.tsx  Detail page shared by every service. Breadcrumb sits in the top row. Follows the site theme with a ThemeSwitcher and the site header and footer; only real-estate-registry is standalone (no header or footer, its own language button) and dark gold (.gold here plus .registry-theme in globals.css). Native cursor, full-viewport photo hero, searchable services, sticky FAQ, consultation panel with a moving gold edge.
+  ServiceDetails.tsx  Detail page shared by every service in SERVICE_PAGES (only real-estate-registry today; the others are commented out in lib/routes.ts and redirect to /#services). Breadcrumb sits in the top row. Follows the site theme with a ThemeSwitcher and the site header and footer; only real-estate-registry is standalone (no header or footer, its own language button) and dark gold (.gold here plus .registry-theme in globals.css). Native cursor, full-viewport photo hero, searchable services, sticky FAQ, consultation panel with a moving gold edge.
   service.module.css  Its palette and layout. Scope all colors to the local .page wrapper, never body, since cached routes can stay mounted.
   presentation.ts     Photo, icons, FAQ answer positions and highlights per service, matched by position to the JSON
-lib/routes.ts       Languages, service slugs and URL helpers (single source)
+lib/routes.ts       Languages, service slugs, SERVICE_PAGES (services that have a detail page) and URL helpers (single source). SERVICE_SLUGS also holds the article categories, so keep all four there
 lib/services.ts     Server-side map of slug to bilingual catalogue, plus its types
 lib/services/*.json Bilingual copy and metadata per service. real-estate-registry comes from the supplied Word file (31 services); the other three have 9 each
 lib/insights.ts     Articles: types, search, pagination, related. loadArticles() is the only place that knows the source; swap it for the backend fetch
@@ -148,7 +150,7 @@ Custom utilities (use these, don't reinvent):
   add nav/footer anchor, use `<SectionHeading>` for the heading, wrap content in `<Reveal>`.
 - **New practice pillar**: add key to `practice.pillars` in both languages, add
   icon in `Practice.tsx` `ICONS` map, extend `PillarKey`.
-- **New service page**: add the slug to `lib/routes.ts`, `lib/services/<slug>.json`, its entry in
+- **New service page**: add the slug to `SERVICE_SLUGS` and `SERVICE_PAGES` in `lib/routes.ts`, `lib/services/<slug>.json`, its entry in
   `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`.
 - **New article**: add an object to `lib/insights/articles.json`; listing, search, related, sitemap and metadata follow.
 - **New UI primitive**: put it in `components/ui/`, keep it client-safe and

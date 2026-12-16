@@ -23,17 +23,21 @@
   align-items: center;
   font-weight: 500;
 }
-.row > svg {
+.row .icon {
   flex: none;
+  display: grid;
+  place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  padding: .75rem;
+  margin: 0;
   border-radius: 50%;
   background: color-mix(in srgb, var(--primary) 9%, var(--background));
   border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
   color: var(--primary);
 }
-.row span {
+.icon svg { width: 1.2rem; height: 1.2rem; }
+a.icon:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.row div > span {
   display: block;
   color: var(--muted-foreground);
   font-size: .8rem;
@@ -72,12 +76,25 @@
   color: var(--foreground);
 }
 .form :is(input, select, textarea, button) { scroll-margin-block: 6rem; }
+/* The browser's own arrow sits against the edge, so the select draws its own. */
+.select { position: relative; display: block; }
+.form .select select { appearance: none; padding-inline-end: 2.75rem; }
+.select svg {
+  position: absolute;
+  inset-inline-end: 1rem;
+  bottom: 0;
+  height: 100%;
+  width: 1.1rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
 .form textarea { resize: vertical; min-height: 6rem; }
 .form :is(input, select, textarea):focus {
   outline: 2px solid var(--brand-glow);
   border-color: var(--primary);
 }
 @media (prefers-reduced-motion: no-preference) {
+  a.icon { transition: background-color .2s, border-color .2s, color .2s; }
   .contact summary svg:last-child { transition: transform .3s ease; }
   .form :is(input, select, textarea) { transition: border-color .2s; }
   .form button { transition: transform .2s, box-shadow .2s; }

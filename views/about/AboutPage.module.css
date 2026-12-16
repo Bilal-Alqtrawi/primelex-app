@@ -46,8 +46,11 @@
   background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--primary) 30%, var(--secondary)), var(--secondary));
   border-top: 1.5px solid var(--primary);
 }
-.steps::after { margin-inline: calc(var(--gap) * -3.8); }
-.steps { filter: drop-shadow(0 28px 26px rgb(0 0 0 / 28%)); }
+/* A box shadow, not a filter: a filter is redrawn while the logo turns behind it. */
+.steps::after {
+  margin-inline: calc(var(--gap) * -3.8);
+  box-shadow: 0 28px 40px -6px rgb(0 0 0 / 28%);
+}
 
 /* Centred on the arch: its radius is half the width, which is 39.7% of the photo's height. */
 .portal .sun, .halo {
@@ -70,19 +73,16 @@
 }
 .halo { scale: 1.2; }
 
-/* The photo rises once, then the arches open around it. */
+/* The photo grows from the steps once, then the arches open around it. Only transform and
+   opacity move, so nothing is repainted, and the photo is visible from the first frame. */
 @media (prefers-reduced-motion: no-preference) {
-  .photo { animation: rise 1.2s cubic-bezier(.22, 1, .36, 1) both; }
-  .photo img { animation: settle 1.9s cubic-bezier(.22, 1, .36, 1) both; }
-  .line { transform-origin: bottom; animation: arch .9s .55s cubic-bezier(.22, 1, .36, 1) backwards; }
-  .line + .line { animation-delay: .75s; }
+  .photo, .line { transform-origin: bottom; }
+  .photo { animation: rise .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .line { animation: arch .7s .3s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .line + .line { animation-delay: .45s; }
 }
 @keyframes rise {
-  from { clip-path: inset(100% 0 0); }
-  to { clip-path: inset(0); }
-}
-@keyframes settle {
-  from { scale: 1.12; }
+  from { transform: scale(.92); }
 }
 @keyframes arch {
   from { transform: scale(.92); opacity: 0; }

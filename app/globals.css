@@ -208,6 +208,9 @@
     .custom-pointer, .custom-pointer :is(a, button, [role="tab"], select) {
       cursor: none !important;
     }
+    /* An open dialog covers the custom cursor, so it keeps the native one. */
+    .custom-pointer dialog { cursor: auto !important; }
+    .custom-pointer dialog :is(a, button) { cursor: pointer !important; }
   }
 
   @keyframes panelFadeUp {
@@ -448,4 +451,16 @@
   @media (prefers-reduced-motion: reduce) {
     html.scroll-smooth { scroll-behavior: auto; }
     .animate-logo-aura, .animate-panel, .nash-orbit-btn::before { animation: none; }
+  }
+
+  /* Weak devices (components/useLiteMode.ts): no endless motion and no live blur. */
+  [data-lite] .animate-logo-aura,
+  [data-lite] .nash-orbit-btn::before {
+    animation-play-state: paused;
+  }
+  [data-lite] [data-reveal] { animation: none; }
+  [data-lite] .nash-pill-nav {
+    background: var(--card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }

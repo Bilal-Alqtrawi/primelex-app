@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getArticleIndex } from "@/lib/insights";
-import { SERVICE_SLUGS } from "@/lib/routes";
+import { SERVICE_PAGES } from "@/lib/routes";
 import { articleUrls, urls } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = [urls(), urls("about"), urls("insights"), ...SERVICE_SLUGS.map(slug => urls(slug))];
+  const pages = [urls(), urls("about"), urls("insights"), ...SERVICE_PAGES.map(slug => urls(slug))];
   const articles = await getArticleIndex();
   return [
     ...pages.map(languages => ({ languages, lastModified: undefined })),

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { ABOUT_PATH, DEFAULT_LANG, INSIGHTS_PATH, LANGS, SERVICE_SLUGS } from "./lib/routes";
+import { ABOUT_PATH, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, SERVICE_PAGES, SERVICE_SLUGS } from "./lib/routes";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   // The default language has no URL prefix: "/" renders app/[lang] with lang "en".
   async rewrites() {
-    const slugs = SERVICE_SLUGS.join("|");
+    const slugs = SERVICE_PAGES.join("|");
     return {
       // Cache Components answers unknown slugs with a 200 fallback shell, so send them to a path with no route.
       beforeFiles: [
@@ -27,10 +27,17 @@ const nextConfig: NextConfig = {
     };
   },
   async redirects() {
+    const withoutPage = SERVICE_SLUGS.filter(slug => !SERVICE_PAGES.includes(slug));
     return [
       { source: "/" + DEFAULT_LANG + "/:path*", destination: "/:path*", permanent: true },
       // Each service has one layout and one URL; the separate standalone URLs are retired.
       { source: "/:prefix*/services/:slug/standalone", destination: "/:prefix*/services/:slug", permanent: true },
+      // Temporary, because these pages may come back.
+      ...withoutPage.flatMap(slug => LANGS.map(lang => ({
+        source: LOCALES[lang].prefix + "/services/" + slug,
+        destination: (LOCALES[lang].prefix || "/") + "#services",
+        permanent: false,
+      }))),
     ];
   },
   cacheComponents: true,

@@ -44,6 +44,8 @@
     }
   }
 }
+/* Weak devices show the finished state: clipping the band repaints it on every scrolled frame. */
+:global([data-lite]) :is(.band, .fill, .step > *) { animation: none; }
 @keyframes open {
   from { clip-path: inset(var(--top) var(--side) 0% var(--side) round 4rem); }
   to { clip-path: inset(0% 0% 0% 0% round 0rem); }
