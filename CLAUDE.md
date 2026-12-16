@@ -12,31 +12,53 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `npm run dev` — dev server (Turbopack). Note: `next dev` rewrites the Next.js blocks in `AGENTS.md`; commit those changes rather than reverting them.
 - `npm run build` / `npm run start`
-- `npm run lint` — ESLint (flat config, `eslint-config-next`)
+- `npm run lint` — ESLint (flat config, `eslint-config-next`). The only expected output is 4 unused-variable warnings from `.github/modernize/`.
 - `npx tsc --noEmit` — typecheck
 
 There is no test suite. Verify changes with lint + typecheck.
 
 ## Version caveat
 
-Next.js **16.5.1**, React **19.3.1**, Tailwind **v4.3.3**, `motion` v15 (import from `motion/react`). These are newer than most training data. Check `node_modules/next/dist/docs/` before using Next.js APIs. `next.config.ts` enables `cacheComponents`, `partialPrefetching`, and `experimental.agentFeedback`.
+Next.js **16.5.1**, React **19.3.1**, Tailwind **v4.3.3**. These are newer than most training data. Check `node_modules/next/dist/docs/` before using Next.js APIs. `next.config.ts` enables `cacheComponents`, `partialPrefetching`, and `experimental.agentFeedback`.
 
 ## Architecture
 
-A bilingual (EN/AR) single-page marketing site for a legal advisory firm. It is fully client-side: no API routes, no backend, and the consultation form only fakes submission.
+A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), plus one detail page per service (intellectual property, construction law, real estate registry, market entry). There are no API routes and no backend; the contact form only opens a prefilled `mailto:` draft.
 
-- `app/layout.tsx` loads the fonts and wraps the app in `LanguageProvider`.
-- `app/page.tsx` is a thin `"use client"` composition of the sections in `views/home/*`. It owns the single `consultOpen` state and passes `onOpenConsult` to Header, Hero, Practice, and Footer.
-- **i18n:** every visible string lives in `lib/i18n.ts` (`DICTIONARY`, `as const`). Components read `t` from `useLang()` (`components/LanguageProvider.tsx`), which also sets `<html lang dir>` and saves the choice to localStorage.
-  - `en` and `ar` must stay structurally identical (same keys, same array lengths), or TypeScript fails.
-  - Some components index arrays by position (for example, Footer uses `t.nav[0]`, `t.nav[1]`, `t.nav[3]`), so reordering arrays silently changes labels.
-  - Brand terms (SAIP, MISA, FIDIC, EPC) stay in Latin script in the Arabic copy.
-- **RTL:** use logical classes (`ps`/`pe`, `start`/`end`, `text-start`, `rtl:` variants). Never hardcode left/right.
-- **Theming:** dark is the default. Light mode is opt-in through a `.light` class on `<html>`, toggled by `ThemeSwitcher`; the project does not use Tailwind's `dark:` model. All tokens and the custom `.nash-*` utilities live in `app/globals.css` under `@theme inline`; there is no `tailwind.config`. Use the tokens and `nash-*` classes instead of hex values in JSX.
-  - `.nash-pill-nav` and `.nash-card` are defined twice in `globals.css`; the later block wins.
-- `globals.css` sets `cursor: none` for `pointer: fine`, so `CustomCursor` must stay mounted.
+**Routing.** One `app/[lang]` tree serves every language; its `layout.tsx` is the root layout. English is public at `/` and Arabic under `/ar`. Rewrites in `next.config.ts` map the unprefixed URLs to `/en`, and `/en/*` redirects to the unprefixed URL.
+- `lib/routes.ts` is the single source for languages (`LOCALES`), service slugs (`SERVICE_SLUGS`), and URL helpers. Build links in client components with `href(path)` from `useLang()`; never hardcode `/ar`.
+- Pages are `[lang]/page.tsx`, `[lang]/about/page.tsx`, `[lang]/insights/page.tsx`, `[lang]/insights/[slug]/page.tsx`, and `[lang]/services/[slug]/page.tsx`. `real-estate-registry` renders standalone, without the site header and footer; the other services use the full site layout. They render `views/home/Home.tsx`, `views/about/AboutPage.tsx`, and `views/services/ServiceDetails.tsx`.
+- A new top-level page needs its own rewrite, or its English URL returns 404. Unknown service slugs are sent to a 404 by a `beforeFiles` rewrite, because Cache Components would otherwise answer them with status 200.
+- `lib/seo.tsx` builds metadata, canonical/hreflang URLs, and JSON-LD, and feeds `app/sitemap.ts` and `app/robots.ts`. Services are picked up from `SERVICE_SLUGS`.
+
+**Adding a service.** Add the slug to `SERVICE_SLUGS`, a `lib/services/<slug>.json` with the same shape as the others, its entry in `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`. **Articles.** `loadArticles()` in `lib/insights.ts` is the only function that knows the source (sample data in `lib/insights/articles.json` today); connect the backend there. The listing keeps its filters in the URL. `ensureStatic = "navigation"` on the article page gives unknown slugs a real 404 and renders new articles on first visit.
+
+**Adding a language:** add it to `LOCALES`, `lib/i18n.ts`, every service JSON file, the articles, and `home` in `lib/seo.tsx`, then check the `lang === "ar"` conditions in the components. TypeScript reports missing copy.
+
+**Copy.** Components read `t`, `lang`, `href`, and `home` (the language's home path) from `useLang()`. Copy lives in three places:
+- `lib/i18n.ts` (`DICTIONARY`, `as const`) — UI strings. `en` and `ar` must stay structurally identical (same keys, same array lengths), or TypeScript fails.
+- `lib/services/*.json` — each service page's copy and metadata, passed to `ServiceDetails` as the `data` prop. Import `lib/services.ts` values only in server files; client components import its types.
+- `lib/seo.tsx` — homepage and about page metadata text.
+
+Several arrays are read by position, so reordering them silently changes labels, icons, or links: `t.nav` (Footer and the service breadcrumb), `t.aboutPage` values and licences (icons in `AboutPage.tsx`), and in each service JSON file `types`, `people`, `questions`, and the flattened services, which `views/services/presentation.ts` matches to icons, FAQ answers, and highlights.
+
+Brand terms (SAIP, MISA, FIDIC, EPC) stay in Latin script in the Arabic copy.
+
+**RTL.** Use logical classes (`ps`/`pe`, `start`/`end`, `text-start`, `rtl:` variants). Never hardcode left/right for text flow.
+
+**Theming.** The homepage and service pages are themed differently:
+- Home and about: dark is the default. Light mode is a `.light` class on `<html>`, toggled by `ThemeSwitcher`; the project does not use Tailwind's `dark:` model. Tokens and the custom `nash-*` utilities live in `app/globals.css`; there is no `tailwind.config`. Use them instead of hex values in JSX.
+- Services: pages follow the site theme (light and dark, orange), with a `ThemeSwitcher`. Only `real-estate-registry` keeps its own dark gold palette: the `.registry-theme` tokens in `app/globals.css` plus `.gold` in `views/services/service.module.css`. Keep these colors off `body` and `:root`, because cached routes can stay mounted.
+
+**Animation.** Done with CSS and IntersectionObserver. `motion` is installed but not imported anywhere. `Home.tsx` and `AboutPage.tsx` use the `useVisibility` hook, and `ServiceDetails.tsx` its own observer, to set `data-visible`; `Reveal` entrances and the looping `nash-*`/`animate-*` effects depend on that attribute, so an animated element outside the observed selectors stays paused. Respect `prefers-reduced-motion`.
+
+## Environment variables (optional)
+
+- `SITE_URL` — origin for canonical URLs, sitemap, and robots. Defaults to `https://primelexlawyers.com`.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` — turns the service pages' secondary hero link into a WhatsApp link instead of email. It does not affect the homepage or the floating WhatsApp button, whose number is hardcoded.
 
 ## Gotchas
 
 - `components.json` (shadcn) points at `@/lib/utils`, which does not exist. Create it before running `npx shadcn add`.
-- Don't read `primelex-app.rar`, `.next/`, `.github/modernize/`, or `package-lock.json`.
+- Don't read `.next/`, `.github/modernize/`, or `package-lock.json`.
+- `README.md` is the unmodified create-next-app template.
