@@ -65,7 +65,8 @@ export default function Contact() {
           <p className="mt-5 leading-7 text-muted-foreground max-w-md">{c.intro}</p>
           <div className="mt-8 grid gap-5">
             <div className={styles.row}>
-              <Phone />
+              {/* The icons repeat the link beside them, so keyboards and screen readers skip them. */}
+              <a href={`tel:+${number}`} tabIndex={-1} aria-hidden="true" className={styles.icon}><Phone /></a>
               <div>
                 <span>{c.phone}</span>
                 <div className="flex flex-wrap gap-x-4 gap-y-2 items-center">
@@ -77,11 +78,11 @@ export default function Contact() {
               </div>
             </div>
             <div className={styles.row}>
-              <Mail />
+              <a href={`mailto:${email}`} tabIndex={-1} aria-hidden="true" className={styles.icon}><Mail /></a>
               <div><span>{c.email}</span><a dir="ltr" className="wrap-anywhere" href={`mailto:${email}`}>{email}</a></div>
             </div>
             <div className={styles.row}>
-              <MapPin />
+              <span aria-hidden="true" className={styles.icon}><MapPin /></span>
               <div><span>{c.location}</span>{t.footer.address}</div>
             </div>
           </div>
@@ -109,7 +110,7 @@ export default function Contact() {
               <input name="email" type="email" autoComplete="email" dir="ltr" required maxLength={150} />
             </label>
             <div>
-              <label htmlFor="contact-phone">{c.phone}</label>
+              <label htmlFor="contact-phone" className="block">{c.phone}</label>
               <div dir="ltr" className="flex gap-2">
                 <input name="code" type="tel" className="max-w-18 text-center" aria-label={c.code}
                   autoComplete="tel-country-code" defaultValue="+966" required pattern="[+][1-9][0-9]{0,2}" />
@@ -118,10 +119,13 @@ export default function Contact() {
               </div>
             </div>
             <label className="sm:col-span-2">{c.area}
-              <select name="service" required defaultValue="">
-                <option value="" disabled>{c.choose}</option>
-                {c.services.map((service,i) => <option key={i} value={i}>{service}</option>)}
-              </select>
+              <span className={styles.select}>
+                <select name="service" required defaultValue="">
+                  <option value="" disabled>{c.choose}</option>
+                  {c.services.map((service,i) => <option key={i} value={i}>{service}</option>)}
+                </select>
+                <ChevronDown aria-hidden="true" />
+              </span>
             </label>
             <label className="sm:col-span-2">{c.message} <small>({c.optional})</small>
               <textarea name="message" rows={4} maxLength={600} dir="auto" />

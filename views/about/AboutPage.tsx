@@ -18,6 +18,7 @@ import CustomCursor from "@/components/CustomCursor";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
+import { useLiteMode } from "@/components/useLiteMode";
 import { useVisibility } from "@/components/useVisibility";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -40,11 +41,12 @@ export default function AboutPage() {
   const { home } = useLang();
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
+  const lite = useLiteMode();
   useVisibility(root);
 
   return (
-    <div ref={root} className="flex flex-1 flex-col">
-      <CustomCursor />
+    <div ref={root} data-lite={lite || undefined} className="flex flex-1 flex-col">
+      {!lite && <CustomCursor />}
       <Header active={ABOUT_PATH} onOpenConsult={() => router.push(home + "#contact")} />
       <main className="flex-1">
         <Intro />

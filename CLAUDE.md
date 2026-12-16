@@ -23,15 +23,15 @@ Next.js **16.5.1**, React **19.3.1**, Tailwind **v4.3.3**. These are newer than 
 
 ## Architecture
 
-A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), plus one detail page per service (intellectual property, construction law, real estate registry, market entry). There are no API routes and no backend; the contact form only opens a prefilled `mailto:` draft.
+A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), plus a detail page for the real estate registry. The detail pages for intellectual property, construction law and market entry are switched off (commented out of `SERVICE_PAGES` in `lib/routes.ts`); their URLs redirect to the homepage `#services`, and their code and copy are kept. There are no API routes and no backend; the contact form only opens a prefilled `mailto:` draft.
 
 **Routing.** One `app/[lang]` tree serves every language; its `layout.tsx` is the root layout. English is public at `/` and Arabic under `/ar`. Rewrites in `next.config.ts` map the unprefixed URLs to `/en`, and `/en/*` redirects to the unprefixed URL.
-- `lib/routes.ts` is the single source for languages (`LOCALES`), service slugs (`SERVICE_SLUGS`), and URL helpers. Build links in client components with `href(path)` from `useLang()`; never hardcode `/ar`.
+- `lib/routes.ts` is the single source for languages (`LOCALES`), service slugs (`SERVICE_SLUGS`, also the article categories), the services with a detail page (`SERVICE_PAGES`), and URL helpers. Build links in client components with `href(path)` from `useLang()`; never hardcode `/ar`.
 - Pages are `[lang]/page.tsx`, `[lang]/about/page.tsx`, `[lang]/insights/page.tsx`, `[lang]/insights/[slug]/page.tsx`, and `[lang]/services/[slug]/page.tsx`. `real-estate-registry` renders standalone, without the site header and footer; the other services use the full site layout. They render `views/home/Home.tsx`, `views/about/AboutPage.tsx`, and `views/services/ServiceDetails.tsx`.
 - A new top-level page needs its own rewrite, or its English URL returns 404. Unknown service slugs are sent to a 404 by a `beforeFiles` rewrite, because Cache Components would otherwise answer them with status 200.
-- `lib/seo.tsx` builds metadata, canonical/hreflang URLs, and JSON-LD, and feeds `app/sitemap.ts` and `app/robots.ts`. Services are picked up from `SERVICE_SLUGS`.
+- `lib/seo.tsx` builds metadata, canonical/hreflang URLs, and JSON-LD, and feeds `app/sitemap.ts` and `app/robots.ts`. Service pages are picked up from `SERVICE_PAGES`.
 
-**Adding a service.** Add the slug to `SERVICE_SLUGS`, a `lib/services/<slug>.json` with the same shape as the others, its entry in `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`. **Articles.** `loadArticles()` in `lib/insights.ts` is the only function that knows the source (sample data in `lib/insights/articles.json` today); connect the backend there. The listing keeps its filters in the URL. `ensureStatic = "navigation"` on the article page gives unknown slugs a real 404 and renders new articles on first visit.
+**Adding a service.** Add the slug to `SERVICE_SLUGS` and `SERVICE_PAGES`, a `lib/services/<slug>.json` with the same shape as the others, its entry in `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`. **Articles.** `loadArticles()` in `lib/insights.ts` is the only function that knows the source (sample data in `lib/insights/articles.json` today); connect the backend there. The listing keeps its filters in the URL. `ensureStatic = "navigation"` on the article page gives unknown slugs a real 404 and renders new articles on first visit.
 
 **Adding a language:** add it to `LOCALES`, `lib/i18n.ts`, every service JSON file, the articles, and `home` in `lib/seo.tsx`, then check the `lang === "ar"` conditions in the components. TypeScript reports missing copy.
 
@@ -40,7 +40,7 @@ A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an abo
 - `lib/services/*.json` — each service page's copy and metadata, passed to `ServiceDetails` as the `data` prop. Import `lib/services.ts` values only in server files; client components import its types.
 - `lib/seo.tsx` — homepage and about page metadata text.
 
-Several arrays are read by position, so reordering them silently changes labels, icons, or links: `t.nav` (Footer and the service breadcrumb), `t.aboutPage` values and licences (icons in `AboutPage.tsx`), and in each service JSON file `types`, `people`, `questions`, and the flattened services, which `views/services/presentation.ts` matches to icons, FAQ answers, and highlights.
+Several arrays are read by position, so reordering them silently changes labels, icons, or links: `t.nav` (Footer and the service breadcrumb), `t.services.list` (icons in `ServiceCards.tsx`, and the first nine `t.contact.services`), `t.aboutPage` values and licences (icons in `AboutPage.tsx`), and in each service JSON file `types`, `people`, `questions`, and the flattened services, which `views/services/presentation.ts` matches to icons, FAQ answers, and highlights.
 
 Brand terms (SAIP, MISA, FIDIC, EPC) stay in Latin script in the Arabic copy.
 
@@ -50,7 +50,7 @@ Brand terms (SAIP, MISA, FIDIC, EPC) stay in Latin script in the Arabic copy.
 - Home and about: dark is the default. Light mode is a `.light` class on `<html>`, toggled by `ThemeSwitcher`; the project does not use Tailwind's `dark:` model. Tokens and the custom `nash-*` utilities live in `app/globals.css`; there is no `tailwind.config`. Use them instead of hex values in JSX.
 - Services: pages follow the site theme (light and dark, orange), with a `ThemeSwitcher`. Only `real-estate-registry` keeps its own dark gold palette: the `.registry-theme` tokens in `app/globals.css` plus `.gold` in `views/services/service.module.css`. Keep these colors off `body` and `:root`, because cached routes can stay mounted.
 
-**Animation.** Done with CSS and IntersectionObserver. `motion` is installed but not imported anywhere. `Home.tsx` and `AboutPage.tsx` use the `useVisibility` hook, and `ServiceDetails.tsx` its own observer, to set `data-visible`; `Reveal` entrances and the looping `nash-*`/`animate-*` effects depend on that attribute, so an animated element outside the observed selectors stays paused. Respect `prefers-reduced-motion`.
+**Animation.** Done with CSS and IntersectionObserver. `motion` is installed but not imported anywhere. `Home.tsx` and `AboutPage.tsx` use the `useVisibility` hook, and `ServiceDetails.tsx` its own observer, to set `data-visible`; `Reveal` entrances and the looping `nash-*`/`animate-*` effects depend on that attribute, so an animated element outside the observed selectors stays paused. Respect `prefers-reduced-motion`. The home and about pages also set `data-lite` on weak devices (`components/useLiteMode.ts`), which turns off looping effects, reveals, and blur; give any new looping or scroll-driven effect on them a still `[data-lite]` state.
 
 ## Environment variables (optional)
 

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,13 +14,18 @@ import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { servicePath } from "@/lib/routes";
-import ServiceSlider from "@/views/home/ServiceSlider";
+import ServiceCards from "@/views/home/ServiceCards";
 
-interface ServicesProps {
+interface RegistryCardProps {
   onOpenConsult: () => void;
 }
 
-export default function Services({ onOpenConsult }: ServicesProps) {
+interface ServicesProps extends RegistryCardProps {
+  /** Receives the position of a service in `t.services.list`. */
+  onAsk: (service: number) => void;
+}
+
+export default function Services({ onOpenConsult, onAsk }: ServicesProps) {
   const { t } = useLang();
 
   return (
@@ -36,12 +40,10 @@ export default function Services({ onOpenConsult }: ServicesProps) {
           subtitle={t.services.subtitle}
         />
 
-        <Reveal variant="scale" delay={100}>
-          <RegistryCard onOpenConsult={onOpenConsult} />
-        </Reveal>
+        <ServiceCards onAsk={onAsk} />
 
-        <Reveal delay={140} className="mt-12">
-          <ServiceSlider />
+        <Reveal variant="scale" delay={100} className="mt-5">
+          <RegistryCard onOpenConsult={onOpenConsult} />
         </Reveal>
       </div>
     </section>
@@ -51,27 +53,28 @@ export default function Services({ onOpenConsult }: ServicesProps) {
 /** Same order as `t.services.featured.items`. */
 const REGISTRY_ICONS: LucideIcon[] = [FileCheck2, ArrowRightLeft, KeyRound, Scale];
 
-/** The special one: full width, sharing the slider's active-card look, with the photo in its own frame. */
-function RegistryCard({ onOpenConsult }: ServicesProps) {
+/** The special one: full width, last in the section, highlighted in the brand color. */
+function RegistryCard({ onOpenConsult }: RegistryCardProps) {
   const { href, t } = useLang();
   const featured = t.services.featured;
 
   return (
-    <article className="group/registry relative overflow-hidden rounded-[2rem] border border-primary/60 bg-card p-3 shadow-[0_24px_48px_-30px_var(--primary)]">
+    <article className="relative overflow-hidden rounded-[2rem] border border-primary/60 bg-card p-6 sm:p-10 shadow-[0_24px_48px_-30px_var(--primary)]">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_25%_0%,color-mix(in_srgb,var(--primary)_18%,transparent),transparent)] rtl:-scale-x-100"
       />
 
-      <div className="relative grid gap-3 lg:grid-cols-[1.15fr_1fr]">
-        <div className="flex flex-col p-4 sm:p-8">
-          <div className="flex items-center gap-4">
+      <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+        <div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground">
               <Landmark aria-hidden="true" className="size-6" />
             </span>
             <span className="rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary">
               {featured.badge}
             </span>
+            <span className="text-sm font-medium text-muted-foreground">{featured.count}</span>
           </div>
 
           <h3 className="mt-6 text-3xl font-semibold sm:text-4xl">
@@ -80,21 +83,6 @@ function RegistryCard({ onOpenConsult }: ServicesProps) {
           <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
             {featured.desc}
           </p>
-
-          <ul className="mt-7 grid gap-3 text-sm font-medium sm:grid-cols-2">
-            {featured.items.map((item, index) => {
-              const Icon = REGISTRY_ICONS[index];
-              return (
-                <li
-                  key={item}
-                  className="flex items-center gap-3 rounded-2xl border border-border bg-background/60 p-3.5 leading-snug"
-                >
-                  <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-                  {item}
-                </li>
-              );
-            })}
-          </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
@@ -114,19 +102,20 @@ function RegistryCard({ onOpenConsult }: ServicesProps) {
           </div>
         </div>
 
-        <div className="relative order-first aspect-16/10 overflow-hidden rounded-[1.4rem] lg:order-none lg:aspect-auto">
-          <Image
-            src="/registry-riyadh.webp"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="object-cover object-[72%_65%] transition-transform duration-700 ease-out motion-safe:group-hover/registry:scale-[1.04]"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent" />
-          <p className="absolute bottom-5 start-6 text-2xl font-semibold text-white sm:text-3xl">
-            {featured.count}
-          </p>
-        </div>
+        <ul className="grid gap-3 text-sm font-medium sm:grid-cols-2">
+          {featured.items.map((item, index) => {
+            const Icon = REGISTRY_ICONS[index];
+            return (
+              <li
+                key={item}
+                className="flex items-center gap-3 rounded-2xl border border-border bg-background/60 p-3.5 leading-snug"
+              >
+                <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+                {item}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </article>
   );

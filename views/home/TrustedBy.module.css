@@ -24,9 +24,17 @@
 .logo { filter: brightness(0); }
 :global(.light) .logo { filter: brightness(0) invert(1); }
 
+/* Standing still, the list is shown once and wraps, so every item stays readable.
+   Weak devices (data-lite) get the same as reduced motion. */
+:global([data-lite]) .band { mask-image: none; }
+:global([data-lite]) .track { width: auto; justify-content: center; animation: none; }
+:global([data-lite]) .track > [aria-hidden="true"] { display: none; }
+:global([data-lite]) .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; padding-inline: 1rem; }
+:global([data-lite]) .track li > svg { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .band { mask-image: none; }
   .track { width: auto; justify-content: center; animation: none; }
   .track > [aria-hidden="true"] { display: none; }
-  .track > ul { flex-wrap: wrap; justify-content: center; }
+  .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; padding-inline: 1rem; }
+  .track li > svg { display: none; }
 }

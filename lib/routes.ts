@@ -28,6 +28,21 @@ export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 export const isService = (value: string): value is ServiceSlug =>
   (SERVICE_SLUGS as readonly string[]).includes(value);
 
+/**
+ * Services that have a detail page. The others show their details on the homepage cards,
+ * and next.config.ts redirects their old URLs there. Uncomment a slug to bring its page back,
+ * then link to it again from the footer.
+ */
+export const SERVICE_PAGES: readonly ServiceSlug[] = [
+  // "intellectual-property",
+  // "construction-law",
+  "real-estate-registry",
+  // "market-entry",
+];
+
+export const hasPage = (value: string): value is ServiceSlug =>
+  (SERVICE_PAGES as readonly string[]).includes(value);
+
 export const ABOUT_PATH = "/about";
 
 export const INSIGHTS_PATH = "/insights";

@@ -70,9 +70,10 @@ export const DICTIONARY = {
       eyebrow: "WHAT WE DO",
       title: "Practice areas",
       subtitle: "Comprehensive legal services tailored to the scale, budget, and ambitions of growing enterprises.",
-      more: "Learn more",
-      previous: "Previous services",
-      next: "Next services",
+      more: "Show details",
+      close: "Close",
+      how: "How we help",
+      ask: "Ask about this service",
       featured: {
         badge: "Featured",
         count: "31 services",
@@ -91,38 +92,92 @@ export const DICTIONARY = {
         {
           title: "Intellectual Property",
           desc: "Full-spectrum IP protection grounded in direct regulatory experience with the Saudi IP system and its examination and dispute mechanisms.",
+          details: "Your name, content, inventions and know-how can each need a different kind of protection. We look at everything your business has created, show you what to protect first, and handle the filings with SAIP.",
+          steps: [
+            "Identify the rights your business owns.",
+            "Set priorities that fit your plans and budget.",
+            "Prepare the filings and follow them through with SAIP.",
+          ],
         },
         {
           title: "Copyright & Content Protection",
           desc: "Protection for written, visual, audio, software, and digital content with clear ownership and enforcement strategies.",
+          details: "Writing, designs, photographs, films and software can all raise copyright questions, especially when several people contributed. We clarify who owns the work, help with voluntary registration where it is available, and draft the assignments you need.",
+          steps: [
+            "Identify the work, its authors and its owner.",
+            "Gather the evidence of creation and ownership.",
+            "Prepare registration or assignment documents.",
+          ],
         },
         {
           title: "Patent Strategy & Prosecution",
           desc: "Guidance for patent filing strategy, claims scope, documentation, and coordination with the Saudi IP system.",
+          details: "Disclosing an invention too early can affect your right to protect it. We review what you have created, coordinate the technical documents with specialists, and follow up on the application.",
+          steps: [
+            "Discuss the invention in confidence and check what has been disclosed.",
+            "Choose between patent and design protection.",
+            "Coordinate the filing and respond to examination.",
+          ],
         },
         {
           title: "Industrial Designs & Trademark",
           desc: "Protect the look and feel of your products with filing, strategy, and enforcement advice for design rights.",
+          details: "An earlier mark or design that looks like yours can stop your application or lead to a dispute later. We search for conflicts, explain the risks, and help you file in the right classes.",
+          steps: [
+            "Search for identical and similar marks and designs.",
+            "Choose the classes that match your products.",
+            "File the application and respond to requests from SAIP.",
+          ],
         },
         {
           title: "IP Licensing, Franchising & Transactions",
           desc: "Commercial IP transactions, licensing, franchising, assignments, and rights transfers drafted for practical use.",
+          details: "A licence or franchise can grow your business, or weaken your brand if its limits are unclear. We draft and negotiate agreements that set the scope, fees, quality standards, and what happens when the relationship ends.",
+          steps: [
+            "Agree the scope, territory and commercial terms.",
+            "Draft or review the agreement in Arabic and English.",
+            "Advise on any recording or disclosure requirements.",
+          ],
         },
         {
           title: "IP Enforcement & Dispute Resolution",
           desc: "Strategic enforcement, takedowns, oppositions, settlements, and representation for trademark, copyright, and patent disputes.",
+          details: "Disputes can arise with partners, former employees or competitors. We assess your rights and evidence, look for a settlement that protects your business, and prepare your case if it needs to go further.",
+          steps: [
+            "Review the rights, contracts and evidence.",
+            "Set out the options for settlement or a claim.",
+            "Prepare the file and follow the dispute through.",
+          ],
         },
         {
           title: "Brand Monitoring & Online Enforcement",
           desc: "Monitoring and enforcement support to protect your brand across marketplaces, social media, and digital platforms.",
+          details: "Copies and conflicting marks can appear at any time, in shops or online. We watch for them, help you document what we find, and act through a notice, a takedown request or a complaint.",
+          steps: [
+            "Watch for conflicting marks and listings.",
+            "Collect and preserve evidence of the infringement.",
+            "Send a notice or submit a takedown request.",
+          ],
         },
         {
           title: "IP Audits & Due Diligence",
           desc: "IP due diligence for acquisitions, licensing deals, brand launches, and investment rounds.",
+          details: "Before you buy, license or invest, you need to know who owns the rights and what could limit their use. We check the registrations, contracts and disputes, then explain the risks in plain terms.",
+          steps: [
+            "List the registered and unregistered rights.",
+            "Check ownership, renewal dates, contracts and disputes.",
+            "Report the risks and the steps to resolve them.",
+          ],
         },
         {
           title: "Legal Translation",
           desc: "Specialized legal translation between Arabic and English, with accurate legal terminology and strict confidentiality.",
+          details: "One wrong term can change the meaning of a contract. We translate contracts, filings and official correspondence between Arabic and English, and keep the legal meaning consistent in both.",
+          steps: [
+            "Review the document and what it will be used for.",
+            "Translate it with consistent legal terminology.",
+            "Check the translation against the original.",
+          ],
         },
       ],
     },
@@ -430,9 +485,10 @@ export const DICTIONARY = {
       eyebrow: "ما نقدمه",
       title: "مجالات الممارسة",
       subtitle: "خدمات قانونية شاملة مُصمَّمة وفق حجم الأعمال المتنامية وميزانياتها وطموحاتها.",
-      more: "اعرف المزيد",
-      previous: "الخدمات السابقة",
-      next: "الخدمات التالية",
+      more: "عرض التفاصيل",
+      close: "إغلاق",
+      how: "كيف نساعدك",
+      ask: "اسألنا عن هذه الخدمة",
       featured: {
         badge: "الخدمة الأبرز",
         count: "31 خدمة",
@@ -451,38 +507,92 @@ export const DICTIONARY = {
         {
           title: "الملكية الفكرية",
           desc: "حماية شاملة للملكية الفكرية مستندةً إلى خبرة تنظيمية مباشرة في المنظومة السعودية للملكية الفكرية وآليات فحصها ونزاعاتها.",
+          details: "يحتاج اسمك التجاري ومحتواك واختراعاتك وخبراتك إلى أنواع مختلفة من الحماية. ندرس ما أنشأه نشاطك، ونوضح لك ما يجب حمايته أولاً، ونتولى الإيداع لدى SAIP.",
+          steps: [
+            "نحدد الحقوق التي يملكها نشاطك.",
+            "نرتب الأولويات بما يناسب خططك وميزانيتك.",
+            "نجهز الطلبات ونتابعها لدى SAIP.",
+          ],
         },
         {
           title: "حقوق المؤلف وحماية المحتوى",
           desc: "حماية للمحتوى المكتوب والبصري والصوتي والبرمجي والرقمي مع استراتيجيات واضحة للملكية والإنفاذ.",
+          details: "تثير النصوص والتصاميم والصور والأفلام والبرمجيات أسئلة عن حقوق المؤلف، خاصة إذا شارك فيها أكثر من شخص. نوضح من يملك العمل، ونساعدك في التسجيل الاختياري متى كان متاحاً، ونصوغ عقود التنازل اللازمة.",
+          steps: [
+            "نحدد العمل ومؤلفيه ومالكه.",
+            "نجمع ما يثبت التأليف والملكية.",
+            "نعد مستندات التسجيل أو التنازل.",
+          ],
         },
         {
           title: "استراتيجية البراءات والمتابعة",
           desc: "إرشادات لاستراتيجية إيداع البراءات ونطاق المطالبات والوثائق والتنسيق مع منظومة الملكية الفكرية السعودية.",
+          details: "قد يؤثر الإفصاح المبكر عن الاختراع في حقك في حمايته. ندرس ما ابتكرته، وننسق المستندات الفنية مع المختصين، ونتابع الطلب.",
+          steps: [
+            "نناقش الاختراع بسرية ونتحقق مما سبق الإفصاح عنه.",
+            "نحدد الأنسب بين البراءة والتصميم الصناعي.",
+            "ننسق الإيداع ونتابع ملاحظات الفحص.",
+          ],
         },
         {
           title: "التصاميم الصناعية والعلامات التجارية",
           desc: "حماية الشكل والمظهر الخاص بمنتجاتكم عبر الإيداع والاستراتيجية والمشورة في إنفاذ حقوق التصميم.",
+          details: "قد تتسبب علامة سابقة أو تصميم سابق يشبه ما لديك في رفض طلبك أو في نزاع لاحق. نبحث عن التعارض، ونوضح لك المخاطر، ونساعدك في الإيداع ضمن الفئات المناسبة.",
+          steps: [
+            "نبحث عن العلامات والتصاميم المطابقة والمشابهة.",
+            "نحدد الفئات المناسبة لمنتجاتك.",
+            "نودع الطلب ونرد على ملاحظات SAIP.",
+          ],
         },
         {
           title: "ترخيص الملكية الفكرية والامتياز والمعاملات",
           desc: "معاملات الملكية الفكرية التجارية، والترخيص، والامتياز، والتنازل، ونقل الحقوق بصياغة عملية.",
+          details: "قد يوسّع الترخيص أو الامتياز نشاطك، وقد يضعف علامتك إذا لم تتضح حدوده. نصوغ العقود ونتفاوض عليها لتحديد النطاق والمقابل ومعايير الجودة وما يترتب على انتهاء العلاقة.",
+          steps: [
+            "نحدد النطاق والمنطقة والشروط التجارية.",
+            "نصوغ العقد أو نراجعه بالعربية والإنجليزية.",
+            "نوضح متطلبات القيد أو الإفصاح إن وجدت.",
+          ],
         },
         {
           title: "إنفاذ الملكية الفكرية وحل النزاعات",
           desc: "إنفاذ استراتيجي، وإزالات، واعتراضات، وتسويات، وتمثيل في نزاعات العلامات التجارية وحقوق المؤلف والبراءات.",
+          details: "قد ينشأ الخلاف مع شريك أو موظف سابق أو منافس. نقيّم حقوقك وأدلتك، ونبحث عن تسوية تحمي نشاطك، ونجهز ملفك إذا احتاج النزاع إلى إجراء آخر.",
+          steps: [
+            "نراجع الحقوق والعقود والأدلة.",
+            "نوضح خيارات التسوية أو المطالبة.",
+            "نجهز الملف ونتابع النزاع.",
+          ],
         },
         {
           title: "مراقبة العلامات والإنفاذ الرقمي",
           desc: "دعم المراقبة والإنفاذ لحماية علامتكم عبر المتاجر الإلكترونية ووسائل التواصل والمنصات الرقمية.",
+          details: "قد تظهر النسخ المقلدة والعلامات المتعارضة في أي وقت، في المتاجر أو على الإنترنت. نرصدها، ونساعدك في توثيقها، ونتخذ الإجراء المناسب بإشعار أو طلب إزالة أو شكوى.",
+          steps: [
+            "نرصد العلامات والعروض المتعارضة مع علامتك.",
+            "نجمع أدلة التعدي ونحفظها.",
+            "نرسل إشعاراً أو نقدم طلب إزالة.",
+          ],
         },
         {
           title: "العناية الواجبة والتدقيق في الملكية الفكرية",
           desc: "العناية الواجبة للملكية الفكرية في الاستحواذات واتفاقيات الترخيص وإطلاق العلامات وجولات الاستثمار.",
+          details: "قبل أن تشتري أو ترخّص أو تستثمر، تحتاج إلى معرفة من يملك الحقوق وما قد يقيّد استخدامها. نفحص التسجيلات والعقود والنزاعات، ثم نشرح لك المخاطر بوضوح.",
+          steps: [
+            "نحصر الحقوق المسجلة وغير المسجلة.",
+            "نتحقق من الملكية ومواعيد التجديد والعقود والنزاعات.",
+            "نوضح المخاطر وخطوات معالجتها.",
+          ],
         },
         {
           title: "الترجمة القانونية",
           desc: "ترجمة قانونية متخصصة من وإلى العربية والإنجليزية، مع مراعاة دقة المصطلحات القانونية وسرية المعلومات.",
+          details: "قد يغيّر مصطلح واحد غير دقيق معنى العقد. نترجم العقود والطلبات والمراسلات الرسمية بين العربية والإنجليزية، ونحافظ على المعنى القانوني نفسه في اللغتين.",
+          steps: [
+            "نراجع المستند والغرض من استخدامه.",
+            "نترجمه بمصطلحات قانونية موحدة.",
+            "نطابق الترجمة مع الأصل.",
+          ],
         },
       ],
     },

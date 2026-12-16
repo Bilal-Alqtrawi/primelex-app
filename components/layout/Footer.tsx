@@ -34,16 +34,12 @@ interface SiteFooterProps {
 
 export default function Footer({ registry }: SiteFooterProps) {
   const { home, href, t } = useLang();
-  /** The services as listed on the live site, then the practice areas with their own pages. */
+  /** The services as listed on the live site, then the practice areas. Only the registry has its own page. */
   const links = [
-    ...t.footer.services.map((label, index) => ({
-      label,
-      // Legal translation, the last one, has no page of its own.
-      to: index === t.footer.services.length - 1 ? home + "#contact" : href(servicePath("intellectual-property")),
-    })),
+    ...t.footer.services.map(label => ({ label, to: home + "#services" })),
     { label: t.service.registry, to: href(servicePath("real-estate-registry")) },
-    { label: t.practice.pillars.construction.title, to: href(servicePath("construction-law")) },
-    { label: t.practice.pillars.entry.title, to: href(servicePath("market-entry")) },
+    { label: t.practice.pillars.construction.title, to: home + "#contact" },
+    { label: t.practice.pillars.entry.title, to: home + "#contact" },
   ];
   const brand = (
     <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
