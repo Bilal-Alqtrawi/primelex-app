@@ -19,7 +19,7 @@ import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { useLiteMode } from "@/components/useLiteMode";
-import { useVisibility } from "@/components/useVisibility";
+// import { useVisibility } from "@/components/useVisibility";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -42,7 +42,8 @@ export default function AboutPage() {
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
   const lite = useLiteMode();
-  useVisibility(root);
+  // Animations are off on this page. To bring them back, uncomment this, its import, and the end of AboutPage.module.css.
+  // useVisibility(root);
 
   return (
     <div ref={root} data-lite={lite || undefined} className="flex flex-1 flex-col">
