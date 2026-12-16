@@ -249,7 +249,21 @@
 @media (max-width: 40rem) {
   /* Keep the path on one line: home, then the current service. */
   .controls nav li:nth-child(2) { display: none; }
-  .controls nav ol { font-size: .8rem; }
+  /* One line in one pill: the current page drops its own pill, and is cut short if it cannot fit. */
+  .controls nav { min-width: 0; padding: .55rem .9rem; }
+  .controls nav ol { flex-wrap: nowrap; gap: .4rem; font-size: .75rem; }
+  .controls nav li { flex: none; gap: .4rem; }
+  .controls nav li[aria-current] {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
   .copy p { font-size: .93rem; line-height: 1.65; margin-block: 1rem; }
   .copy .action, .copy a[href^="mailto:"], .copy a[href^="https://wa.me/"] {
     padding-inline: .9rem;
