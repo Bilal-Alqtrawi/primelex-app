@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -17,8 +16,6 @@ import ConsultCta from "@/components/ConsultCta";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
-import { useLiteMode } from "@/components/useLiteMode";
-// import { useVisibility } from "@/components/useVisibility";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -39,13 +36,11 @@ const heading = "text-3xl font-semibold leading-tight text-balance rtl:leading-s
 export default function AboutPage() {
   const { href } = useLang();
   const router = useRouter();
-  const root = useRef<HTMLDivElement>(null);
-  const lite = useLiteMode();
-  // Animations are off on this page. To bring them back, uncomment this, its import, and the end of AboutPage.module.css.
-  // useVisibility(root);
+  // Scroll entrances come from SiteMotion in the root layout. The photo and arches stay still:
+  // to animate them again, uncomment the end of AboutPage.module.css.
 
   return (
-    <div ref={root} data-lite={lite || undefined} className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <Header active={ABOUT_PATH} onOpenConsult={() => router.push(href(CONTACT_PATH))} />
       <main className="flex-1">
         <Intro />
@@ -132,10 +127,10 @@ function Story() {
         <dl className="mt-14 grid grid-cols-2 gap-3 sm:mt-20 sm:gap-5 lg:grid-cols-4">
           {stats.map(({ value, suffix, label }, index) => (
             <Reveal key={label} delay={index * 60}>
-              <div className="flex h-full flex-col-reverse justify-end gap-3 rounded-3xl border border-border bg-background p-5 transition-colors duration-300 hover:border-primary/50 sm:p-7">
+              <div data-spotlight className="relative flex h-full flex-col-reverse justify-end gap-3 rounded-3xl border border-border bg-background p-5 transition-colors duration-300 hover:border-primary/50 sm:p-7">
                 <dt className="text-sm leading-snug text-muted-foreground">{label}</dt>
                 <dd className="text-3xl font-semibold leading-none tracking-tight tabular-nums whitespace-nowrap sm:text-5xl lg:text-[2.75rem]">
-                  <bdi dir="ltr">
+                  <bdi dir="ltr" data-count>
                     {value}
                     <span className="text-primary">{suffix}</span>
                   </bdi>
@@ -236,7 +231,7 @@ function Licences() {
             return (
               <li key={authority}>
                 <Reveal delay={index * 60} className="h-full">
-                  <div className="flex h-full items-start gap-5 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-primary/50 md:flex-col sm:p-8">
+                  <div data-spotlight className="relative flex h-full items-start gap-5 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-primary/50 md:flex-col sm:p-8">
                     <Icon aria-hidden="true" strokeWidth={1.4} className="size-9 shrink-0 text-primary sm:size-10" />
                     <div>
                       <h3 className="text-lg font-semibold leading-snug">{credential}</h3>

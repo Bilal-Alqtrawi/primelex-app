@@ -40,10 +40,11 @@ components/
   HomeReturn.tsx     Brief logo transition on service-to-home navigation (respects reduced motion)
   LanguageProvider.tsx  EN/AR context and URL language switching
   ThemeSwitcher.tsx     Fixed bottom-right light/dark/system toggle (adds `.light`)
-  (cursor: the PrimeLex logo is the pointer on every page, pure CSS `--cursor-logo` in globals.css; one SVG copy per theme)
+  (cursor: the PrimeLex logo is the pointer on every page, service pages included, pure CSS `--cursor-logo` in globals.css; one SVG copy per theme. Don't override `cursor` in page styles)
   ConsultCta.tsx        Closing call-to-action card above the footer (nash-cta-mesh), links to the /contact page. Used on the about page
-  useLiteMode.ts        True on weak devices (4 cores or fewer, 4 GB or less, data saver, or under about 40 fps measured once after load). Home and AboutPage put it on their root as data-lite, which stops looping effects, reveals and blur (end of globals.css), the moving client rows (TrustedBy.module.css) and the scroll-driven steps (Process.module.css)
-  useVisibility.ts      Observer hook shared by Home and AboutPage: sets data-visible for Reveal and the looping effects
+  useLiteMode.ts        True on weak devices (4 cores or fewer, 4 GB or less, data saver, or under about 40 fps measured once after load). SiteMotion puts it on <html> as data-lite, which stops looping effects, reveals and blur (end of globals.css), the moving client rows (TrustedBy.module.css) and the scroll-driven steps (Process.module.css)
+  SiteMotion.tsx        Site-wide motion, mounted in the root layout: data-lite on <html>; data-visible for Reveal, [data-loop], orbit buttons and the turning logo; auto scroll entrances (data-reveal="auto") for headings, cards, lists and forms in <main>, except the first section, [data-no-reveal], [data-loop] and anything inside or around a Reveal; count-up for [data-count]; cursor glow for [data-spotlight] (needs position: relative). First scan waits for idle after load (hydration), then a MutationObserver picks up new content
+  CallBtn.tsx           Floating call button: `call-pulse` in globals.css sends two rings out of it and shakes the handset every 3.5 s (paused on hover, off under reduced motion)
   Logo.tsx              Inline SVG 8-spoke mark, currentColor, size via className
   layout/Header.tsx     Sticky glass pill nav (`active` marks the current page), mobile menu, AR/EN toggle, CTA. Renders AnnouncementBar above itself
   layout/AnnouncementBar.tsx  Dismissible dark band above the header (copy in t.banner): moving Riyadh skyline, car lights, shimmering "Meet the team" link to /about. In page flow, so the sticky header starts below it; folds away on close (saved in localStorage under KEY; bump its version for a new announcement). Animations pause off screen, under [data-lite] and reduced motion
@@ -51,22 +52,24 @@ components/
   ui/Reveal.tsx         CSS entrance marker for home sections
   ui/Breadcrumb.tsx     Breadcrumb with the current page highlighted, used by AboutPage and ServiceDetails
   ui/SectionHeading.tsx Shared centered eyebrow, title and subtitle for home sections, matching the hero
+  ui/WordCycle.tsx     Home hero headline: t.hero.titleAccent, then each t.hero.titleCycle phrase, dissolving letter by letter (word by word in Arabic) every 3.4 s; phrases share one grid cell so nothing moves. Still under reduced motion and [data-lite]
   ui/AnimatedNumber.tsx Count-up on intersection — currently UNUSED
 views/home/
   Hero.tsx          Two columns on desktop: badge, headline, CTAs on the start side, the compact ConsultForm on the end side (stacked on phones/tablets, text first); 4 metric cards below
-  TrustedBy.tsx     #clients, a logo wall: two rows sliding in opposite directions (run while [data-loop] is visible) over a faint dot grid. Made for client logos: add each file to public/clients and to LOGOS (name, src, width, height); they show in one muted theme color, repeated if there are fewer than 6. Until then the marks are the six client groups from the live site as text, each in its own type style (MARKS matches t.trusted.groups by position). Hover lights a mark and runs an orange beam around it. Lite/reduced motion: one still, wrapped row
+  TrustedBy.tsx     #clients, a logo wall: two rows sliding in opposite directions (run while [data-loop] is visible) over a faint dot grid. Made for client logos: add each file to public/clients and to LOGOS (name, src, width, height); they show in one muted theme color, repeated if there are fewer than 6. Until then the marks are the six client groups from the live site as text, each in its own type style (MARKS matches t.trusted.groups by position). Hover lights a mark and runs an orange beam around it. Lite/reduced motion: one still, wrapped row. Circuit (in the file) frames the rows from md up, as on nash.ai: dotted traces with a light running along each to a pulsing node, drawn at a fixed 2000 × 200 and centred so nothing stretches; animation timing comes through --run/--delay (CSS modules rename `animation: inherit`)
   Services.tsx      #services, ServiceCards, then the full-width Real Estate Registry card (site colors, highlighted, no photo)
   Reviews.tsx       #reviews, right after Services: 3 published quotes (each tagged with a service by its position in t.contact.services) + a "Write a review" bar that opens a <dialog> form (service, stars, name, role, review → mailto draft to the firm, like Contact). Copy in t.reviews; approved reviews are added by hand to t.reviews.list (current ones are samples)
   ServiceCards.tsx  3x3 grid of the nine live-site services (2 columns on tablet, 1 on mobile). Each card links straight to its detail page (PAGES in the file: cards 1-8 to intellectual-property); legal translation has no page, so its card opens /contact with the service chosen. No dialog. `details`/`steps` in t.services.list are no longer shown. ICONS and the first nine t.contact.services match t.services.list by position
   Practice.tsx      NOT MOUNTED (commented out in Home.tsx). Tabbed "Legal OS" panel with 4 pillars + delivery items
   About.tsx         #about, short intro and two figures, links to /about
+  RiyadhMap.tsx     #riyadh, after About: stylised SVG map of Riyadh (roads, ring roads, Wadi Hanifa; not to scale) with the office in the middle, routes drawn out to six districts and a light travelling along each, radar rings, pinging dots. Districts cycle every 3.6 s while on screen until the visitor hovers or picks one; the side card links to the district's service page. Copy in t.map (district notes are sample copy pending the firm's review); SPOTS matches t.map.spots by position (coordinates, label offset, service slug). Styles in RiyadhMap.module.css; still under [data-lite] and reduced motion
   WhyPrimeLex.tsx   One wide charcoal card with the large logo mark, then three cards. Icons match t.why.reasons by position
   Process.tsx       #how-we-work, charcoal band that opens to full width with scroll, 4 numbered steps on a line that fills with scroll (CSS view timeline in Process.module.css, independent of the Home observer; no overflow-hidden on the section)
   Clients.tsx       NOT MOUNTED, also uses #clients. Stats banner + 3 quotes
-  ConsultForm.tsx   The consultation form itself (opens a mailto: draft). Props: id (element id prefix), slug, prefill (reads lib/consultation, contact page only), compact (hero: no company field or Calendly link). Owns `email` and `OPTIONS`; Contact.tsx re-exports them
+  ConsultForm.tsx   The consultation form itself (opens a mailto: draft). useTypingExamples types t.contact.examples into the empty message box as its placeholder, one after another; it stops for good on focus or once there is text, pauses off screen, and is off under reduced motion and [data-lite]. Props: id (element id prefix), slug, prefill (reads lib/consultation, contact page only), compact (hero: no company field or Calendly link). Owns `email` and `OPTIONS`; Contact.tsx re-exports them
   Contact.tsx       Contact details beside ConsultForm, mounted by views/contact/ContactPage.tsx (/contact) and at the bottom of ServiceDetails (service preselected, #contact anchor), call and WhatsApp links (Contact.module.css)
 views/about/
-  AboutPage.tsx     /about: intro (photo in an arched gateway with steps, the turning logo radiating behind it, AboutPage.module.css), story and figures, vision and mission, values, licences, ConsultCta. Copy in t.aboutPage; VALUE_ICONS and LICENCE_ICONS match it by position. PHOTO is a rendering until the firm supplies an office photo
+  AboutPage.tsx     /about: intro (photo in an arched gateway with steps, the turning logo radiating behind it, AboutPage.module.css), story and figures, vision and mission, values, licences, ConsultCta. Copy in t.aboutPage; VALUE_ICONS and LICENCE_ICONS match it by position. PHOTO is a rendering until the firm supplies an office photo. Scroll entrances come from SiteMotion; the photo and arch animation at the end of AboutPage.module.css is still commented out
 views/insights/
   InsightsShell.tsx   Header, footer and backdrop shared by the pages below
   InsightsPage.tsx    /insights: title, Filters, then Results (featured article, grid, pagination), streamed because it reads the URL filters
@@ -128,7 +131,9 @@ Custom utilities (use these, don't reinvent):
 `.bg-nash-hero`, `.nash-pill-nav`, `.nash-card`, `.nash-glow-border`,
 `.nash-eyebrow`, `.nash-cta-mesh`, `.nash-footer-bg`, `.nash-orbit-btn` +
 `.nash-orbit-btn-inner`, `.nash-surface-hover`,
-`.animate-logo-aura`, `.animate-float-slow`, `.animate-panel`.
+`.animate-logo-aura`, `.animate-float-slow`, `.animate-panel`, `.call-pulse`.
+Motion attributes (SiteMotion.tsx): `data-reveal`, `data-no-reveal`, `data-loop`, `data-count`, `data-spotlight`.
+Extra motion in globals.css ("Extra motion" block): a light streak across `bg-primary` buttons on hover (not orbit buttons or the call button; fixed/absolute ones keep their position), and in the header a `.nav-progress` line that fills with scroll plus a glow on the pill once you leave the top (CSS scroll timelines, ignored by browsers without them). Service hero photos drift on scroll (parallax). No animated page backdrops: one was removed for causing lag. All still under reduced motion and [data-lite]. Reveal entrances: `revealUp` (default) and `revealScale` (`variant="scale"`).
 
 - Logo cursor via `--cursor-logo` (globals.css). The SVG fill is baked per theme (dark, .light, .registry-theme); update the data URIs if the logo or primary colors change.
 - Motion respects reduced motion and continuous animations pause outside the viewport.

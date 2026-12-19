@@ -46,11 +46,12 @@ export default function About() {
               {stats.map(({ value, label }) => (
                 <div
                   key={label}
-                  className="flex flex-col-reverse justify-end gap-3 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-primary/50 sm:p-8"
+                  data-spotlight
+                  className="relative flex flex-col-reverse justify-end gap-3 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-primary/50 sm:p-8"
                 >
                   <dt className="text-sm leading-snug text-muted-foreground">{label}</dt>
                   <dd className="text-4xl font-semibold leading-none tracking-tight tabular-nums sm:text-5xl">
-                    <bdi dir="ltr">
+                    <bdi dir="ltr" data-count>
                       {value}
                       <span className="text-primary">+</span>
                     </bdi>

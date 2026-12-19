@@ -60,7 +60,7 @@ export default function Reviews() {
             return (
               <li key={review.name}>
                 <Reveal delay={index * 80} className="h-full">
-                  <figure className="nash-surface-hover flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/50 sm:p-7">
+                  <figure data-spotlight className="nash-surface-hover relative flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/50 sm:p-7">
                     <div className="flex items-center justify-between gap-3">
                       <span className="inline-flex min-w-0 items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
                         <ServiceIcon aria-hidden="true" className="size-3.5 shrink-0" />

@@ -22,7 +22,8 @@ export default function Process() {
           subtitle={t.process.subtitle}
         />
 
-        <ol className="grid lg:grid-cols-4">
+        {/* The steps have their own scroll animation (Process.module.css). */}
+        <ol data-no-reveal className="grid lg:grid-cols-4">
           {t.process.steps.map((step, index) => (
             <li
               key={step.title}

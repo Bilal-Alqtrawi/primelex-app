@@ -42,6 +42,7 @@ export default function WhyPrimeLex() {
                 className={lead ? "lg:col-span-3" : ""}
               >
                 <article
+                  data-spotlight
                   className={`group relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border p-7 transition-colors duration-300 sm:p-9 ${
                     lead
                       ? "border-transparent bg-secondary text-white lg:p-12"

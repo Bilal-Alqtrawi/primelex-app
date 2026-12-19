@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./TrustedBy.module.css";
@@ -25,6 +25,39 @@ const MARKS: string[] = [
   "text-2xl font-light",
   "font-mono text-lg font-bold",
 ];
+
+/**
+ * Circuit lines framing the logo wall, as on nash.ai: dotted traces that turn at 45°, with a
+ * light running along each one to a node. Drawn at a fixed size and centred on the rows, so
+ * nothing stretches; the ends run off screen. Shown from md up.
+ */
+const TRACES: [string, number][] = [
+  ["M1000 4 H480 L444 40 V160 L480 196 H700", 5.5],
+  ["M1000 196 H1520 L1556 160 V40 L1520 4 H1300", 6.5],
+  ["M0 100 H444", 4.2],
+  ["M2000 100 H1556", 4.8],
+];
+const NODES = [[700, 196], [1300, 4], [444, 100], [1556, 100]];
+
+function Circuit() {
+  return (
+    <svg aria-hidden="true" data-loop viewBox="0 0 2000 200" className={styles.circuit}>
+      {TRACES.map(([d], index) => <path key={index} d={d} className={styles.trace} />)}
+      {TRACES.map(([d, seconds], index) => (
+        <g key={index} style={{ "--run": seconds + "s", "--delay": -index * 1.4 + "s" } as CSSProperties} className={styles.pulse}>
+          <path d={d} pathLength={100} className={styles.halo} />
+          <path d={d} pathLength={100} className={styles.spark} />
+        </g>
+      ))}
+      {NODES.map(([x, y], index) => (
+        <g key={index} transform={`translate(${x} ${y})`}>
+          <circle r="4" className={styles.ring} style={{ animationDelay: index * 0.6 + "s" }} />
+          <circle r="3.5" className={styles.node} />
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 /** One moving row: four copies of the list, so moving by half of them loops without a seam. */
 function Row({ items, reverse }: { items: ReactNode[]; reverse?: boolean }) {
@@ -84,6 +117,7 @@ export default function TrustedBy() {
         </h2>
       </Reveal>
       <div className="relative flex flex-col gap-4 sm:gap-6">
+        <Circuit />
         <Row items={items} />
         <Row items={shifted} reverse />
       </div>

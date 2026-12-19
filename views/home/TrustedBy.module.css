@@ -108,3 +108,73 @@
   .item { margin-inline: .5rem; transition: none; transform: none !important; }
   .item::before { animation: none; }
 }
+
+/* Circuit lines around the rows (Circuit in TrustedBy.tsx). The light runs only while the
+   wall is on screen; still under reduced motion and [data-lite]. */
+.circuit {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 2000px;
+  height: 200px;
+  translate: -50% -50%;
+  overflow: visible;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .circuit { display: block; }
+}
+.trace,
+.halo,
+.spark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trace {
+  stroke: color-mix(in srgb, var(--primary) 45%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+}
+.halo {
+  stroke: color-mix(in srgb, var(--primary) 30%, transparent);
+  stroke-width: 7;
+  stroke-dasharray: 7 93;
+}
+.spark {
+  stroke: var(--primary);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 95;
+}
+.pulse :is(.halo, .spark) {
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+.node { fill: var(--primary); }
+.ring {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes run {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { stroke-dashoffset: -5; opacity: 0; }
+}
+@keyframes nodePing {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(4.5); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse :is(.halo, .spark) { animation: run var(--run) linear var(--delay) infinite; }
+  .ring { animation: nodePing 2.6s ease-out infinite; }
+  .circuit:not([data-visible]) :is(.halo, .spark, .ring) { animation-play-state: paused; }
+}
+:global([data-lite]) .circuit :is(.halo, .spark, .ring) { animation: none; opacity: 0; }

@@ -1,0 +1,177 @@
+/* Riyadh map (RiyadhMap.tsx). Looping effects run only while .frame has data-visible
+   (set by SiteMotion through data-loop), and stop under [data-lite] and reduced motion. */
+
+.frame { min-height: 100%; }
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.gridDot { fill: color-mix(in srgb, var(--foreground) 14%, transparent); }
+
+.wadi {
+  fill: none;
+  stroke: color-mix(in srgb, #38bdf8 38%, transparent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+
+.ring,
+.road {
+  fill: none;
+  stroke-linecap: round;
+}
+.ring {
+  stroke: color-mix(in srgb, var(--foreground) 16%, transparent);
+  stroke-width: 5;
+}
+.road {
+  stroke: color-mix(in srgb, var(--foreground) 11%, transparent);
+  stroke-width: 3;
+}
+
+.roadLabel {
+  fill: var(--muted-foreground);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+/* Routes from the office to each district */
+.route,
+.comet {
+  fill: none;
+  stroke-linecap: round;
+}
+.route {
+  stroke: color-mix(in srgb, var(--primary) 34%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 100;
+  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+}
+.comet {
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-dasharray: 9 91;
+  opacity: 0.55;
+  filter: drop-shadow(0 0 4px var(--primary));
+  transition: opacity 0.4s ease, stroke-width 0.4s ease;
+}
+.link[data-active] .route {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+.link[data-active] .comet {
+  opacity: 1;
+  stroke-width: 4;
+}
+
+/* Districts */
+.spot { cursor: pointer; }
+.hit { fill: transparent; }
+.dot {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), fill 0.35s ease;
+}
+.ping {
+  fill: var(--primary);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.label {
+  fill: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: opacity 0.3s ease;
+}
+.spot[data-active] .dot,
+.spot:hover .dot {
+  fill: var(--primary);
+  transform: scale(1.45);
+}
+.spot[data-active] .label { opacity: 1; fill: var(--primary); }
+
+/* The office */
+.hqBase {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.hqMark { fill: var(--logo-mark, var(--primary)); }
+.hqLabel {
+  fill: var(--foreground);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 4px;
+}
+.radar {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.live {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #22c55e;
+}
+
+@keyframes draw { from { stroke-dashoffset: 100; } }
+@keyframes travel { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes ping {
+  0% { opacity: 0.55; transform: scale(1); }
+  100% { opacity: 0; transform: scale(4); }
+}
+@keyframes radar {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(5.5); }
+}
+@keyframes breathe {
+  50% { opacity: 0.65; }
+}
+@keyframes live {
+  0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
+  100% { box-shadow: 0 0 0 7px rgb(34 197 94 / 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-visible] .route { animation: draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .comet { animation: travel 3.2s linear infinite; }
+  .ping { animation: ping 2.4s ease-out infinite; }
+  .radar { animation: radar 3.3s ease-out infinite; }
+  .glow { animation: breathe 6s ease-in-out infinite; }
+  .live { animation: live 1.8s ease-out infinite; }
+
+  .frame:not([data-visible]) :is(.comet, .ping, .radar, .glow, .live) { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet { opacity: 0; }
+  .link[data-active] .comet { opacity: 0; }
+}
+
+/* Weak devices: a still map with every route drawn. */
+:global([data-lite]) .frame :is(.route, .comet, .ping, .radar, .glow, .live) { animation: none; }
+:global([data-lite]) .comet { opacity: 0; }
+:global([data-lite]) .link[data-active] .comet { opacity: 0; }

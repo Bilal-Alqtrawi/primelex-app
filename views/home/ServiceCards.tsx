@@ -70,7 +70,7 @@ export default function ServiceCards({ onAsk }: ServiceCardsProps) {
           // Nine cards leave one alone in a two-column row, so it takes the full row there.
           <li key={service.title} className="sm:max-lg:last:col-span-2">
             <Reveal delay={(index % 3) * 70} className="h-full">
-              <article className={card}>
+              <article data-spotlight className={card}>
                 <span className="grid size-13 place-items-center rounded-2xl border border-primary/25 bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon aria-hidden="true" className="size-6" />
                 </span>
