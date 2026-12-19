@@ -130,13 +130,6 @@
   transform-origin: center;
 }
 
-.live {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: #22c55e;
-}
-
 @keyframes draw { from { stroke-dashoffset: 100; } }
 @keyframes travel { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes ping {
@@ -150,10 +143,6 @@
 @keyframes breathe {
   50% { opacity: 0.65; }
 }
-@keyframes live {
-  0% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.6); }
-  100% { box-shadow: 0 0 0 7px rgb(34 197 94 / 0); }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .frame[data-visible] .route { animation: draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
@@ -161,9 +150,8 @@
   .ping { animation: ping 2.4s ease-out infinite; }
   .radar { animation: radar 3.3s ease-out infinite; }
   .glow { animation: breathe 6s ease-in-out infinite; }
-  .live { animation: live 1.8s ease-out infinite; }
 
-  .frame:not([data-visible]) :is(.comet, .ping, .radar, .glow, .live) { animation-play-state: paused; }
+  .frame:not([data-visible]) :is(.comet, .ping, .radar, .glow) { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -172,6 +160,6 @@
 }
 
 /* Weak devices: a still map with every route drawn. */
-:global([data-lite]) .frame :is(.route, .comet, .ping, .radar, .glow, .live) { animation: none; }
+:global([data-lite]) .frame :is(.route, .comet, .ping, .radar, .glow) { animation: none; }
 :global([data-lite]) .comet { opacity: 0; }
 :global([data-lite]) .link[data-active] .comet { opacity: 0; }
