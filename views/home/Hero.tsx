@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import WordCycle from "@/components/ui/WordCycle";
 import Logo from "@/components/Logo";
 import { useLang } from "@/components/LanguageProvider";
 import ConsultForm from "@/views/home/ConsultForm";
@@ -12,7 +13,7 @@ interface HeroSectionProps {
 }
 
 export default function Hero({ onOpenConsult }: HeroSectionProps) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
 
   return (
     <section
@@ -41,7 +42,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
               <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight leading-[1.1] rtl:leading-[1.4] text-balance max-w-4xl mx-auto lg:mx-0">
                 {t.hero.titleTop} <br className="hidden sm:inline" />
                 <span className="italic rtl:not-italic rtl:block font-normal text-primary">
-                  {t.hero.titleAccent}
+                  <WordCycle phrases={[t.hero.titleAccent, ...t.hero.titleCycle]} byWord={lang === "ar"} />
                 </span>
               </h1>
             </Reveal>
@@ -81,7 +82,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
         <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3.5 text-start">
           {t.hero.metrics.map((item, idx) => (
             <Reveal key={item.label} delay={280 + idx * 70}>
-              <div className="nash-card nash-surface-hover rounded-2xl p-5 h-full">
+              <div data-spotlight className="nash-card nash-surface-hover relative rounded-2xl p-5 h-full">
                 <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                   {item.label}
                 </p>
@@ -90,7 +91,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
                     item.accent ? "text-primary" : "text-foreground"
                   }`}
                 >
-                  <bdi dir="auto">{item.value}</bdi>
+                  <bdi dir="auto" data-count>{item.value}</bdi>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{item.sub}</p>
               </div>

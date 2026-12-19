@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type FormEvent } from "react";
+import { useEffect, useRef, type FormEvent, type RefObject } from "react";
 import { ArrowUpRight, CalendarDays, ChevronDown } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import { takeRequest } from "@/lib/consultation";
@@ -28,11 +28,74 @@ interface ConsultFormProps {
   className?: string;
 }
 
+const TYPE_MS = 45;
+const ERASE_MS = 18;
+const HOLD_MS = 1800;
+
+/**
+ * Types example requests into the empty message box as its placeholder, one after another,
+ * like nash.ai's chat card. Stops for good once the visitor focuses the box or it has text,
+ * pauses off screen, and does nothing under reduced motion or [data-lite].
+ */
+function useTypingExamples(box: RefObject<HTMLTextAreaElement | null>, examples: readonly string[]) {
+  useEffect(() => {
+    const node = box.current;
+    if (!node || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    let visible = false;
+    let stopped = false;
+    let example = 0;
+    let length = 0;
+    let erasing = false;
+
+    const stop = () => {
+      stopped = true;
+      clearTimeout(timer);
+      node.placeholder = "";
+    };
+    const step = () => {
+      if (stopped) return;
+      if (node.value || document.activeElement === node) return stop();
+      if (!visible || document.hidden || document.documentElement.hasAttribute("data-lite")) {
+        timer = window.setTimeout(step, 500);
+        return;
+      }
+      const text = examples[example];
+      length += erasing ? -1 : 1;
+      node.placeholder = text.slice(0, length) + (erasing ? "" : "|");
+      let wait = erasing ? ERASE_MS : TYPE_MS;
+      if (!erasing && length >= text.length) {
+        node.placeholder = text;
+        erasing = true;
+        wait = HOLD_MS;
+      } else if (erasing && length <= 0) {
+        erasing = false;
+        example = (example + 1) % examples.length;
+        wait = 400;
+      }
+      timer = window.setTimeout(step, wait);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+    observer.observe(node);
+    node.addEventListener("focus", stop);
+    timer = window.setTimeout(step, 1200);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      node.removeEventListener("focus", stop);
+      node.placeholder = "";
+    };
+  }, [box, examples]);
+}
+
 /** The consultation request form. It opens a prefilled email draft; there is no backend. */
 export default function ConsultForm({ id, slug, prefill, compact, className = "" }: ConsultFormProps) {
   const { t } = useLang();
   const c = t.contact;
   const form = useRef<HTMLFormElement>(null);
+  const message = useRef<HTMLTextAreaElement>(null);
+  useTypingExamples(message, c.examples);
 
   useEffect(() => {
     if (!prefill) return;
@@ -101,7 +164,7 @@ export default function ConsultForm({ id, slug, prefill, compact, className = ""
           </span>
         </label>
         <label className="sm:col-span-2">{c.message} <small>({c.optional})</small>
-          <textarea name="message" rows={compact ? 2 : 4} maxLength={600} dir="auto" className={compact ? styles.short : undefined} />
+          <textarea ref={message} name="message" rows={compact ? 2 : 4} maxLength={600} dir="auto" className={compact ? styles.short : undefined} />
         </label>
       </div>
       <button type="submit" className={`${compact ? "mt-5" : "mt-6"} flex w-full items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground py-3.5 font-semibold text-sm`}>

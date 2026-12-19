@@ -236,7 +236,8 @@ const ServiceSearch = memo(function ServiceSearch({ data, services, current, sel
     ),
   })).filter(group => group.services.length);
   return (
-    <div className={styles.panel}>
+    // The results change as the visitor types, so they appear without an entrance.
+    <div className={styles.panel} data-no-reveal>
       <h3 className="font-semibold mb-4">{r.browse}</h3>
       <label className={styles.search}>
         <Search size={18} className="shrink-0" />

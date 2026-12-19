@@ -63,7 +63,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
   const { href, t } = useLang();
   return (
     <article className="group relative flex h-full flex-col">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-border">
+      <div data-spotlight className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-border">
         <Cover article={article} sizes="(min-width: 1152px) 360px, (min-width: 640px) 50vw, 100vw" />
       </div>
       <p className={`${tag} mt-5`}>{t.insights.categories[article.category]}</p>
@@ -79,7 +79,7 @@ export function FeaturedArticle({ article }: { article: ArticleSummary }) {
   const { href, t } = useLang();
   return (
     <article className="group relative grid items-center gap-6 sm:gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-border">
+      <div data-spotlight className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-border">
         <Cover article={article} preload sizes="(min-width: 1152px) 620px, 100vw" />
       </div>
       <div>

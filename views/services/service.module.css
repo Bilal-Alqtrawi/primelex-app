@@ -31,10 +31,6 @@
   --footer: linear-gradient(#100f13, #0d0c10);
 }
 
-/* Use the platform pointer without a per-frame cursor loop. */
-.page { cursor: auto; }
-.page :is(a, button, summary, select) { cursor: pointer !important; }
-
 .registry {
   display: flow-root;
   min-height: 100vh;
@@ -593,3 +589,14 @@
     }
   }
 }
+
+/* The hero photo drifts slower than the page as it scrolls away. */
+@keyframes photoDepth {
+  to { transform: translateY(9%) scale(1.06); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .city { animation: photoDepth linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  }
+}
+:global([data-lite]) .city { animation: none; }

@@ -1,11 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/components/LanguageProvider";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
-import { useLiteMode } from "@/components/useLiteMode";
-import { useVisibility } from "@/components/useVisibility";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import About from "@/views/home/About";
@@ -15,15 +12,12 @@ import { CONTACT_PATH } from "@/lib/routes";
 import Practice from "@/views/home/Practice";
 import Process from "@/views/home/Process";
 import Reviews from "@/views/home/Reviews";
+import RiyadhMap from "@/views/home/RiyadhMap";
 import Services from "@/views/home/Services";
 import TrustedBy from "@/views/home/TrustedBy";
 import WhyPrimeLex from "@/views/home/WhyPrimeLex";
 
 export default function Home() {
-  const home = useRef<HTMLDivElement>(null);
-  const lite = useLiteMode();
-  useVisibility(home);
-
   const { href } = useLang();
   const router = useRouter();
 
@@ -38,7 +32,7 @@ export default function Home() {
   }
 
   return (
-    <div ref={home} data-lite={lite || undefined} className="flex-1 flex flex-col">
+    <div className="flex-1 flex flex-col">
       <Header onOpenConsult={openContact} />
       <main className="flex-1">
         <Hero onOpenConsult={openContact} />
@@ -47,6 +41,7 @@ export default function Home() {
         <Reviews />
         {/* <Practice onOpenConsult={openContact} /> */}
         <About />
+        <RiyadhMap />
         <WhyPrimeLex />
         <Process />
       </main>
