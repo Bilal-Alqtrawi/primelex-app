@@ -23,7 +23,7 @@ Next.js **16.5.1**, React **19.3.1**, Tailwind **v4.3.3**. These are newer than 
 
 ## Architecture
 
-A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), plus a detail page for the real estate registry. The detail pages for intellectual property, construction law and market entry are switched off (commented out of `SERVICE_PAGES` in `lib/routes.ts`); their URLs redirect to the homepage `#services`, and their code and copy are kept. There are no API routes and no backend; the contact form only opens a prefilled `mailto:` draft.
+A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), a contact page (`/contact`), plus a detail page for each of the four services (`SERVICE_PAGES` in `lib/routes.ts`; commenting a slug out redirects its URL to the homepage `#services`). There are no API routes and no backend; the contact form only opens a prefilled `mailto:` draft.
 
 **Routing.** One `app/[lang]` tree serves every language; its `layout.tsx` is the root layout. English is public at `/` and Arabic under `/ar`. Rewrites in `next.config.ts` map the unprefixed URLs to `/en`, and `/en/*` redirects to the unprefixed URL.
 - `lib/routes.ts` is the single source for languages (`LOCALES`), service slugs (`SERVICE_SLUGS`, also the article categories), the services with a detail page (`SERVICE_PAGES`), and URL helpers. Build links in client components with `href(path)` from `useLang()`; never hardcode `/ar`.

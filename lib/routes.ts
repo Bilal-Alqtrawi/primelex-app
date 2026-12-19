@@ -34,16 +34,18 @@ export const isService = (value: string): value is ServiceSlug =>
  * then link to it again from the footer.
  */
 export const SERVICE_PAGES: readonly ServiceSlug[] = [
-  // "intellectual-property",
-  // "construction-law",
+  "intellectual-property",
+  "construction-law",
   "real-estate-registry",
-  // "market-entry",
+  "market-entry",
 ];
 
 export const hasPage = (value: string): value is ServiceSlug =>
   (SERVICE_PAGES as readonly string[]).includes(value);
 
 export const ABOUT_PATH = "/about";
+
+export const CONTACT_PATH = "/contact";
 
 export const INSIGHTS_PATH = "/insights";
 

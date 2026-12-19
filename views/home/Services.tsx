@@ -7,7 +7,7 @@ import {
   FileCheck2,
   KeyRound,
   Landmark,
-  Scale,
+  MessagesSquare,
   type LucideIcon,
 } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
@@ -51,7 +51,7 @@ export default function Services({ onOpenConsult, onAsk }: ServicesProps) {
 }
 
 /** Same order as `t.services.featured.items`. */
-const REGISTRY_ICONS: LucideIcon[] = [FileCheck2, ArrowRightLeft, KeyRound, Scale];
+const REGISTRY_ICONS: LucideIcon[] = [FileCheck2, ArrowRightLeft, KeyRound, MessagesSquare];
 
 /** The special one: full width, last in the section, highlighted in the brand color. */
 function RegistryCard({ onOpenConsult }: RegistryCardProps) {

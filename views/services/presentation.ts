@@ -1,7 +1,7 @@
 import {
   BadgeCheck, Blocks, Briefcase, Building2, ClipboardList, Code, Copyright, Ellipsis, Factory, FileCheck2,
-  Globe, Handshake, HardHat, House, KeyRound, Landmark, Laptop, Lightbulb, Map, Package, Palette, PenTool,
-  Plane, Rocket, Ruler, Scale, ShieldCheck, Store, TrendingUp, Truck, Type, type LucideIcon,
+  Globe, Handshake, HardHat, House, KeyRound, Landmark, Laptop, Lightbulb, Map, MessagesSquare, Package, Palette,
+  PenTool, Plane, Rocket, Ruler, ShieldCheck, Store, TrendingUp, Truck, Type, type LucideIcon,
 } from "lucide-react";
 import type { ServiceSlug } from "@/lib/routes";
 
@@ -30,14 +30,14 @@ export const PRESENTATION: Record<ServiceSlug, Presentation> = {
     typeIcons: [Building2, HardHat, Blocks, Ruler, Truck, TrendingUp, Ellipsis],
     peopleIcons: [Landmark, HardHat, TrendingUp],
     faq: [1, 3, 4, 5, 7],
-    topics: [{ id: 1, Icon: FileCheck2 }, { id: 4, Icon: ClipboardList }, { id: 8, Icon: Scale }],
+    topics: [{ id: 1, Icon: FileCheck2 }, { id: 4, Icon: ClipboardList }, { id: 8, Icon: MessagesSquare }],
   },
   "real-estate-registry": {
     photo: "/registry-riyadh.webp",
     typeIcons: [Map, House, Building2, Blocks, Store, HardHat, Ellipsis],
     peopleIcons: [House, Building2, Landmark],
     faq: [1, 2, 19, 11, 18],
-    topics: [{ id: 11, Icon: KeyRound }, { id: 21, Icon: Scale }, { id: 26, Icon: FileCheck2 }],
+    topics: [{ id: 11, Icon: KeyRound }, { id: 21, Icon: MessagesSquare }, { id: 26, Icon: FileCheck2 }],
   },
   "market-entry": {
     photo: "/registry-facade.webp",

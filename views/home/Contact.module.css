@@ -89,6 +89,7 @@ a.icon:hover { background: var(--primary); border-color: var(--primary); color: 
   pointer-events: none;
 }
 .form textarea { resize: vertical; min-height: 6rem; }
+.form textarea.short { min-height: 4rem; }
 .form :is(input, select, textarea):focus {
   outline: 2px solid var(--brand-glow);
   border-color: var(--primary);

@@ -8,7 +8,7 @@ Keep it in sync when structure, routing, styling, or the i18n shape changes.
 A bilingual marketing site for **PrimeLex Advisory**, a Riyadh legal advisory firm
 (IP law, construction law, real estate registration, foreign market entry).
 It uses pre-rendered bilingual pages with interactive client sections: no backend, no API routes, no database, no auth.
-Homepage contact prepares a mailto draft for info@primelexlawyers.com. Service inquiries open email drafts and the optional NEXT_PUBLIC_WHATSAPP_NUMBER enables WhatsApp.
+The contact form (page `/contact`, and the bottom of every service page) prepares a mailto draft for info@primelexlawyers.com. Service inquiries open email drafts and the optional NEXT_PUBLIC_WHATSAPP_NUMBER enables WhatsApp.
 
 ## 2. Stack (exact)
 
@@ -30,7 +30,7 @@ Typecheck: `npx tsc --noEmit`
 app/
   [lang]/           Single route tree for all languages. layout.tsx is the root layout (fonts, LanguageProvider, floating call and WhatsApp buttons). Pages: home, about, insights, insights/[slug], services/[slug]. English is served at / through rewrites in next.config.ts, Arabic at /ar.
   robots.ts, sitemap.ts    Public index routes. lib/seo.tsx supplies canonical, alternate links, social cards and structured data. SITE_URL defaults to https://primelexlawyers.com.
-  ../views/home/Home.tsx    Client composition and visibility observer, links consultation buttons to #contact
+  ../views/home/Home.tsx    Client composition and visibility observer, sends consultation buttons to the /contact page
   favicon.ico       Transparent PrimeLex mark from components/Logo.tsx (16–256 px)
   globals.css       Tailwind v4 theme + ALL design-system tokens & utilities
 instrumentation-client.ts  Starts the loading bar and the scroll to top on every client navigation
@@ -40,28 +40,31 @@ components/
   HomeReturn.tsx     Brief logo transition on service-to-home navigation (respects reduced motion)
   LanguageProvider.tsx  EN/AR context and URL language switching
   ThemeSwitcher.tsx     Fixed bottom-right light/dark/system toggle (adds `.light`)
-  CustomCursor.tsx      Two-layer custom cursor, fine pointer, >4 cores and motion enabled, no idle loop
-  ConsultCta.tsx        Closing call-to-action card above the footer (nash-cta-mesh), links to the homepage #contact. Used on the about page
-  useLiteMode.ts        True on weak devices (4 cores or fewer, 4 GB or less, data saver, or under about 40 fps measured once after load). Home and AboutPage put it on their root as data-lite, which stops looping effects, reveals, blur and the custom cursor (end of globals.css), the moving client band (TrustedBy.module.css) and the scroll-driven steps (Process.module.css)
+  (cursor: the PrimeLex logo is the pointer on every page, pure CSS `--cursor-logo` in globals.css; one SVG copy per theme)
+  ConsultCta.tsx        Closing call-to-action card above the footer (nash-cta-mesh), links to the /contact page. Used on the about page
+  useLiteMode.ts        True on weak devices (4 cores or fewer, 4 GB or less, data saver, or under about 40 fps measured once after load). Home and AboutPage put it on their root as data-lite, which stops looping effects, reveals and blur (end of globals.css), the moving client rows (TrustedBy.module.css) and the scroll-driven steps (Process.module.css)
   useVisibility.ts      Observer hook shared by Home and AboutPage: sets data-visible for Reveal and the looping effects
   Logo.tsx              Inline SVG 8-spoke mark, currentColor, size via className
-  layout/Header.tsx     Sticky glass pill nav (`active` marks the current page), mobile menu, AR/EN toggle, CTA
+  layout/Header.tsx     Sticky glass pill nav (`active` marks the current page), mobile menu, AR/EN toggle, CTA. Renders AnnouncementBar above itself
+  layout/AnnouncementBar.tsx  Dismissible dark band above the header (copy in t.banner): moving Riyadh skyline, car lights, shimmering "Meet the team" link to /about. In page flow, so the sticky header starts below it; folds away on close (saved in localStorage under KEY; bump its version for a new announcement). Animations pause off screen, under [data-lite] and reduced motion
   layout/Footer.tsx     Footer columns with separate home and service addresses
   ui/Reveal.tsx         CSS entrance marker for home sections
   ui/Breadcrumb.tsx     Breadcrumb with the current page highlighted, used by AboutPage and ServiceDetails
   ui/SectionHeading.tsx Shared centered eyebrow, title and subtitle for home sections, matching the hero
   ui/AnimatedNumber.tsx Count-up on intersection — currently UNUSED
 views/home/
-  Hero.tsx          Badge, headline, CTAs, 4 metric cards
-  TrustedBy.tsx     #clients, moving orange band of client groups from the live site (runs while [data-loop] is visible); switches to real logos once LOGOS is filled
+  Hero.tsx          Two columns on desktop: badge, headline, CTAs on the start side, the compact ConsultForm on the end side (stacked on phones/tablets, text first); 4 metric cards below
+  TrustedBy.tsx     #clients, a logo wall: two rows sliding in opposite directions (run while [data-loop] is visible) over a faint dot grid. Made for client logos: add each file to public/clients and to LOGOS (name, src, width, height); they show in one muted theme color, repeated if there are fewer than 6. Until then the marks are the six client groups from the live site as text, each in its own type style (MARKS matches t.trusted.groups by position). Hover lights a mark and runs an orange beam around it. Lite/reduced motion: one still, wrapped row
   Services.tsx      #services, ServiceCards, then the full-width Real Estate Registry card (site colors, highlighted, no photo)
-  ServiceCards.tsx  3x3 grid of the nine live-site services (2 columns on tablet, 1 on mobile). A card grows into a native <dialog> with its details, whose button opens #contact with the service chosen. ICONS and the first nine t.contact.services match t.services.list by position
+  Reviews.tsx       #reviews, right after Services: 3 published quotes (each tagged with a service by its position in t.contact.services) + a "Write a review" bar that opens a <dialog> form (service, stars, name, role, review → mailto draft to the firm, like Contact). Copy in t.reviews; approved reviews are added by hand to t.reviews.list (current ones are samples)
+  ServiceCards.tsx  3x3 grid of the nine live-site services (2 columns on tablet, 1 on mobile). Each card links straight to its detail page (PAGES in the file: cards 1-8 to intellectual-property); legal translation has no page, so its card opens /contact with the service chosen. No dialog. `details`/`steps` in t.services.list are no longer shown. ICONS and the first nine t.contact.services match t.services.list by position
   Practice.tsx      NOT MOUNTED (commented out in Home.tsx). Tabbed "Legal OS" panel with 4 pillars + delivery items
   About.tsx         #about, short intro and two figures, links to /about
   WhyPrimeLex.tsx   One wide charcoal card with the large logo mark, then three cards. Icons match t.why.reasons by position
   Process.tsx       #how-we-work, charcoal band that opens to full width with scroll, 4 numbered steps on a line that fills with scroll (CSS view timeline in Process.module.css, independent of the Home observer; no overflow-hidden on the section)
   Clients.tsx       NOT MOUNTED, also uses #clients. Stats banner + 3 quotes
-  Contact.tsx       #contact bilingual consultation form, call and WhatsApp links (Contact.module.css)
+  ConsultForm.tsx   The consultation form itself (opens a mailto: draft). Props: id (element id prefix), slug, prefill (reads lib/consultation, contact page only), compact (hero: no company field or Calendly link). Owns `email` and `OPTIONS`; Contact.tsx re-exports them
+  Contact.tsx       Contact details beside ConsultForm, mounted by views/contact/ContactPage.tsx (/contact) and at the bottom of ServiceDetails (service preselected, #contact anchor), call and WhatsApp links (Contact.module.css)
 views/about/
   AboutPage.tsx     /about: intro (photo in an arched gateway with steps, the turning logo radiating behind it, AboutPage.module.css), story and figures, vision and mission, values, licences, ConsultCta. Copy in t.aboutPage; VALUE_ICONS and LICENCE_ICONS match it by position. PHOTO is a rendering until the firm supplies an office photo
 views/insights/
@@ -73,7 +76,7 @@ views/insights/
   ArticleCard.tsx     Card, featured card, Meta, and Cover (photo, or a drawn cover with the category icon when image is null)
   ArticleNotFound.tsx Shown with a 404 for unknown slugs
 views/services/
-  ServiceDetails.tsx  Detail page shared by every service in SERVICE_PAGES (only real-estate-registry today; the others are commented out in lib/routes.ts and redirect to /#services). Breadcrumb sits in the top row. Follows the site theme with a ThemeSwitcher and the site header and footer; only real-estate-registry is standalone (no header or footer, its own language button) and dark gold (.gold here plus .registry-theme in globals.css). Native cursor, full-viewport photo hero, searchable services, sticky FAQ, consultation panel with a moving gold edge.
+  ServiceDetails.tsx  Detail page shared by every service in SERVICE_PAGES (all four services are live again). Ends with the contact form; every consult button fills it and scrolls to it. Breadcrumb sits in the top row. Follows the site theme with a ThemeSwitcher and the site header and footer; only real-estate-registry is standalone (no header or footer, its own language button) and dark gold (.gold here plus .registry-theme in globals.css). Logo cursor, full-viewport photo hero, searchable services, sticky FAQ, consultation panel with a moving gold edge.
   service.module.css  Its palette and layout. Scope all colors to the local .page wrapper, never body, since cached routes can stay mounted.
   presentation.ts     Photo, icons, FAQ answer positions and highlights per service, matched by position to the JSON
 lib/routes.ts       Languages, service slugs, SERVICE_PAGES (services that have a detail page) and URL helpers (single source). SERVICE_SLUGS also holds the article categories, so keep all four there
@@ -92,10 +95,10 @@ public/             Default create-next-app SVGs, unused
 2. `LanguageProvider` exposes `{ lang, home, href, t, toggleLang }` via `useLang()`.
    - `t` is the full active-language subtree of `DICTIONARY` (`lib/i18n.ts`).
    - Server sets html lang and dir according to the URL.
-3. `views/home/Home.tsx` passes `openContact` to Header, Hero and Services to focus `#contact`.
+3. `views/home/Home.tsx` passes `openContact` to Header, Hero and Services, which opens `/contact`.
 4. Theme is independent of React tree: `ThemeSwitcher` toggles `.light` on
    `<html>` and persists `localStorage["primelex-theme"]`; default is **dark**.
-5. Section anchors used by nav: `#services`, `#why-primelex`, `#contact`. `#clients` (TrustedBy), `#hero` and `#footer` exist but are not in the menu.
+5. Section anchors used by nav: `#services`, `#why-primelex`. Contact is the `/contact` page. `#clients` (TrustedBy), `#hero` and `#footer` exist but are not in the menu.
 
 ## 5. Copy / i18n rules (important)
 
@@ -127,13 +130,13 @@ Custom utilities (use these, don't reinvent):
 `.nash-orbit-btn-inner`, `.nash-surface-hover`,
 `.animate-logo-aura`, `.animate-float-slow`, `.animate-panel`.
 
-- Native cursor unless .custom-pointer is installed by the homepage.
+- Logo cursor via `--cursor-logo` (globals.css). The SVG fill is baked per theme (dark, .light, .registry-theme); update the data URIs if the logo or primary colors change.
 - Motion respects reduced motion and continuous animations pause outside the viewport.
 - Tailwind v4: no config file, no `theme.extend`; add tokens in `@theme inline`.
 
 ## 7. Known gaps / intentional states
 
-- Service page requests go to the homepage `#contact` form; `lib/consultation.ts` carries the chosen service over in sessionStorage. The form opens an email draft.
+- Requests from the homepage cards and articles go to `/contact`; `lib/consultation.ts` carries the chosen service over in sessionStorage. Service pages fill their own form directly. The form opens an email draft.
 - `components/ui/AnimatedNumber.tsx` is unused.
 - `components.json` points `@/lib/utils` at a file that **does not exist**
   Create it before running `npx shadcn add ...`.

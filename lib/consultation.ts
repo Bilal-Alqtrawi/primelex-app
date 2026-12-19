@@ -3,12 +3,14 @@ import type { ServiceSlug } from "./routes";
 const KEY = "primelex-consultation";
 
 interface ConsultationRequest {
-  slug: ServiceSlug;
+  slug?: ServiceSlug;
   /** The property type and service chosen on the detail page, if the visitor chose one. */
   message?: string;
+  /** Position in `t.contact.services`, when the visitor chose one on the homepage cards. */
+  service?: number;
 }
 
-/** Carries a service page's selection to the homepage contact form. */
+/** Carries a selection made elsewhere to the contact page form. */
 export function saveRequest(request: ConsultationRequest) {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(request));

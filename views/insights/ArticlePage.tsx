@@ -7,7 +7,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import Reveal from "@/components/ui/Reveal";
 import { saveRequest } from "@/lib/consultation";
 import type { Article, ArticleSummary } from "@/lib/insights";
-import { INSIGHTS_PATH } from "@/lib/routes";
+import { CONTACT_PATH, INSIGHTS_PATH } from "@/lib/routes";
 import ArticleCard, { Cover, Meta } from "./ArticleCard";
 import InsightsShell from "./InsightsShell";
 import { listUrl } from "./listUrl";
@@ -21,10 +21,10 @@ export default function ArticlePage({ article, related }: { article: Article; re
   const list = href(INSIGHTS_PATH);
   const category = { label: words.categories[article.category], to: listUrl(list, { category: article.category }) };
 
-  /** The contact form opens with the practice area chosen and the article named. */
+  /** The contact page opens with the practice area chosen and the article named. */
   function consult() {
     saveRequest({ slug: article.category, message: article.title });
-    router.push(home + "#contact");
+    router.push(href(CONTACT_PATH));
   }
 
   return (

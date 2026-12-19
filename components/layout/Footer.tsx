@@ -5,7 +5,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/ui/Reveal";
 import { useLang } from "@/components/LanguageProvider";
-import { INSIGHTS_PATH, servicePath } from "@/lib/routes";
+import { CONTACT_PATH, INSIGHTS_PATH, PILLAR_SERVICES, servicePath } from "@/lib/routes";
 
 const SOCIAL = [
   {
@@ -34,12 +34,12 @@ interface SiteFooterProps {
 
 export default function Footer({ registry }: SiteFooterProps) {
   const { home, href, t } = useLang();
-  /** The services as listed on the live site, then the practice areas. Only the registry has its own page. */
+  /** The services as listed on the live site, then the practice areas. Each has its own detail page. */
   const links = [
     ...t.footer.services.map(label => ({ label, to: home + "#services" })),
     { label: t.service.registry, to: href(servicePath("real-estate-registry")) },
-    { label: t.practice.pillars.construction.title, to: home + "#contact" },
-    { label: t.practice.pillars.entry.title, to: home + "#contact" },
+    { label: t.practice.pillars.construction.title, to: href(servicePath(PILLAR_SERVICES.construction)) },
+    { label: t.practice.pillars.entry.title, to: href(servicePath(PILLAR_SERVICES.entry)) },
   ];
   const brand = (
     <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
@@ -131,7 +131,7 @@ export default function Footer({ registry }: SiteFooterProps) {
                     </Link>
                   </li>
                   <li>
-                    <Link href={home + "#contact"} className="hover:text-foreground transition-colors">
+                    <Link href={href(CONTACT_PATH)} className="hover:text-foreground transition-colors">
                       {t.footer.contactUs}
                     </Link>
                   </li>

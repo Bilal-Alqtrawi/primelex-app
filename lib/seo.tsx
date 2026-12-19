@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import type { Article } from "./insights";
-import { ABOUT_PATH, articlePath, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, localePath, servicePath, type Lang, type ServiceSlug } from "./routes";
+import { ABOUT_PATH, articlePath, CONTACT_PATH, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, localePath, servicePath, type Lang, type ServiceSlug } from "./routes";
 import { SERVICES } from "./services";
 
 export const origin = new URL(process.env.SITE_URL || "https://primelexlawyers.com").origin;
 
 /** A page other than the homepage. */
-type PageKey = ServiceSlug | "about" | "insights";
+type PageKey = ServiceSlug | "about" | "insights" | "contact";
 
 const allLanguages = (path: string): Record<string, string> =>
   Object.fromEntries(LANGS.map(lang => [LOCALES[lang].hrefLang, origin + localePath(lang, path)]));
@@ -16,7 +16,7 @@ export const articleUrls = (slug: string) => allLanguages(articlePath(slug));
 /** Absolute URL of a page in every language, keyed by hreflang. */
 export function urls(page?: PageKey): Record<string, string> {
   return allLanguages(
-    !page ? "/" : page === "about" ? ABOUT_PATH : page === "insights" ? INSIGHTS_PATH : servicePath(page)
+    !page ? "/" : page === "about" ? ABOUT_PATH : page === "insights" ? INSIGHTS_PATH : page === "contact" ? CONTACT_PATH : servicePath(page)
   );
 }
 
@@ -55,8 +55,19 @@ const insights = {
   },
 } satisfies Record<Lang, object>;
 
+const contact = {
+  en: {
+    title: "Contact PrimeLex Advisory | Legal Consultation in Riyadh",
+    description: "Send PrimeLex your legal question or book a consultation. Our Riyadh team replies about trademarks, construction contracts, property registration and market entry.",
+  },
+  ar: {
+    title: "تواصل مع برايم ليكس | استشارة قانونية في الرياض",
+    description: "أرسل سؤالك القانوني إلى برايم ليكس أو احجز استشارة. يرد فريقنا في الرياض بشأن العلامات التجارية وعقود الإنشاءات وتسجيل العقار ودخول السوق.",
+  },
+} satisfies Record<Lang, object>;
+
 const pageWords = (lang: Lang, page?: PageKey) =>
-  !page ? home[lang] : page === "about" ? about[lang] : page === "insights" ? insights[lang] : SERVICES[page][lang].meta;
+  !page ? home[lang] : page === "about" ? about[lang] : page === "insights" ? insights[lang] : page === "contact" ? contact[lang] : SERVICES[page][lang].meta;
 
 const shareImage = (image?: string | null) => new URL(image ?? "/registry-riyadh.webp", origin).href;
 
@@ -105,10 +116,10 @@ export function StructuredData({ lang, page, article }: { lang: Lang; page?: Pag
     headline: article.title, description: article.excerpt,
     datePublished: article.publishedAt, image: shareImage(article.image),
     author: firm, publisher: firm,
-  } : !page ? firm : page === "about" || page === "insights" ? {
-    "@type": page === "about" ? "AboutPage" : "Blog", url: urls(page)[key], inLanguage: key,
+  } : !page ? firm : page === "about" || page === "insights" || page === "contact" ? {
+    "@type": page === "about" ? "AboutPage" : page === "contact" ? "ContactPage" : "Blog", url: urls(page)[key], inLanguage: key,
     name: pageWords(lang, page).title, description: pageWords(lang, page).description,
-    ...(page === "about" ? { mainEntity: firm } : { publisher: firm }),
+    ...(page === "about" || page === "contact" ? { mainEntity: firm } : { publisher: firm }),
   } : {
     "@type": "Service", provider: firm, url: urls(page)[key], areaServed: "SA",
     name: SERVICES[page][lang].title,

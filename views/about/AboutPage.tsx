@@ -10,11 +10,10 @@ import {
   FileBadge,
   Handshake,
   Landmark,
-  Scale,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import ConsultCta from "@/components/ConsultCta";
-import CustomCursor from "@/components/CustomCursor";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
@@ -24,13 +23,13 @@ import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import Reveal from "@/components/ui/Reveal";
-import { ABOUT_PATH } from "@/lib/routes";
+import { ABOUT_PATH, CONTACT_PATH } from "@/lib/routes";
 import styles from "./AboutPage.module.css";
 
 /** A rendering, until the firm supplies a photo of its office. */
 const PHOTO = "/registry-entrance.webp";
 /** Same order as `t.aboutPage.values.list`. */
-const VALUE_ICONS: LucideIcon[] = [Scale, Crosshair, DoorOpen, Handshake];
+const VALUE_ICONS: LucideIcon[] = [ShieldCheck, Crosshair, DoorOpen, Handshake];
 /** Same order as `t.aboutPage.licences.list`. */
 const LICENCE_ICONS: LucideIcon[] = [Landmark, BadgeCheck, FileBadge];
 
@@ -38,7 +37,7 @@ const container = "mx-auto max-w-6xl";
 const heading = "text-3xl font-semibold leading-tight text-balance rtl:leading-snug sm:text-4xl";
 
 export default function AboutPage() {
-  const { home } = useLang();
+  const { href } = useLang();
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
   const lite = useLiteMode();
@@ -47,8 +46,7 @@ export default function AboutPage() {
 
   return (
     <div ref={root} data-lite={lite || undefined} className="flex flex-1 flex-col">
-      {!lite && <CustomCursor />}
-      <Header active={ABOUT_PATH} onOpenConsult={() => router.push(home + "#contact")} />
+      <Header active={ABOUT_PATH} onOpenConsult={() => router.push(href(CONTACT_PATH))} />
       <main className="flex-1">
         <Intro />
         <Story />
