@@ -2,7 +2,6 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type Ref } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { ArrowDown, Search, Plus, CalendarDays, ArrowUpRight, Check, Mail, MessageCircle } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
@@ -10,7 +9,7 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 import SiteHeader from "@/components/layout/Header";
 import SiteFooter from "@/components/layout/Footer";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { saveRequest } from "@/lib/consultation";
+import Contact, { OPTIONS } from "@/views/home/Contact";
 import type { ServiceSlug } from "@/lib/routes";
 import type { Catalogue, Service } from "@/lib/services";
 import { PRESENTATION } from "./presentation";
@@ -28,8 +27,7 @@ interface ServiceDetailsProps {
 
 /** The detail page shared by every service: copy comes from lib/services, icons from presentation.ts. */
 export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
-  const { home, t } = useLang();
-  const router = useRouter();
+  const { t } = useLang();
   const r = t.service;
   const { typeIcons } = PRESENTATION[slug];
   /** The registry keeps its own dark gold palette; other services follow the site theme. */
@@ -56,11 +54,16 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
   const services = useMemo(() => data.groups.flatMap(group => group.services), [data]);
   const [type, setType] = useState(0);
   const [index, setIndex] = useState(0);
-  /** Every request goes to the homepage contact form, with the service filled in. */
+  /** Every request fills in the contact form at the bottom of this page, then scrolls to it. */
   const consult = useCallback((message?: string) => {
-    saveRequest({ slug, message });
-    router.push(home + "#contact");
-  }, [slug, home, router]);
+    const form = document.getElementById("contact");
+    const fields = form?.querySelector("form")?.elements as unknown as
+      { service?: HTMLSelectElement; message?: HTMLTextAreaElement } | undefined;
+    if (fields?.service) fields.service.value = String(OPTIONS[slug] ?? "");
+    if (fields?.message && message) fields.message.value = message;
+    form?.scrollIntoView({ block: "start" });
+    form?.focus({ preventScroll: true });
+  }, [slug]);
   const ask = useCallback(() => consult(), [consult]);
   const current = services[index];
   const TypeIcon = typeIcons[type];
@@ -150,6 +153,7 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
           </div>
         </section>
         </div>
+        <Contact slug={slug} />
       </main>
       {!standalone && <Footer registry />}
       {!gold && <ThemeSwitcher />}

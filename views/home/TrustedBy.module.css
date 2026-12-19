@@ -1,40 +1,110 @@
-/* An orange band that melts into the page at both ends, background and items together. */
-.band {
+/* A logo wall: two rows of monochrome marks sliding in opposite directions over a faint dot grid. */
+.section {
+  position: relative;
   overflow: hidden;
-  background: linear-gradient(90deg, var(--primary), var(--logo-mark, #ff8a4c) 50%, var(--primary));
-  color: var(--primary-foreground);
-  mask-image: linear-gradient(90deg, transparent, black 24%, black 76%, transparent);
+  isolation: isolate;
 }
-:global(.light) .band { background: linear-gradient(90deg, var(--primary), #d24e14 50%, var(--primary)); }
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 45% 70% at 20% 50%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 70% at 80% 50%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%),
+    radial-gradient(circle, color-mix(in srgb, var(--foreground) 14%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
 
-/* Four copies of the list; moving by half of them loops without a seam, even on wide screens. */
+.row {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
 .track {
   display: flex;
   width: max-content;
-  animation: slide 48s linear infinite paused;
+  animation: slide 60s linear infinite paused;
 }
 .track[data-visible] { animation-play-state: running; }
-.band:hover .track { animation-play-state: paused; }
+.reverse { animation-direction: reverse; animation-duration: 70s; }
+.row:hover .track { animation-play-state: paused; }
 .track:dir(rtl) { --end: 50%; }
 @keyframes slide {
   to { transform: translateX(var(--end, -50%)); }
 }
 
-/* One flat color, so logos of any palette sit well on the band. */
-.logo { filter: brightness(0); }
-:global(.light) .logo { filter: brightness(0) invert(1); }
+/* Each mark: muted at rest; on hover it lights up and a beam runs around it. */
+@property --beam {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.item {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-inline: 1.5rem;
+  padding: .75rem 1.25rem;
+  border-radius: .75rem;
+  color: color-mix(in srgb, var(--foreground) 55%, transparent);
+  transition: color .3s ease, transform .25s ease;
+}
+@media (min-width: 640px) {
+  .item { margin-inline: 2.5rem; }
+}
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam),
+    transparent 0% 62%,
+    color-mix(in srgb, var(--primary) 45%, transparent) 72%,
+    var(--primary) 80%,
+    #fff 82%,
+    var(--primary) 84%,
+    color-mix(in srgb, var(--primary) 45%, transparent) 92%,
+    transparent 100%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.item:hover { color: var(--foreground); transform: translateY(-1px); }
+.item:hover::before { opacity: 1; animation: beam 4.5s linear infinite; }
+@keyframes beam {
+  to { --beam: 360deg; }
+}
 
-/* Standing still, the list is shown once and wraps, so every item stays readable.
-   Weak devices (data-lite) get the same as reduced motion. */
-:global([data-lite]) .band { mask-image: none; }
+/* Real logos: one flat color that matches the wordmarks. */
+.logo {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: .55;
+  transition: opacity .3s ease;
+}
+:global(.light) .logo { filter: grayscale(1) brightness(0); }
+.item:hover .logo { opacity: 1; }
+
+/* Standing still (weak devices, reduced motion): the list is shown once per row and wraps,
+   so every mark stays readable, and the second row is hidden. */
+:global([data-lite]) .row { mask-image: none; }
 :global([data-lite]) .track { width: auto; justify-content: center; animation: none; }
-:global([data-lite]) .track > [aria-hidden="true"] { display: none; }
-:global([data-lite]) .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; padding-inline: 1rem; }
-:global([data-lite]) .track li > svg { display: none; }
+:global([data-lite]) .track > [aria-hidden="true"],
+:global([data-lite]) .row + .row { display: none; }
+:global([data-lite]) .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
+:global([data-lite]) .item { margin-inline: .5rem; transition: none; }
+:global([data-lite]) .item::before { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .band { mask-image: none; }
+  .row { mask-image: none; }
   .track { width: auto; justify-content: center; animation: none; }
-  .track > [aria-hidden="true"] { display: none; }
-  .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; padding-inline: 1rem; }
-  .track li > svg { display: none; }
+  .track > [aria-hidden="true"], .row + .row { display: none; }
+  .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
+  .item { margin-inline: .5rem; transition: none; transform: none !important; }
+  .item::before { animation: none; }
 }

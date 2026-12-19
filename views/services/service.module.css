@@ -137,9 +137,13 @@
   margin-bottom: 1.5rem;
 }
 
+/* Sticky like on the homepage, so it starts below the announcement bar; the negative margin
+   (its 1rem top margin plus its height) lets the hero photo run up behind it. */
 .page > header {
-  position: fixed;
-  inset-inline: 0;
+  margin-bottom: calc(-1 * (1rem + var(--header-height, 58px)));
+}
+@media (max-width: 39.999rem) {
+  .page > header { --header-height: 55px; }
 }
 
 .page > header ~ .registry { --header-space: 5.5rem; }
@@ -292,17 +296,18 @@
   padding: clamp(1.1rem, 3vw, 2rem);
 }
 
-.registry details { border-top: 1px solid var(--border); }
-.registry summary {
+/* FAQ rows. The contact section's "Licensed by" dropdown has its own style, so it is left out. */
+.registry details:not([id="contact"] *) { border-top: 1px solid var(--border); }
+.registry details:not([id="contact"] *) > summary {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   padding: 1.15rem 0;
   font-weight: 600;
 }
-.registry summary::-webkit-details-marker { display: none; }
-.registry summary::after { content: "+"; color: var(--primary); font-size: 1.25rem; line-height: 1; align-self: center; }
-.registry details[open] > summary::after { rotate: 45deg; }
+.registry details:not([id="contact"] *) > summary::-webkit-details-marker { display: none; }
+.registry details:not([id="contact"] *) > summary::after { content: "+"; color: var(--primary); font-size: 1.25rem; line-height: 1; align-self: center; }
+.registry details[open]:not([id="contact"] *) > summary::after { rotate: 45deg; }
 .registry details > button:last-child { margin-bottom: .75rem; }
 
 .properties {
@@ -573,7 +578,7 @@
   .question > div { transition: grid-template-rows .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
   .question button, .catalogue button { transition: color .25s, background-color .25s; }
   .question button:hover { color: var(--primary); }
-  .registry summary::after { transition: rotate .3s ease; }
+  .registry details:not([id="contact"] *) > summary::after { transition: rotate .3s ease; }
   .properties button, .question svg, .insights button, .art svg, .action {
     transition: transform .3s ease, background-color .25s, color .25s, border-color .25s;
   }

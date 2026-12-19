@@ -7,7 +7,7 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { useVisibility } from "@/components/useVisibility";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { INSIGHTS_PATH } from "@/lib/routes";
+import { CONTACT_PATH, INSIGHTS_PATH } from "@/lib/routes";
 
 interface InsightsShellProps {
   children: ReactNode;
@@ -17,14 +17,14 @@ interface InsightsShellProps {
 
 /** Header, footer and backdrop shared by the listing, the article and its not-found page. */
 export default function InsightsShell({ children, onConsult }: InsightsShellProps) {
-  const { home } = useLang();
+  const { href } = useLang();
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
   useVisibility(root);
 
   return (
     <div ref={root} className="flex flex-1 flex-col">
-      <Header active={INSIGHTS_PATH} onOpenConsult={onConsult ?? (() => router.push(home + "#contact"))} />
+      <Header active={INSIGHTS_PATH} onOpenConsult={onConsult ?? (() => router.push(href(CONTACT_PATH)))} />
       <main className="relative isolate flex-1 px-4 pb-20 pt-12 sm:px-6 sm:pb-28 sm:pt-16">
         <div
           aria-hidden="true"

@@ -8,7 +8,11 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.hardwareConcurrency <= 4) return;
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      navigator.hardwareConcurrency <= 4
+    )
+      return;
     const root = dotRef.current?.parentElement;
     root?.classList.add("custom-pointer");
 
@@ -78,8 +82,9 @@ export default function CustomCursor() {
         ringRef.current.style.opacity = isVisible ? "1" : "0";
         ringRef.current.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0) scale(${scale})`;
       }
-      rafId = isVisible && (rx !== mx || ry !== my) ? requestAnimationFrame(loop) : 0;
-    };
+      rafId =
+        isVisible && (rx !== mx || ry !== my) ? requestAnimationFrame(loop) : 0;
+    }
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
@@ -96,13 +101,14 @@ export default function CustomCursor() {
     };
   }, []);
 
-
-
   return (
     <>
       <div
         ref={dotRef}
         aria-hidden="true"
+        style={{
+          backgroundImage: `var("../app/favicon.ico")`,
+        }}
         className="fixed top-0 left-0 w-[7px] h-[7px] rounded-full bg-primary pointer-events-none z-[9999] opacity-0 will-change-transform"
       />
       <div

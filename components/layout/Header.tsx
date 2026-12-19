@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import { useLang } from "@/components/LanguageProvider";
 
 interface SiteHeaderProps {
@@ -17,7 +18,9 @@ export default function Header({ active, onOpenConsult }: SiteHeaderProps) {
   const { home, href, lang, t, toggleLang } = useLang();
 
   return (
-    <header className="sticky top-4 z-40 px-4 sm:px-6">
+    <>
+    <AnnouncementBar />
+    <header className="sticky top-4 z-40 mt-4 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto nash-pill-nav rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
         <Link href={home} className="flex items-center gap-2.5 shrink-0">
           <Logo className="size-8" />
@@ -104,5 +107,6 @@ export default function Header({ active, onOpenConsult }: SiteHeaderProps) {
         </button>
       </div>
     </header>
+    </>
   );
 }

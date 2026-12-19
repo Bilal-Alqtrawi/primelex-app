@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { ABOUT_PATH, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, SERVICE_PAGES, SERVICE_SLUGS } from "./lib/routes";
+import { ABOUT_PATH, CONTACT_PATH, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, SERVICE_PAGES, SERVICE_SLUGS } from "./lib/routes";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
       afterFiles: [
         { source: "/", destination: "/" + DEFAULT_LANG },
         { source: ABOUT_PATH, destination: "/" + DEFAULT_LANG + ABOUT_PATH },
+        { source: CONTACT_PATH, destination: "/" + DEFAULT_LANG + CONTACT_PATH },
         { source: INSIGHTS_PATH + "/:slug*", destination: "/" + DEFAULT_LANG + INSIGHTS_PATH + "/:slug*" },
         { source: `/services/:slug(${slugs})/:rest*`, destination: "/" + DEFAULT_LANG + "/services/:slug/:rest*" },
       ],

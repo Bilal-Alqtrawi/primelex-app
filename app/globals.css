@@ -203,14 +203,17 @@
     letter-spacing: 0;
   }
 
-  /* ================= Custom Cursor & Nash Animations ================= */
+  /* ================= Logo cursor & Nash Animations ================= */
+  /* The pointer is the PrimeLex mark (same shapes as components/Logo.tsx), 32px, hotspot at its centre.
+     The fill can't use CSS variables inside a data URI, so each theme has its own copy. Text fields keep the I-beam. */
   @media (pointer: fine) {
-    .custom-pointer, .custom-pointer :is(a, button, [role="tab"], select) {
-      cursor: none !important;
+    :root { --cursor-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='32' height='32' fill='%23f96b2b'%3E%3Ccircle cx='50' cy='50' r='10'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(45 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(90 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(135 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(180 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(225 50 50)'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(270 50 50)'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(315 50 50)'/%3E%3C/svg%3E") 16 16, auto; }
+    .light { --cursor-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='32' height='32' fill='%23c2410c'%3E%3Ccircle cx='50' cy='50' r='10'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(45 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(90 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(135 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(180 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(225 50 50)'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(270 50 50)'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(315 50 50)'/%3E%3C/svg%3E") 16 16, auto; }
+    .registry-theme { --cursor-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='32' height='32' fill='%23eac47c'%3E%3Ccircle cx='50' cy='50' r='10'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(45 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(90 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(135 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(180 50 50)' opacity='.42'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(225 50 50)'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(270 50 50)'/%3E%3Crect x='44.5' y='7' width='11' height='26' rx='5.5' transform='rotate(315 50 50)'/%3E%3C/svg%3E") 16 16, auto; }
+    html, body, .registry-theme,
+    :is(a, button, summary, select, label, [role="button"], [role="tab"], [role="link"], dialog) {
+      cursor: var(--cursor-logo, auto);
     }
-    /* An open dialog covers the custom cursor, so it keeps the native one. */
-    .custom-pointer dialog { cursor: auto !important; }
-    .custom-pointer dialog :is(a, button) { cursor: pointer !important; }
   }
 
   @keyframes panelFadeUp {
