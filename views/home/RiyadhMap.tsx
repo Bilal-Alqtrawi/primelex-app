@@ -191,7 +191,6 @@ export default function RiyadhMap() {
               </svg>
 
               <p className="mt-2 flex w-fit sm:absolute sm:bottom-6 sm:start-6 sm:mt-0 items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs text-muted-foreground">
-                <span className={styles.live} aria-hidden="true" />
                 <Globe2 aria-hidden="true" className="size-3.5 text-primary" />
                 {map.kingdom}
               </p>
