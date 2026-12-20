@@ -2,67 +2,58 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Globe2, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, MonitorSmartphone } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { servicePath, type ServiceSlug } from "@/lib/routes";
-import styles from "./RiyadhMap.module.css";
+import styles from "./ClientMap.module.css";
 
-/** The office, in the map's 640 × 480 drawing. */
-const HQ = { x: 350, y: 215 };
+/** The PrimeLex mark, in the map's 640 × 480 drawing. Every line hangs from it. */
+const HQ = { x: 320, y: 104 };
 
 /**
- * Same order as `t.map.spots`: position on the map, label offset (below the dot when
- * positive), and the service page the district card links to.
+ * Same order as `t.map.spots`: where the pin's tip stands (roughly west to east, Yemen
+ * further south) and the service page the client card links to.
  */
-const SPOTS: { x: number; y: number; ly: number; slug: ServiceSlug }[] = [
-  { x: 462, y: 140, ly: -16, slug: "market-entry" },
-  { x: 292, y: 282, ly: 24, slug: "intellectual-property" },
-  { x: 282, y: 92, ly: -16, slug: "intellectual-property" },
-  { x: 168, y: 214, ly: 24, slug: "market-entry" },
-  { x: 476, y: 288, ly: 24, slug: "construction-law" },
-  { x: 300, y: 384, ly: 24, slug: "real-estate-registry" },
+const SPOTS: { x: number; y: number; slug: ServiceSlug }[] = [
+  { x: 330, y: 318, slug: "intellectual-property" },
+  { x: 200, y: 300, slug: "construction-law" },
+  { x: 262, y: 410, slug: "market-entry" },
+  { x: 440, y: 340, slug: "intellectual-property" },
+  { x: 88, y: 332, slug: "real-estate-registry" },
+  { x: 560, y: 290, slug: "market-entry" },
 ];
 
-/** A gentle curve from the office to a district. */
-function route(x: number, y: number) {
-  const dx = x - HQ.x;
-  const dy = y - HQ.y;
-  const cx = HQ.x + dx / 2 - dy * 0.22;
-  const cy = HQ.y + dy / 2 + dx * 0.22;
-  return `M${HQ.x} ${HQ.y} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x} ${y}`;
+/** Height of a pin from its tip to the top of its head. */
+const PIN = 30;
+
+/** A line that drops from the mark and bends out to the top of a pin, like a hanging string. */
+function line(x: number, y: number) {
+  const top = y - PIN;
+  return `M${HQ.x} ${HQ.y + 22} C${HQ.x} ${HQ.y + 110} ${x} ${top - 120} ${x} ${top}`;
 }
 
-/** Stylised Riyadh: main roads, ring roads and Wadi Hanifa. Not to scale. */
-const ROADS = [
-  "M330 18 C326 160 318 300 302 470",
-  "M40 302 C200 288 420 282 622 272",
-  "M58 190 C240 180 430 178 612 186",
+/** Faint arcs of a globe under the pins. */
+const GLOBE = [
+  "M-20 470 A700 700 0 0 1 660 470",
+  "M-20 480 A620 520 0 0 1 660 480",
+  "M40 480 A420 300 0 0 1 600 480",
 ];
-const RINGS = [
-  "M72 122 C220 96 420 96 584 126",
-  "M522 58 C542 180 548 300 522 442",
-  "M92 402 C250 432 400 432 562 396",
-];
-const WADI = "M128 8 C92 120 168 196 116 300 S150 418 122 480";
-const ROAD_LABELS = [
-  { x: 340, y: 40, anchor: "start" },
-  { x: 120, y: 98, anchor: "start" },
-  { x: 610, y: 262, anchor: "end" },
-  { x: 134, y: 452, anchor: "start" },
-] as const;
+
+/** A map pin with its tip at 0 0. */
+const PIN_PATH = "M0 0C-3-7-11-12-11-19a11 11 0 1 1 22 0C11-12 3-7 0 0Z";
 
 const CYCLE_MS = 3600;
 
-export default function RiyadhMap() {
+export default function ClientMap() {
   const { t, href } = useLang();
   const { map } = t;
   const [active, setActive] = useState(0);
   const manual = useRef(false);
   const frame = useRef<HTMLDivElement>(null);
 
-  /* Walks through the districts while the map is on screen, until the visitor picks one. */
+  /* Walks through the locations while the map is on screen, until the visitor picks one. */
   useEffect(() => {
     const node = frame.current;
     if (!node || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -93,51 +84,40 @@ export default function RiyadhMap() {
 
   return (
     <section
-      id="riyadh"
-      aria-labelledby="riyadh-heading"
+      id="clients-map"
+      aria-labelledby="clients-map-heading"
       className="relative scroll-mt-12 overflow-hidden border-b border-border px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading id="riyadh-heading" eyebrow={map.eyebrow} title={map.title} subtitle={map.subtitle} />
+        <SectionHeading id="clients-map-heading" eyebrow={map.eyebrow} title={map.title} subtitle={map.subtitle} />
 
         <div className="grid items-stretch gap-5 lg:grid-cols-[1.45fr_1fr]">
           <Reveal variant="scale" className="h-full">
             <div ref={frame} data-loop className={`nash-card relative h-full overflow-hidden rounded-[1.75rem] p-3 sm:p-5 ${styles.frame}`}>
-              <svg
-                viewBox="0 0 640 480"
-                role="img"
-                aria-label={map.label}
-                className={styles.map}
-                direction="ltr"
-              >
+              <p className="mx-auto mb-2 flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-background/80 px-3 py-1.5 text-xs font-medium sm:absolute sm:inset-x-0 sm:top-6 sm:mb-0 sm:text-sm">
+                <MonitorSmartphone aria-hidden="true" className="size-4 text-primary" />
+                {map.tagline}
+              </p>
+
+              <svg viewBox="0 0 640 480" role="img" aria-label={map.label} className={styles.map} direction="ltr">
                 <defs>
-                  <pattern id="riyadh-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <pattern id="client-map-dots" width="16" height="16" patternUnits="userSpaceOnUse">
                     <circle cx="2" cy="2" r="1" className={styles.gridDot} />
                   </pattern>
-                  <radialGradient id="riyadh-glow">
-                    <stop offset="0" stopColor="var(--primary)" stopOpacity="0.22" />
+                  <radialGradient id="client-map-glow">
+                    <stop offset="0" stopColor="var(--primary)" stopOpacity="0.24" />
                     <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
                   </radialGradient>
                 </defs>
 
-                <rect width="640" height="480" fill="url(#riyadh-dots)" />
-                <ellipse cx={HQ.x} cy={HQ.y + 20} rx="250" ry="200" fill="url(#riyadh-glow)" className={styles.glow} />
-
-                <path d={WADI} className={styles.wadi} />
-                {RINGS.map((d) => (
-                  <path key={d} d={d} className={styles.ring} />
-                ))}
-                {ROADS.map((d) => (
-                  <path key={d} d={d} className={styles.road} />
-                ))}
-                {ROAD_LABELS.map(({ x, y, anchor }, index) => (
-                  <text key={index} x={x} y={y} textAnchor={anchor} className={styles.roadLabel}>
-                    {map.roads[index]}
-                  </text>
+                <rect width="640" height="480" fill="url(#client-map-dots)" />
+                <ellipse cx={HQ.x} cy={HQ.y + 40} rx="230" ry="150" fill="url(#client-map-glow)" className={styles.glow} />
+                {GLOBE.map((d) => (
+                  <path key={d} d={d} className={styles.globe} />
                 ))}
 
                 {SPOTS.map(({ x, y }, index) => {
-                  const d = route(x, y);
+                  const d = line(x, y);
                   return (
                     <g key={index} className={styles.link} data-active={index === active || undefined}>
                       <path d={d} pathLength={100} className={styles.route} style={{ animationDelay: index * 120 + "ms" }} />
@@ -146,7 +126,7 @@ export default function RiyadhMap() {
                   );
                 })}
 
-                {SPOTS.map(({ x, y, ly }, index) => (
+                {SPOTS.map(({ x, y }, index) => (
                   <g
                     key={index}
                     className={styles.spot}
@@ -155,10 +135,14 @@ export default function RiyadhMap() {
                     onMouseEnter={() => pick(index)}
                     onClick={() => pick(index)}
                   >
-                    <circle r="18" className={styles.hit} />
-                    <circle r="6" className={styles.ping} style={{ animationDelay: index * 0.3 + "s" }} />
-                    <circle r="5.5" className={styles.dot} />
-                    <text y={ly} textAnchor="middle" className={styles.label}>
+                    <circle cy="-14" r="24" className={styles.hit} />
+                    <ellipse rx="7" ry="2.5" className={styles.ping} style={{ animationDelay: index * 0.3 + "s" }} />
+                    <ellipse rx="5" ry="1.8" className={styles.shadow} />
+                    <g className={styles.pin}>
+                      <path d={PIN_PATH} className={styles.pinBody} />
+                      <circle cy="-19" r="4" className={styles.pinDot} />
+                    </g>
+                    <text y="22" textAnchor="middle" className={styles.label}>
                       {map.spots[index].short}
                     </text>
                   </g>
@@ -166,10 +150,10 @@ export default function RiyadhMap() {
 
                 <g transform={`translate(${HQ.x} ${HQ.y})`} className={styles.hq}>
                   {[0, 1, 2].map((ring) => (
-                    <circle key={ring} r="14" className={styles.radar} style={{ animationDelay: ring * 1.1 + "s" }} />
+                    <circle key={ring} r="18" className={styles.radar} style={{ animationDelay: ring * 1.1 + "s" }} />
                   ))}
-                  <circle r="17" className={styles.hqBase} />
-                  <g transform="translate(-13 -13) scale(0.26)" className={styles.hqMark}>
+                  <circle r="22" className={styles.hqBase} />
+                  <g transform="translate(-17 -17) scale(0.34)" className={styles.hqMark}>
                     <circle cx="50" cy="50" r="10" />
                     {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
                       <rect
@@ -184,16 +168,11 @@ export default function RiyadhMap() {
                       />
                     ))}
                   </g>
-                  <text y="36" textAnchor="middle" className={styles.hqLabel}>
+                  <text x="32" y="5" className={styles.hqLabel}>
                     {map.hq}
                   </text>
                 </g>
               </svg>
-
-              <p className="mt-2 flex w-fit sm:absolute sm:bottom-6 sm:start-6 sm:mt-0 items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs text-muted-foreground">
-                <Globe2 aria-hidden="true" className="size-3.5 text-primary" />
-                {map.kingdom}
-              </p>
             </div>
           </Reveal>
 
@@ -220,7 +199,7 @@ export default function RiyadhMap() {
               aria-live="polite"
               className="nash-card animate-panel flex flex-1 flex-col rounded-[1.75rem] p-6 sm:p-7"
             >
-              <p className="nash-eyebrow">{map.district}</p>
+              <p className="nash-eyebrow">{map.client}</p>
               <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-tight text-balance">{spot.name}</h3>
               <p className="mt-3 w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                 {spot.service}

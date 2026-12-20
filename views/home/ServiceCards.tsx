@@ -3,27 +3,26 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeCheck,
   ClipboardCheck,
   Copyright,
+  FileBadge,
   Handshake,
   Languages,
-  Lightbulb,
-  Package,
   Radar,
   ShieldAlert,
   type LucideIcon,
 } from "lucide-react";
+import { Registered, Trademark } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import { servicePath, type ServiceSlug } from "@/lib/routes";
 
 /** Same order as `t.services.list`. */
 export const ICONS: LucideIcon[] = [
-  BadgeCheck,
+  Trademark,
   Copyright,
-  Lightbulb,
-  Package,
+  FileBadge,
+  Registered,
   Handshake,
   ShieldAlert,
   Radar,

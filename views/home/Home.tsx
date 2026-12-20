@@ -12,7 +12,7 @@ import { CONTACT_PATH } from "@/lib/routes";
 import Practice from "@/views/home/Practice";
 import Process from "@/views/home/Process";
 import Reviews from "@/views/home/Reviews";
-import RiyadhMap from "@/views/home/RiyadhMap";
+import ClientMap from "@/views/home/ClientMap";
 import Services from "@/views/home/Services";
 import TrustedBy from "@/views/home/TrustedBy";
 import WhyPrimeLex from "@/views/home/WhyPrimeLex";
@@ -41,7 +41,7 @@ export default function Home() {
         <Reviews />
         {/* <Practice onOpenConsult={openContact} /> */}
         <About />
-        <RiyadhMap />
+        <ClientMap />
         <WhyPrimeLex />
         <Process />
       </main>
