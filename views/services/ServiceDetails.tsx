@@ -13,6 +13,7 @@ import Contact, { OPTIONS } from "@/views/home/Contact";
 import type { ServiceSlug } from "@/lib/routes";
 import type { Catalogue, Service } from "@/lib/services";
 import { PRESENTATION } from "./presentation";
+import RegistryFeature from "./RegistryFeature";
 import styles from "./service.module.css";
 
 const Header = memo(SiteHeader);
@@ -281,6 +282,7 @@ const ServiceInfo = memo(function ServiceInfo({ slug, data, services, consult, s
           </li>)}
         </ol>
       </section>
+      {slug === "real-estate-registry" && <RegistryFeature />}
       <section>
         <h2>{r.audience}</h2>
         <div className="grid md:grid-cols-3 gap-4">

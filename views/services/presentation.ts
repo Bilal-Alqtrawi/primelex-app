@@ -1,8 +1,9 @@
 import {
-  BadgeCheck, Blocks, Briefcase, Building2, ClipboardList, Code, Copyright, Ellipsis, Factory, FileCheck2,
+  Blocks, Briefcase, Building2, ClipboardList, Code, Copyright, Ellipsis, Factory, FileBadge, FileCheck2,
   Globe, Handshake, HardHat, House, KeyRound, Landmark, Laptop, Lightbulb, Map, MessagesSquare, Package, Palette,
-  PenTool, Plane, Rocket, Ruler, ShieldCheck, Store, TrendingUp, Truck, Type, type LucideIcon,
+  PenTool, Plane, Rocket, Ruler, ShieldCheck, Store, TrendingUp, Truck, type LucideIcon,
 } from "lucide-react";
+import { Trademark } from "@/components/icons/LegalMarks";
 import type { ServiceSlug } from "@/lib/routes";
 
 interface Presentation {
@@ -20,10 +21,10 @@ interface Presentation {
 export const PRESENTATION: Record<ServiceSlug, Presentation> = {
   "intellectual-property": {
     photo: "/registry-entrance.webp",
-    typeIcons: [Type, PenTool, Lightbulb, Package, Palette, Code, Ellipsis],
+    typeIcons: [Trademark, PenTool, FileBadge, Package, Palette, Code, Ellipsis],
     peopleIcons: [Rocket, Lightbulb, Building2],
     faq: [0, 1, 4, 6, 7],
-    topics: [{ id: 0, Icon: BadgeCheck }, { id: 3, Icon: Copyright }, { id: 7, Icon: ShieldCheck }],
+    topics: [{ id: 0, Icon: Trademark }, { id: 3, Icon: Copyright }, { id: 7, Icon: ShieldCheck }],
   },
   "construction-law": {
     photo: "/registry-facade.webp",

@@ -17,25 +17,37 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   preload: false,
 });
-const cairo = Cairo({ variable: "--font-arabic", subsets: ["arabic"], display: "swap" });
+const cairo = Cairo({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  display: "swap",
+});
 
 export function generateStaticParams() {
-  return LANGS.map(lang => ({ lang }));
+  return LANGS.map((lang) => ({ lang }));
 }
 
-export default async function Layout({ children, params }: LayoutProps<"/[lang]">) {
+export default async function Layout({
+  children,
+  params,
+}: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
     <html
-      lang={lang} dir={LOCALES[lang].dir} data-scroll-behavior="smooth"
+      lang={lang}
+      dir={LOCALES[lang].dir}
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col">
         <HomeReturn />
         <SiteMotion />
         <LanguageProvider lang={lang}>
-          <Suspense><NavigationProgress /><ScrollToTop /></Suspense>
+          <Suspense>
+            <NavigationProgress />
+            <ScrollToTop />
+          </Suspense>
           {children}
         </LanguageProvider>
         <CallBtn lang={lang} />

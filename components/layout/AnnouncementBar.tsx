@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { Banknote, FileBadge, House, MapPin, Scale, X, type LucideIcon } from "lucide-react";
+import { Registered, Trademark } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
-import { ABOUT_PATH } from "@/lib/routes";
+
 import styles from "./AnnouncementBar.module.css";
 
 /** Change the version when the announcement changes, so visitors who closed the old one see the new one. */
@@ -29,13 +35,37 @@ function isOpen() {
   }
 }
 
+/** Icons of the firm's work beside the logo, in the order of t.banner.signs. */
+const SIGNS: LucideIcon[] = [Banknote, Trademark, Registered, FileBadge, Scale, House];
+
 /** Buildings of one skyline tile: [x, width, height], on a 600×40 canvas with the ground at y=40. */
 const BUILDINGS: [number, number, number][] = [
-  [0, 18, 14], [20, 12, 22], [34, 22, 12], [58, 14, 28], [74, 26, 16], [102, 12, 20],
-  [146, 20, 18], [168, 14, 26], [184, 28, 12], [214, 16, 22], [232, 22, 15], [256, 12, 30],
-  [272, 22, 18], [326, 18, 20], [346, 26, 13], [374, 12, 24], [388, 20, 17], [410, 16, 27],
-  [428, 28, 12], [458, 14, 21], [474, 22, 16], [498, 12, 25], [512, 26, 14], [540, 16, 22],
-  [558, 22, 13], [582, 18, 19],
+  [0, 18, 14],
+  [20, 12, 22],
+  [34, 22, 12],
+  [58, 14, 28],
+  [74, 26, 16],
+  [102, 12, 20],
+  [146, 20, 18],
+  [168, 14, 26],
+  [184, 28, 12],
+  [214, 16, 22],
+  [232, 22, 15],
+  [256, 12, 30],
+  [272, 22, 18],
+  [326, 18, 20],
+  [346, 26, 13],
+  [374, 12, 24],
+  [388, 20, 17],
+  [410, 16, 27],
+  [428, 28, 12],
+  [458, 14, 21],
+  [474, 22, 16],
+  [498, 12, 25],
+  [512, 26, 14],
+  [540, 16, 22],
+  [558, 22, 13],
+  [582, 18, 19],
 ];
 
 /** Car lights on the road: color, seconds to cross, delay, and whether it drives the other way. */
@@ -53,7 +83,13 @@ function SkylineTile() {
     <svg viewBox="0 0 600 40" className={styles.tile} aria-hidden="true">
       {BUILDINGS.map(([x, width, height], building) => (
         <g key={x}>
-          <rect x={x} y={40 - height} width={width} height={height} className={styles.building} />
+          <rect
+            x={x}
+            y={40 - height}
+            width={width}
+            height={height}
+            className={styles.building}
+          />
           {/* A few windows on the taller blocks; some of them blink. */}
           {height > 15 &&
             Array.from({ length: Math.floor((height - 6) / 6) }, (_, row) =>
@@ -68,7 +104,13 @@ function SkylineTile() {
                     width={2}
                     height={2}
                     className={lit ? styles.lit : styles.window}
-                    style={lit ? { animationDelay: `${((building * 7 + row * 3 + col) % 30) / 10}s` } : undefined}
+                    style={
+                      lit
+                        ? {
+                            animationDelay: `${((building * 7 + row * 3 + col) % 30) / 10}s`,
+                          }
+                        : undefined
+                    }
                   />
                 );
               }),
@@ -93,7 +135,7 @@ function SkylineTile() {
  * It sits in the page flow, so the sticky header starts below it, and it folds away when closed.
  */
 export default function AnnouncementBar() {
-  const { href, t } = useLang();
+  const { home, t, lang } = useLang();
   const b = t.banner;
   // Hidden on the server and on first paint, then it unfolds unless the visitor closed it before.
   const open = useSyncExternalStore(subscribe, isOpen, () => false);
@@ -103,7 +145,9 @@ export default function AnnouncementBar() {
   useEffect(() => {
     const node = bar.current;
     if (!node || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => node.toggleAttribute("data-visible", entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) =>
+      node.toggleAttribute("data-visible", entry.isIntersecting),
+    );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -123,7 +167,12 @@ export default function AnnouncementBar() {
       }`}
     >
       <div className="min-h-0 overflow-hidden">
-        <div ref={bar} role="region" aria-label={b.label} className={styles.bar}>
+        <div
+          ref={bar}
+          role="region"
+          aria-label={b.label}
+          className={styles.bar}
+        >
           <div aria-hidden="true" className={styles.dots} />
           <div aria-hidden="true" className={styles.sweep} />
           <div aria-hidden="true" className={styles.skyline}>
@@ -138,34 +187,76 @@ export default function AnnouncementBar() {
               <span
                 key={`${car}-${time}`}
                 className={`${styles.car} ${back ? styles.back : ""}`}
-                style={{ "--car": car, "--time": `${time}s`, "--delay": `${delay}s` } as CSSProperties}
+                style={
+                  {
+                    "--car": car,
+                    "--time": `${time}s`,
+                    "--delay": `${delay}s`,
+                  } as CSSProperties
+                }
               />
             ))}
           </div>
 
-          <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-3 pb-6 sm:px-6">
+          <div className="mx-auto flex max-w-[90rem] items-center gap-3 px-4 pt-3 pb-6 sm:px-6">
             {/* Balances the close button, so the message stays centered. */}
             <span aria-hidden="true" className="size-8 shrink-0" />
-            <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-sm">
+            <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center text-sm lg:flex-nowrap lg:whitespace-nowrap">
               {/* The site logo in its own colors (the dark theme's, as the bar is always dark), set large like an event wordmark. */}
-              <span dir="ltr" className="inline-flex items-center gap-2 text-xl font-bold leading-none tracking-tight sm:text-2xl [--logo-mark:#f96b2b]">
+              <span
+                dir={lang === "ar" ? "rtl" : "ltr"}
+                className="inline-flex items-center gap-2 text-xl font-bold leading-none tracking-tight sm:text-2xl [--logo-mark:#f96b2b]"
+              >
                 <Logo className="size-7 sm:size-8" />
-                <span>Prime<span className="text-[#f96b2b]">Lex</span></span>
+
+                {lang === "ar" ? (
+                  <>
+                    <span>
+                      برايم <span className="text-[#f96b2b]">ليكس</span>
+                    </span>
+                  </>
+                ) : (
+                  <span>
+                    Prime<span className="text-[#f96b2b]">Lex</span>
+                  </span>
+                )}
               </span>
+              <ul aria-label={b.signsLabel} className="hidden shrink-0 items-center gap-1.5 lg:flex">
+                {SIGNS.map((Icon, index) => (
+                  <li key={index} title={b.signs[index]} style={{ "--i": index } as CSSProperties} className={styles.sign}>
+                    <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+                    <span className="sr-only">{b.signs[index]}</span>
+                  </li>
+                ))}
+              </ul>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 py-0.5 ps-0.5 pe-3 font-mono text-[0.7rem] tracking-[0.12em] uppercase">
-                <span className={`${styles.badge} rounded-full px-2 py-0.5 font-semibold text-[#1c0f0a]`}>{b.badge}</span>
+                <span
+                  className={`${styles.badge} rounded-full px-2 py-0.5 font-semibold text-[#1c0f0a]`}
+                >
+                  {b.badge}
+                </span>
                 {b.title}
               </span>
               <span className="text-white/90">{b.text}</span>
-              <span aria-hidden="true" className="hidden text-white/40 sm:inline">·</span>
-              <span className="hidden text-white/70 sm:inline">{b.place}</span>
+              <span
+                aria-hidden="true"
+                className="hidden text-white/40 2xl:inline"
+              >
+                ·
+              </span>
+              <span className="hidden items-center gap-1 text-white/70 2xl:inline-flex">
+                <MapPin aria-hidden="true" className="size-3.5 text-[#fdba74]" />
+                {b.place}
+              </span>
               <Link
-                href={href(ABOUT_PATH)}
+                href={home + "#services"}
                 className="group inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline decoration-[#fdba74]"
               >
                 <span className={styles.cta}>{b.cta}</span>
                 <span className="inline-block rtl:-scale-x-100">
-                  <span aria-hidden="true" className={styles.arrow}>→</span>
+                  <span aria-hidden="true" className={styles.arrow}>
+                    →
+                  </span>
                 </span>
               </Link>
             </div>
