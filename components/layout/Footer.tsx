@@ -5,7 +5,12 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/ui/Reveal";
 import { useLang } from "@/components/LanguageProvider";
-import { CONTACT_PATH, INSIGHTS_PATH, PILLAR_SERVICES, servicePath } from "@/lib/routes";
+import {
+  CONTACT_PATH,
+  INSIGHTS_PATH,
+  PILLAR_SERVICES,
+  servicePath,
+} from "@/lib/routes";
 
 const SOCIAL = [
   {
@@ -20,12 +25,20 @@ const SOCIAL = [
   },
 ];
 
-function FooterColumn({ registry, delay, children }: {
+function FooterColumn({
+  registry,
+  delay,
+  children,
+}: {
   registry?: boolean;
   delay: number;
   children: ReactNode;
 }) {
-  return registry ? <div>{children}</div> : <Reveal delay={delay}>{children}</Reveal>;
+  return registry ? (
+    <div>{children}</div>
+  ) : (
+    <Reveal delay={delay}>{children}</Reveal>
+  );
 }
 
 interface SiteFooterProps {
@@ -33,35 +46,64 @@ interface SiteFooterProps {
 }
 
 export default function Footer({ registry }: SiteFooterProps) {
-  const { home, href, t } = useLang();
+  const { home, href, t, lang } = useLang();
   /** The services as listed on the live site, then the practice areas. Each has its own detail page. */
   const links = [
-    ...t.footer.services.map(label => ({ label, to: home + "#services" })),
-    { label: t.service.registry, to: href(servicePath("real-estate-registry")) },
-    { label: t.practice.pillars.construction.title, to: href(servicePath(PILLAR_SERVICES.construction)) },
-    { label: t.practice.pillars.entry.title, to: href(servicePath(PILLAR_SERVICES.entry)) },
+    ...t.footer.services.map((label) => ({ label, to: home + "#services" })),
+    {
+      label: t.service.registry,
+      to: href(servicePath("real-estate-registry")),
+    },
+    {
+      label: t.practice.pillars.construction.title,
+      to: href(servicePath(PILLAR_SERVICES.construction)),
+    },
+    {
+      label: t.practice.pillars.entry.title,
+      to: href(servicePath(PILLAR_SERVICES.entry)),
+    },
   ];
   const brand = (
     <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
       <Logo className="size-8" />
       <span className="font-semibold tracking-tight text-lg">
-        Prime<span className="text-primary">Lex</span>
+        {lang === "ar" ? (
+          <>
+            برايم {" "}
+            <span className="text-primary">ليكس</span>
+          </>
+        ) : (
+          <>
+            Prime<span className="text-primary">Lex</span>
+          </>
+        )}
       </span>
     </div>
   );
 
   return (
     <div id="footer" className="relative">
-      <footer className={registry ? "text-foreground pb-40 sm:pb-24" : "nash-footer-bg pt-14 pb-40 sm:pb-10 px-4 sm:px-6"}>
+      <footer
+        className={
+          registry
+            ? "text-foreground pb-40 sm:pb-24"
+            : "nash-footer-bg pt-14 pb-40 sm:pb-10 px-4 sm:px-6"
+        }
+      >
         <div className={`max-w-6xl mx-auto ${registry ? "px-4 sm:px-6" : ""}`}>
           {!registry && <Reveal>{brand}</Reveal>}
-          <div className={registry
-            ? "grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_.7fr_1fr] text-sm leading-relaxed [&_ul]:text-sm [&_.font-mono]:text-primary [&_.font-mono]:font-semibold"
-            : "grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-border text-sm"
-          }>
+          <div
+            className={
+              registry
+                ? "grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_.7fr_1fr] text-sm leading-relaxed [&_ul]:text-sm [&_.font-mono]:text-primary [&_.font-mono]:font-semibold"
+                : "grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-border text-sm"
+            }
+          >
             <FooterColumn registry={registry} delay={40}>
               {registry && <Link href={home}>{brand}</Link>}
-              <p className={`leading-relaxed text-muted-foreground max-w-xs ${registry ? "text-sm" : "text-xs"}`}>
+              <p
+                className={`leading-relaxed text-muted-foreground max-w-xs ${registry ? "text-sm" : "text-xs"}`}
+              >
                 {t.footer.about}
               </p>
               <p className="mt-4 w-fit rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
@@ -77,7 +119,11 @@ export default function Footer({ registry }: SiteFooterProps) {
                       aria-label={label}
                       className="grid size-10 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                     >
-                      <svg viewBox="0 0 16 16" className="size-4 fill-current" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 16 16"
+                        className="size-4 fill-current"
+                        aria-hidden="true"
+                      >
                         <path d={path} />
                       </svg>
                     </a>
@@ -94,7 +140,10 @@ export default function Footer({ registry }: SiteFooterProps) {
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   {links.map(({ label, to }) => (
                     <li key={label}>
-                      <Link href={to} className="hover:text-foreground transition-colors">
+                      <Link
+                        href={to}
+                        className="hover:text-foreground transition-colors"
+                      >
                         {label}
                       </Link>
                     </li>
@@ -126,12 +175,18 @@ export default function Footer({ registry }: SiteFooterProps) {
                     </Link>
                   </li>
                   <li>
-                    <Link href={href(INSIGHTS_PATH)} className="hover:text-foreground transition-colors">
+                    <Link
+                      href={href(INSIGHTS_PATH)}
+                      className="hover:text-foreground transition-colors"
+                    >
                       {t.insights.title}
                     </Link>
                   </li>
                   <li>
-                    <Link href={href(CONTACT_PATH)} className="hover:text-foreground transition-colors">
+                    <Link
+                      href={href(CONTACT_PATH)}
+                      className="hover:text-foreground transition-colors"
+                    >
                       {t.footer.contactUs}
                     </Link>
                   </li>
@@ -147,13 +202,31 @@ export default function Footer({ registry }: SiteFooterProps) {
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   <li>{t.footer.address}</li>
                   <li>
-                    <a href="tel:+966530028660" className="hover:text-primary" dir="ltr">+966 53 002 8660</a>
-                  </li>
-                  {registry ? <li className="wrap-anywhere">
-                    <a href="mailto:advisory@primelexlawyers.com" className="hover:text-primary" dir="ltr">
-                      advisory@primelexlawyers.com
+                    <a
+                      href="tel:+966530028660"
+                      className="hover:text-primary"
+                      dir="ltr"
+                    >
+                      +966 53 002 8660
                     </a>
-                  </li> : <li className="wrap-anywhere"><a href="mailto:info@primelexlawyers.com" dir="ltr">info@primelexlawyers.com</a></li>}
+                  </li>
+                  {registry ? (
+                    <li className="wrap-anywhere">
+                      <a
+                        href="mailto:advisory@primelexlawyers.com"
+                        className="hover:text-primary"
+                        dir="ltr"
+                      >
+                        advisory@primelexlawyers.com
+                      </a>
+                    </li>
+                  ) : (
+                    <li className="wrap-anywhere">
+                      <a href="mailto:info@primelexlawyers.com" dir="ltr">
+                        info@primelexlawyers.com
+                      </a>
+                    </li>
+                  )}
                   <li>{t.footer.hours}</li>
                 </ul>
               </div>
@@ -162,7 +235,9 @@ export default function Footer({ registry }: SiteFooterProps) {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-x-10 gap-y-3 text-xs text-muted-foreground">
             <p className="shrink-0">{t.footer.rights}</p>
-            <p className="max-w-2xl leading-relaxed text-center sm:text-end">{t.footer.disclaimer}</p>
+            <p className="max-w-2xl leading-relaxed text-center sm:text-end">
+              {t.footer.disclaimer}
+            </p>
           </div>
         </div>
       </footer>
