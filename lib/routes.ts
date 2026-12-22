@@ -16,9 +16,15 @@ export const isLang = (value: string): value is Lang => Object.hasOwn(LOCALES, v
 export const localePath = (lang: Lang, path = "/") =>
   LOCALES[lang].prefix + (path === "/" ? "" : path) || "/";
 
-export const SERVICE_SLUGS = [
+export const MAIN_SERVICES = [
   "intellectual-property",
+  "projects",
   "construction-law",
+  "litigation",
+] as const;
+
+export const SERVICE_SLUGS = [
+  ...MAIN_SERVICES,
   "real-estate-registry",
   "market-entry",
 ] as const;
@@ -28,17 +34,8 @@ export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 export const isService = (value: string): value is ServiceSlug =>
   (SERVICE_SLUGS as readonly string[]).includes(value);
 
-/**
- * Services that have a detail page. The others show their details on the homepage cards,
- * and next.config.ts redirects their old URLs there. Uncomment a slug to bring its page back,
- * then link to it again from the footer.
- */
-export const SERVICE_PAGES: readonly ServiceSlug[] = [
-  "intellectual-property",
-  "construction-law",
-  "real-estate-registry",
-  "market-entry",
-];
+/** Registry content stays offline until launch. */
+export const SERVICE_PAGES = [...MAIN_SERVICES, "market-entry"] as const satisfies readonly ServiceSlug[];
 
 export const hasPage = (value: string): value is ServiceSlug =>
   (SERVICE_PAGES as readonly string[]).includes(value);

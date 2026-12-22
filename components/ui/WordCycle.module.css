@@ -25,3 +25,27 @@
   /* The new phrase forms just after the old one starts to go. */
   .phrase[data-active] .unit { transition-delay: calc(260ms + var(--i, 0) * 28ms); }
 }
+
+/* One phrase: nothing to stack, so it flows inline and wraps like the rest of the heading. */
+.wave, .wave .phrase { display: inline; }
+
+/* One phrase: it forms on load, then a dissolve wave travels across its letters. Both are
+   keyframes with each letter's own delay; only the wave pauses off screen, so the text always
+   forms even before SiteMotion marks it visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .wave .unit {
+    transition: none;
+    animation:
+      form 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(120ms + var(--i, 0) * 24ms) both,
+      wave 7s ease-in-out calc(2.6s + var(--i, 0) * 32ms) infinite;
+  }
+  .wave:not([data-visible]) .unit { animation-play-state: running, paused; }
+}
+@keyframes form {
+  from { opacity: 0; filter: blur(8px); transform: translateY(0.3em) scale(0.92); }
+}
+@keyframes wave {
+  0%, 12%, 100% { opacity: 1; filter: blur(0); transform: none; }
+  5% { opacity: 0.25; filter: blur(5px); transform: translateY(0.12em) scale(0.96); }
+}
+:global([data-lite]) .wave .unit { animation: none; }

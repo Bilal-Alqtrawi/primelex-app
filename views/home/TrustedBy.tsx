@@ -135,7 +135,7 @@ export default function TrustedBy() {
         return [
           <span
             key={group}
-            className={`whitespace-nowrap rtl:font-semibold rtl:tracking-normal rtl:not-italic ${MARKS[index]}`}
+            className={`max-w-[min(60vw,20rem)] text-center leading-snug rtl:font-semibold rtl:tracking-normal rtl:not-italic ${MARKS[index % MARKS.length]}`}
           >
             {group}
           </span>,
@@ -168,6 +168,7 @@ export default function TrustedBy() {
         >
           {t.trusted.title}
         </h2>
+        <p className="mt-4 leading-relaxed text-muted-foreground">{t.trusted.intro}</p>
       </Reveal>
       <div className="relative flex flex-col gap-4 sm:gap-6">
         <Circuit />

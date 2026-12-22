@@ -88,6 +88,42 @@
   .orbit[data-visible]::before { animation-play-state: running; }
 }
 
+/* Service cards on the overview pages: number, icon, and a lift with an orange edge on hover. */
+.item {
+  position: relative;
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.itemIcon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  transition: background-color .3s ease, color .3s ease;
+}
+.itemNumber {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .875rem;
+  color: var(--muted-foreground);
+  transition: color .3s ease;
+}
+.person { transition: border-color .3s ease, transform .3s ease; }
+.person svg { transition: transform .3s ease; }
+@media (hover: hover) {
+  .item:hover { border-color: color-mix(in srgb, var(--primary) 50%, transparent); box-shadow: 0 22px 44px -30px var(--brand-glow); }
+  .item:hover .itemIcon { background: var(--primary); color: var(--primary-foreground); }
+  .item:hover .itemNumber { color: var(--primary); }
+  .person:hover { border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .item:hover { transform: translateY(-4px); }
+  .person:hover { transform: translateY(-2px); }
+  .person:hover svg { transform: scale(1.15); }
+}
+
 .audienceCard {
   display: flex;
   align-items: center;

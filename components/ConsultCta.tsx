@@ -7,7 +7,7 @@ import Reveal from "@/components/ui/Reveal";
 import { CONTACT_PATH } from "@/lib/routes";
 
 /** Closing call to action above the footer. Leads to the contact page. */
-export default function ConsultCta() {
+export default function ConsultCta({ home = false }: { home?: boolean }) {
   const { href, t } = useLang();
 
   return (
@@ -21,7 +21,7 @@ export default function ConsultCta() {
           <Logo className="pointer-events-none absolute -bottom-12 -end-12 size-64 opacity-10 animate-logo-aura" />
           <p className="nash-eyebrow">{t.footer.eyebrow}</p>
           <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-semibold leading-tight text-balance rtl:leading-snug sm:text-4xl lg:text-5xl">
-            {t.footer.ctaTitle}
+            {home ? t.about.cta : t.footer.ctaTitle}
           </h2>
           <Link href={href(CONTACT_PATH)} className="nash-orbit-btn mt-9 inline-flex active:scale-95">
             <span className="nash-orbit-btn-inner px-8 py-3.5 text-sm font-semibold sm:text-base">

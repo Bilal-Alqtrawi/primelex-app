@@ -12,6 +12,10 @@ interface WordCycleProps {
 }
 
 /**
+ * With a single phrase (the v2 hero, whose headline is fixed copy) the text is never swapped:
+ * its letters form out of a blur on load, then a dissolve wave runs across them every few seconds
+ * while the phrase stays readable (styles.wave). The wave pauses off screen ([data-loop]).
+ *
  * Headline text that dissolves into a blur and re-forms as the next phrase, like nash.ai's
  * hero. Every phrase sits in the same grid cell, so the heading keeps the size of the longest
  * and nothing below it moves. Only opacity, transform and a short blur change. It cycles only
@@ -38,7 +42,7 @@ export default function WordCycle({ phrases, byWord = false, intervalMs = 3400 }
   }, [phrases.length, intervalMs]);
 
   return (
-    <span ref={root} className={styles.cycle}>
+    <span ref={root} className={phrases.length < 2 ? `${styles.cycle} ${styles.wave}` : styles.cycle} data-loop={phrases.length < 2 || undefined}>
       {phrases.map((phrase, p) => {
         let unit = 0;
         return (

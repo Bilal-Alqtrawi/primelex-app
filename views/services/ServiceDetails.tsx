@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type Ref } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type Ref, type RefObject } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, Search, Plus, CalendarDays, ArrowUpRight, Check, Mail, MessageCircle } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
@@ -11,8 +12,9 @@ import SiteFooter from "@/components/layout/Footer";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import Contact, { OPTIONS } from "@/views/home/Contact";
 import type { ServiceSlug } from "@/lib/routes";
-import type { Catalogue, Service } from "@/lib/services";
+import type { Catalogue, Overview, Service } from "@/lib/services";
 import { PRESENTATION } from "./presentation";
+import ExaminationFile from "./ExaminationFile";
 import RegistryFeature from "./RegistryFeature";
 import styles from "./service.module.css";
 
@@ -23,11 +25,96 @@ const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
 
 interface ServiceDetailsProps {
   slug: ServiceSlug;
-  data: Catalogue;
+  data: Catalogue | Overview;
+}
+
+/**
+ * Marks the elements with data-visible while on screen, which runs their CSS animations (the
+ * orbit ring on the hero button, the light tracing the closing card): they stay paused otherwise.
+ */
+function useVisible(refs: RefObject<HTMLElement | null>[]) {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-visible", entry.isIntersecting);
+      }
+    });
+    for (const ref of refs) {
+      if (ref.current) observer.observe(ref.current);
+    }
+    return () => observer.disconnect();
+    // The refs are stable objects; their elements are set before effects run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 }
 
 /** The detail page shared by every service: copy comes from lib/services, icons from presentation.ts. */
 export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
+  if ("items" in data) return <OverviewPage slug={slug} data={data} />;
+  return <CataloguePage slug={slug} data={data} />;
+}
+
+function OverviewPage({ slug, data }: { slug: ServiceSlug; data: Overview }) {
+  const { lang } = useLang();
+  const heroButton = useRef<HTMLButtonElement>(null);
+  const booking = useRef<HTMLElement>(null);
+  const bookingButton = useRef<HTMLButtonElement>(null);
+  useVisible([heroButton, booking, bookingButton]);
+  const { itemIcons = [], peopleIcons } = PRESENTATION[slug];
+  const number = (i: number) => String(i + 1).padStart(2, "0").replace(/\d/g, d => lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[+d] : d);
+  function consult() {
+    document.getElementById("contact")?.scrollIntoView({ block: "start" });
+  }
+  return (
+    <div className={styles.page}>
+      <Header active="#services" onOpenConsult={consult} />
+      <main className={styles.registry}>
+        <ServiceHero slug={slug} data={data} standalone={false} consult={consult} heroButton={heroButton} />
+        <div className={`${container} ${styles.sections}`}>
+          <section id="finder" className="scroll-mt-28">
+            <h2>{data.choose}</h2>
+            <ol className="grid gap-5 md:grid-cols-2">
+              {data.items.map(({ title, desc }, i) => {
+                const Icon = itemIcons[i] ?? Check;
+                return (
+                  <li key={title} className={i === data.items.length - 1 && data.items.length % 2 ? "md:col-span-2" : undefined}>
+                    <article data-spotlight className={`${styles.panel} ${styles.item} group h-full`}>
+                      <div className="flex items-start justify-between gap-4">
+                        <span className={styles.itemIcon}><Icon aria-hidden="true" className="size-6" strokeWidth={1.7} /></span>
+                        <span aria-hidden="true" className={styles.itemNumber}>{number(i)}</span>
+                      </div>
+                      <h3 className="mt-5 text-xl font-semibold leading-snug">{title}</h3>
+                      {desc && <p className="mt-3 leading-relaxed text-muted-foreground">{desc}</p>}
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+          {data.people.length > 0 && <section>
+            <h2>{data.audience}</h2>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {data.people.map((person, i) => {
+                const Icon = peopleIcons[i] ?? Check;
+                return <li className={`${styles.audienceCard} ${styles.person}`} key={person}><Icon className="text-primary" />{person}</li>;
+              })}
+            </ul>
+          </section>}
+          <section ref={booking} className={styles.booking}>
+            <h2>{data.booking}</h2>
+            <button ref={bookingButton} className={`${styles.action} ${styles.orbit}`} onClick={consult}>{data.bookingCta}<CalendarDays size={18} /></button>
+          </section>
+        </div>
+        <Contact slug={slug} />
+      </main>
+      <Footer />
+      <ThemeSwitcher />
+    </div>
+  );
+}
+
+function CataloguePage({ slug, data }: { slug: ServiceSlug; data: Catalogue }) {
   const { t } = useLang();
   const r = t.service;
   const { typeIcons } = PRESENTATION[slug];
@@ -39,18 +126,7 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
   const booking = useRef<HTMLElement>(null);
   const bookingButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        entry.target.toggleAttribute("data-visible", entry.isIntersecting);
-      }
-    });
-    for (const ref of [heroButton, booking, bookingButton]) {
-      if (ref.current) observer.observe(ref.current);
-    }
-    return () => observer.disconnect();
-  }, []);
+  useVisible([heroButton, booking, bookingButton]);
 
   const services = useMemo(() => data.groups.flatMap(group => group.services), [data]);
   const [type, setType] = useState(0);
@@ -60,11 +136,11 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
     const form = document.getElementById("contact");
     const fields = form?.querySelector("form")?.elements as unknown as
       { service?: HTMLSelectElement; message?: HTMLTextAreaElement } | undefined;
-    if (fields?.service) fields.service.value = String(OPTIONS[slug] ?? "");
+    if (fields?.service) fields.service.value = String(slug === "intellectual-property" && message ? [0, 1, 0, 2, 2, 2, 3, 3, 3][index] : OPTIONS[slug] ?? "");
     if (fields?.message && message) fields.message.value = message;
     form?.scrollIntoView({ block: "start" });
     form?.focus({ preventScroll: true });
-  }, [slug]);
+  }, [slug, index]);
   const ask = useCallback(() => consult(), [consult]);
   const current = services[index];
   const TypeIcon = typeIcons[type];
@@ -91,7 +167,10 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
               {data.types.map((label,i) => {
                 const Icon = typeIcons[i];
                 return (
-                  <button key={label} aria-pressed={type === i} onClick={() => setType(i)}>
+                  <button key={label} aria-pressed={type === i} onClick={() => {
+                    setType(i);
+                    if (slug === "intellectual-property") setIndex([0, 0, 4, 4, 3, 4, 4, 5, 0][i]);
+                  }}>
                     <Icon size={23} strokeWidth={1.6} />
                     {label}
                     {type === i && <Check size={14} className="absolute end-2 top-2" />}
@@ -105,11 +184,11 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
             <article id="result" tabIndex={-1} aria-live="polite" className={styles.panel + " scroll-mt-28 lg:sticky lg:top-28"}>
               <div key={index} className={styles.result}>
               <p className="text-primary text-sm font-semibold">{subject}</p>
-              <h3 className="text-2xl font-semibold my-4">{current.headline}</h3>
+              <h3 className="text-2xl font-semibold my-4">{current.headline ?? current.title}</h3>
               <p className="leading-7 text-muted-foreground">{current.description}</p>
-              <h4 className="font-semibold mt-6">{data.help}</h4>
+              {data.help && <h4 className="font-semibold mt-6">{data.help}</h4>}
               <ul className="space-y-3 mt-3 mb-7">
-                {current.steps.map(step => <li key={step} className="flex gap-3"><Check className="size-5 shrink-0 text-primary mt-1" />{step}</li>)}
+                {current.steps?.map(step => <li key={step} className="flex gap-3"><Check className="size-5 shrink-0 text-primary mt-1" />{step}</li>)}
               </ul>
               <button type="button" className={styles.action} onClick={() => consult(subject)}>{current.cta}<ArrowUpRight className="shrink-0 size-4 rtl:-scale-x-100" /></button>
               </div>
@@ -149,7 +228,7 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
             </div>
             <h3 className="font-semibold text-xl my-4">{current.title}</h3>
             <button ref={bookingButton} className={`${styles.action} ${styles.orbit}`} onClick={() => consult(subject)}>
-              <CalendarDays size={18} />{t.footer.ctaBtn}
+              <CalendarDays size={18} />{data.bookingCta ?? t.footer.ctaBtn}
             </button>
           </div>
         </section>
@@ -164,12 +243,12 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
 
 const ServiceHero = memo(function ServiceHero({ slug, data, standalone, consult, heroButton }: {
   slug: ServiceSlug;
-  data: Catalogue;
+  data: Catalogue | Overview;
   standalone: boolean;
   consult: () => void;
   heroButton: Ref<HTMLButtonElement>;
 }) {
-  const { home, lang, t, toggleLang } = useLang();
+  const { home, href, lang, t, toggleLang } = useLang();
   const words = data.title.split(" ");
   const split = lang === "ar" ? 1 : 2;
   const r = t.service;
@@ -183,8 +262,8 @@ const ServiceHero = memo(function ServiceHero({ slug, data, standalone, consult,
       </div>
       <div className={`${container} ${styles.controls} flex items-center justify-between gap-3`}>
         <Breadcrumb
-          parents={[{ label: r.home, to: home }, { label: t.nav[1].label, to: home + t.nav[1].href }]}
-          current={data.title}
+          parents={[{ label: r.home, to: home }, { label: t.nav[1].label, to: href("/services") }]}
+          current={data.name ?? data.title}
         />
         {standalone && (
           <button type="button" onClick={toggleLang} aria-label={lang === "ar" ? "English" : "العربية"}
@@ -195,19 +274,22 @@ const ServiceHero = memo(function ServiceHero({ slug, data, standalone, consult,
       </div>
       <div className={`${container} ${styles.heroContent}`}>
         <div className={styles.copy}>
+          {data.name && <p className="nash-eyebrow mb-4">{data.name}</p>}
           <h1 className="text-4xl sm:text-5xl font-semibold leading-tight text-balance">
             {words.slice(0, split).join(" ")}{" "}
             <span className="ltr:block">{words.slice(split).join(" ")}</span>
           </h1>
           <p className="my-6 leading-7 text-muted-foreground">{data.intro}</p>
           <div className="flex flex-wrap gap-3">
-            <button ref={heroButton} onClick={consult} className={`${styles.action} ${styles.orbit}`}>
+            <button ref={heroButton} onClick={slug === "intellectual-property" ? () => document.getElementById("finder")?.scrollIntoView() : consult} className={`${styles.action} ${styles.orbit}`}>
               {data.cta}<ArrowUpRight className="size-4 rtl:-scale-x-100" />
             </button>
-            <a className="inline-flex gap-2 items-center border border-foreground/40 rounded-full px-5 py-3 text-sm hover:bg-foreground/10"
-              href={phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(data.title) : "mailto:advisory@primelexlawyers.com?subject=" + encodeURIComponent(data.title)}>
+            {slug === "intellectual-property" ? (
+              <button className="rounded-full border border-border px-5 py-3 text-sm" onClick={consult}>{t.ctaHeader}</button>
+            ) : <a className="inline-flex gap-2 items-center border border-foreground/40 rounded-full px-5 py-3 text-sm hover:bg-foreground/10"
+              href={phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(data.title) : "mailto:info@primelexlawyers.com?subject=" + encodeURIComponent(data.title)}>
               {phone ? <MessageCircle size={17} /> : <Mail size={17} />}{phone ? r.whatsapp : r.email}
-            </a>
+            </a>}
           </div>
         </div>
       </div>
@@ -227,7 +309,9 @@ const ServiceSearch = memo(function ServiceSearch({ data, services, current, sel
   data: Catalogue;
   current: Service;
 }) {
-  const r = useLang().t.service;
+  const { t: { service: r }, lang } = useLang();
+  const digits = (n: number) => String(n).replace(/\d/g, d => lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[+d] : d);
+  const count = (n: number) => (n > 10 ? r.countMany : r.count).replace("{n}", digits(n));
   const [query, setSearch] = useState("");
   const term = query.trim().toLowerCase();
   const groups = !term ? data.groups : data.groups.map(group => ({
@@ -239,7 +323,11 @@ const ServiceSearch = memo(function ServiceSearch({ data, services, current, sel
   return (
     // The results change as the visitor types, so they appear without an entrance.
     <div className={styles.panel} data-no-reveal>
-      <h3 className="font-semibold mb-4">{r.browse}</h3>
+      {/* The total and each group's count, so the scope of the practice shows at a glance. */}
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="font-semibold">{r.browse}</h3>
+        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{count(services.length)}</span>
+      </div>
       <label className={styles.search}>
         <Search size={18} className="shrink-0" />
         <input type="search" aria-label={r.search} placeholder={r.search} value={query}
@@ -250,7 +338,10 @@ const ServiceSearch = memo(function ServiceSearch({ data, services, current, sel
       {groups.map(group => (
         <details key={group.title + Boolean(term)} name={term ? undefined : "catalogue"}
           open={!!term || group.services.includes(current)}>
-          <summary>{group.title}</summary>
+          <summary>
+            <span className="flex-1">{group.title}</span>
+            {!term && <span aria-hidden="true" className="me-3 grid size-6 place-items-center rounded-full border border-primary/30 text-xs font-semibold text-primary">{digits(group.services.length)}</span>}
+          </summary>
           {group.services.map((item,j) => (
             <button key={j} aria-pressed={item === current} onClick={() => { setSearch(""); selectService(services.indexOf(item)); }}
               className="text-start block w-full p-3 rounded-xl text-sm hover:bg-primary/10 aria-pressed:bg-primary/15 aria-pressed:text-primary">
@@ -269,11 +360,24 @@ const ServiceInfo = memo(function ServiceInfo({ slug, data, services, consult, s
   data: Catalogue;
   consult: () => void;
 }) {
-  const r = useLang().t.service;
-  const { peopleIcons, faq, topics } = PRESENTATION[slug];
+  const { t: { service: r }, href } = useLang();
+  const { peopleIcons, faq, topics, reasonIcons } = PRESENTATION[slug];
   const [question, setQuestion] = useState<number | null>(0);
   return (
     <>
+    {data.reasons && <section>
+      <h2>{data.why}</h2>
+      {/* For IP, the proof points stand beside the path of a mark through SAIP they come from. */}
+      <div className={slug === "intellectual-property" ? "grid gap-5 lg:grid-cols-2" : undefined}>
+        <ul className={slug === "intellectual-property" ? "grid auto-rows-fr gap-4" : "grid gap-4 md:grid-cols-2"}>
+          {data.reasons.map((reason, i) => {
+            const Icon = reasonIcons?.[i] ?? Check;
+            return <li key={reason} className={styles.audienceCard}><Icon className="text-primary" />{reason}</li>;
+          })}
+        </ul>
+        {slug === "intellectual-property" && <ExaminationFile />}
+      </div>
+    </section>}
     <section>
         <h2>{data.process}</h2>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -310,7 +414,7 @@ const ServiceInfo = memo(function ServiceInfo({ slug, data, services, consult, s
               </h3>
               <div id={"answer-" + i} aria-hidden={question !== i}>
                 <div className="overflow-hidden">
-                  <p className="pb-6 leading-7 text-muted-foreground">{services[faq[i]].description}</p>
+                  <p className="pb-6 leading-7 text-muted-foreground">{data.answers?.[i] ?? services[faq[i]].description}</p>
                 </div>
               </div>
             </div>
@@ -320,7 +424,11 @@ const ServiceInfo = memo(function ServiceInfo({ slug, data, services, consult, s
 
       <section>
         <h2>{r.insights}</h2>
-        <div className={styles.insights}>
+        {slug === "intellectual-property" ? (
+          <Link className="inline-flex items-center gap-2 text-primary" href={href("/insights?category=" + slug)}>
+            {data.name}<ArrowUpRight size={18} className="rtl:-scale-x-100" />
+          </Link>
+        ) : <div className={styles.insights}>
           {topics.map(({id, Icon}) => (
             <button key={id} onClick={() => selectService(id)}>
               <span className={styles.art}><Icon strokeWidth={1.2} /></span>
@@ -331,7 +439,7 @@ const ServiceInfo = memo(function ServiceInfo({ slug, data, services, consult, s
               </span>
             </button>
           ))}
-        </div>
+        </div>}
       </section>
     </>
   );

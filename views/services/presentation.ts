@@ -1,7 +1,7 @@
 import {
-  Blocks, Briefcase, Building2, ClipboardList, Code, Copyright, Ellipsis, Factory, FileBadge, FileCheck2,
+  BadgeCheck, Banknote, Boxes, ClipboardList, Cog, FileText, Gavel, Network, RadioTower, Route, Scale, ScanSearch, Zap, Blocks, Briefcase, Building2, Code, Copyright, Ellipsis, Factory, FileBadge, FileCheck2,
   Globe, Handshake, HardHat, House, KeyRound, Landmark, Laptop, Lightbulb, Map, MessagesSquare, Package, Palette,
-  PenTool, Plane, Rocket, Ruler, ShieldCheck, Store, TrendingUp, Truck, type LucideIcon,
+  PenTool, Plane, Rocket, ShieldCheck, Store, type LucideIcon,
 } from "lucide-react";
 import { Trademark } from "@/components/icons/LegalMarks";
 import type { ServiceSlug } from "@/lib/routes";
@@ -16,22 +16,35 @@ interface Presentation {
   faq: number[];
   /** Highlighted services, by position across all groups. */
   topics: { id: number; Icon: LucideIcon }[];
+  /** Same order as `items` on the overview pages (projects, construction, litigation). */
+  itemIcons?: LucideIcon[];
+  /** Same order as `reasons`, when the page has them. */
+  reasonIcons?: LucideIcon[];
 }
 
 export const PRESENTATION: Record<ServiceSlug, Presentation> = {
   "intellectual-property": {
     photo: "/registry-entrance.webp",
-    typeIcons: [Trademark, PenTool, FileBadge, Package, Palette, Code, Ellipsis],
+    typeIcons: [Trademark, PenTool, FileBadge, Package, Palette, Code, Factory, KeyRound, Ellipsis],
     peopleIcons: [Rocket, Lightbulb, Building2],
     faq: [0, 1, 4, 6, 7],
     topics: [{ id: 0, Icon: Trademark }, { id: 3, Icon: Copyright }, { id: 7, Icon: ShieldCheck }],
+    reasonIcons: [ScanSearch, Gavel, Scale, BadgeCheck],
+  },
+  projects: {
+    photo: "/registry-riyadh.webp", typeIcons: [], faq: [], topics: [],
+    itemIcons: [Network, Landmark, Cog, Handshake, BadgeCheck],
+    /** Sectors: energy, telecommunications, infrastructure. */
+    peopleIcons: [Zap, RadioTower, Route],
   },
   "construction-law": {
-    photo: "/registry-facade.webp",
-    typeIcons: [Building2, HardHat, Blocks, Ruler, Truck, TrendingUp, Ellipsis],
-    peopleIcons: [Landmark, HardHat, TrendingUp],
-    faq: [1, 3, 4, 5, 7],
-    topics: [{ id: 1, Icon: FileCheck2 }, { id: 4, Icon: ClipboardList }, { id: 8, Icon: MessagesSquare }],
+    photo: "/registry-facade.webp", typeIcons: [], peopleIcons: [], faq: [], topics: [],
+    itemIcons: [FileText, Scale, ClipboardList, Gavel, Boxes],
+  },
+  litigation: {
+    photo: "/registry-entrance.webp", typeIcons: [], faq: [], topics: [],
+    itemIcons: [Briefcase, Landmark, Trademark, HardHat, Handshake],
+    peopleIcons: [Building2, Banknote, HardHat, Trademark],
   },
   "real-estate-registry": {
     photo: "/registry-riyadh.webp",

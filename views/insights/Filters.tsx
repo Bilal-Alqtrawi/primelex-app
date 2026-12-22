@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { LoaderCircle, Search } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
-import { INSIGHTS_PATH, SERVICE_SLUGS } from "@/lib/routes";
+import { INSIGHTS_PATH, SERVICE_PAGES } from "@/lib/routes";
 import { useListNavigation } from "./ListNavigation";
 import { listUrl } from "./listUrl";
 
@@ -72,7 +72,7 @@ export function FiltersForm({ query = "", category = "" }: { query?: string; cat
       </form>
       <nav aria-label={t.insights.topics} className="mt-7">
         <ul className="flex flex-wrap justify-center gap-2">
-          {["" as const, ...SERVICE_SLUGS].map(slug => (
+          {["" as const, ...SERVICE_PAGES].map(slug => (
             <li key={slug}>
               <Link
                 href={listUrl(base, { q: query, category: slug })}

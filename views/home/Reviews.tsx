@@ -7,7 +7,7 @@ import {
   Ellipsis,
   Globe,
   HardHat,
-  Landmark,
+  Landmark, Languages, Scale, Briefcase, Copyright, FileText, ShieldCheck, Laptop,
   LayoutGrid,
   MessageSquareHeart,
   PenLine,
@@ -20,12 +20,10 @@ import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { email } from "@/views/home/Contact";
-import { ICONS } from "@/views/home/ServiceCards";
+import { Trademark } from "@/components/icons/LegalMarks";
 
-/** Same order as `t.contact.services`: the nine service cards, then registry, construction, market entry and "other". */
-const SERVICE_ICONS: LucideIcon[] = [...ICONS, Landmark, HardHat, Globe, Ellipsis];
-/** In `t.contact.services`, the first eight are intellectual property and the last is "other". */
-const IP_COUNT = 8;
+const SERVICE_ICONS: LucideIcon[] = [Trademark, Landmark, Copyright, ShieldCheck, Briefcase, HardHat, Scale, FileText, Globe, Laptop, Languages, Ellipsis];
+const IP_COUNT = 4;
 
 const input =
   "w-full rounded-xl border border-border bg-background py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary";

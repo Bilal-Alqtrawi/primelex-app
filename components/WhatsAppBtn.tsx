@@ -1,10 +1,12 @@
-export default function WhatsAppBtn() {
+import type { Lang } from "@/lib/routes";
+
+export default function WhatsAppBtn({ lang }: { lang: Lang }) {
   return (
     <a
       href="https://wa.me/966530028660"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label={lang === "ar" ? "واتساب" : "WhatsApp"}
       className="fixed bottom-20 end-5 z-40 grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-8px_rgba(37,211,102,0.6)] ring-1 ring-white/15 motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-1 hover:shadow-[0_14px_32px_-8px_rgba(37,211,102,0.75)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#25D366]"
     >
       <svg
