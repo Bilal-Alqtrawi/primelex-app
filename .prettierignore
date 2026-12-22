@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.vercel/
+.github/modernize/
+next-env.d.ts
+package-lock.json
+*.tsbuildinfo
+.env*
+
+# External API reference and managed agent instructions
+docs/
+AGENTS.md
+CLAUDE.md
