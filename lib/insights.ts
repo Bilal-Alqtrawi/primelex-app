@@ -1,4 +1,4 @@
-import { cacheLife, cacheTag } from "next/cache";
+import { cache } from "react";
 import {
   api,
   ApiError,
@@ -57,9 +57,6 @@ export interface ArticleList {
 const HELD: string[] = ["real-estate-registry"];
 const shown = (item: ApiArticleSummary) => !item.category || !HELD.includes(item.category.slug);
 
-/** The dashboard has no webhook: articles refresh every five minutes. */
-const FRESH = { stale: 300, revalidate: 300, expire: 3600 };
-
 function summary(item: ApiArticleSummary, lang: Lang): ArticleSummary {
   const slug = item.category?.slug ?? "";
   return {
@@ -89,9 +86,6 @@ export async function listArticles(
   lang: Lang,
   { category, query = "", page = 1 }: ArticleFilters,
 ): Promise<ArticleList> {
-  "use cache";
-  cacheTag("insights");
-  cacheLife(FRESH);
   const params = new URLSearchParams({ page: String(Math.max(1, Math.trunc(page) || 1)) });
   if (category) params.set("category", category);
   if (query.trim()) params.set("search", query.trim());
@@ -113,17 +107,17 @@ export async function listArticles(
   }
 }
 
-async function loadArticle(lang: Lang, slug: string): Promise<ApiArticle | null> {
-  "use cache";
-  cacheTag("insights");
-  cacheLife(FRESH);
+const loadArticle = cache(async function loadArticle(
+  lang: Lang,
+  slug: string,
+): Promise<ApiArticle | null> {
   try {
     return (await api<ApiArticle>("/articles/" + encodeURIComponent(slug), lang)).data;
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   }
-}
+});
 
 export async function getArticle(lang: Lang, slug: string): Promise<Article | null> {
   const item = await loadArticle(lang, slug);
@@ -141,14 +135,8 @@ export async function getRelated(lang: Lang, { slug }: ArticleSummary): Promise<
   return (item?.related ?? []).filter(shown).map((related) => summary(related, lang));
 }
 
-/** Answers 404, for generateStaticParams while there is no article: it must return at least one. */
-export const PLACEHOLDER = "__placeholder__";
-
-/** Every published article, for prerendering and the sitemap. Empty if the backend is unreachable. */
+/** Every published article, for the sitemap. Empty if the backend is unreachable. */
 export async function getArticleIndex(): Promise<{ slug: string; updatedAt: string }[]> {
-  "use cache";
-  cacheTag("insights");
-  cacheLife(FRESH);
   const all: ApiArticleSummary[] = [];
   try {
     for (let page = 1, last = 1; page <= last; page++) {

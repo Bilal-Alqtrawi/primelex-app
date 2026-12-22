@@ -1,4 +1,3 @@
-import { cacheLife, cacheTag } from "next/cache";
 import { api, type ApiLogo } from "./api";
 import type { Lang } from "./routes";
 
@@ -7,9 +6,6 @@ import type { Lang } from "./routes";
  * An empty list, or an unreachable backend, hides the strip while keeping the section intro.
  */
 export async function loadLogos(lang: Lang): Promise<ApiLogo[]> {
-  "use cache";
-  cacheTag("logos");
-  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   try {
     return (await api<ApiLogo[]>("/logos", lang)).data;
   } catch (error) {

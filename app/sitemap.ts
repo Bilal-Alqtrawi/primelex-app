@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { loadAreas } from "@/lib/catalog";
 import type { MetadataRoute } from "next";
 import { getArticleIndex } from "@/lib/insights";
@@ -5,7 +6,8 @@ import { SERVICE_PAGES } from "@/lib/routes";
 import { articleUrls, urls } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const areas = await loadAreas("en");
+  await connection();
+  const [areas, articles] = await Promise.all([loadAreas("en"), getArticleIndex()]);
   const pages = [
     urls(),
     urls("about"),
@@ -16,7 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       (slug) => urls(slug),
     ),
   ];
-  const articles = await getArticleIndex();
   return [
     ...pages.map((languages) => ({ languages, lastModified: undefined })),
     ...articles.map(({ slug, updatedAt }) => ({

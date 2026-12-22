@@ -14,10 +14,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
+  const [logos, reviews] = await Promise.all([loadLogos(lang), loadReviews(lang)]);
   return (
     <>
       <StructuredData lang={lang} />
-      <Home logos={await loadLogos(lang)} reviews={await loadReviews(lang)} />
+      <Home logos={logos} reviews={reviews} />
     </>
   );
 }
