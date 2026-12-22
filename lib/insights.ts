@@ -1,74 +1,33 @@
 import { cacheLife, cacheTag } from "next/cache";
-import samples from "./insights/articles.json";
-import { hasPage, LOCALES, type Lang, type ServiceSlug } from "./routes";
-
-/** One language of an article, as the backend should return it. */
-interface ArticleCopy {
-  title: string;
-  excerpt: string;
-  /** Describes `image`; empty when there is none. */
-  imageAlt: string;
-  intro: string[];
-  /** Each heading becomes an entry in the table of contents. */
-  sections: { heading: string; paragraphs: string[]; list?: string[]; note?: string }[];
-}
-
-interface ArticleRecord extends Record<Lang, ArticleCopy> {
-  slug: string;
-  category: ServiceSlug;
-  /** YYYY-MM-DD */
-  publishedAt: string;
-  /** Shown large at the top of the listing. Without one, the newest article is. */
-  featured?: boolean;
-  /** Null shows a drawn cover with the category's icon. */
-  image: string | null;
-}
+import { api, ApiError, type ApiArticle, type ApiArticleBlock, type ApiArticleSummary, type ApiArticlesPage } from "./api";
+import { hasPage, isService, LOCALES, type Lang, type ServiceSlug } from "./routes";
 
 /** What cards need: everything but the body. */
-export interface ArticleSummary extends Omit<ArticleCopy, "intro" | "sections"> {
+export interface ArticleSummary {
   slug: string;
-  category: ServiceSlug;
+  title: string;
+  excerpt: string;
+  /** The practice area, when it is one the site has; `categoryName` labels it otherwise. */
+  category: ServiceSlug | null;
+  categoryName: string;
+  /** ISO 8601. */
   publishedAt: string;
   /** `publishedAt` written out in the page's language. */
   date: string;
   minutes: number;
+  /** Null shows a drawn cover with the category's icon. */
   image: string | null;
+  /** Describes `image`; empty when there is none. */
+  imageAlt: string;
 }
 
-export interface Article extends ArticleSummary, Pick<ArticleCopy, "intro" | "sections"> {}
+export type ArticleBlock = ApiArticleBlock;
 
-const PAGE_SIZE = 6;
-
-/**
- * The only function that knows where articles come from. To connect the backend, replace
- * the return with a fetch that resolves to ArticleRecord[]; pages, search and the sitemap
- * follow. Call revalidateTag("insights", "max") after publishing to show changes at once.
- */
-async function loadArticles(): Promise<ArticleRecord[]> {
-  "use cache";
-  cacheTag("insights");
-  cacheLife("hours");
-  return (samples as ArticleRecord[]).filter(item => item.category !== "real-estate-registry").toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+export interface Article extends ArticleSummary {
+  intro: string[];
+  /** Each heading becomes an entry in the table of contents; the blocks keep the team's order. */
+  sections: { heading: string; blocks: ArticleBlock[] }[];
 }
-
-function words({ title, excerpt, intro, sections }: ArticleCopy) {
-  return [title, excerpt, ...intro, ...sections.flatMap(s => [s.heading, ...s.paragraphs, ...(s.list ?? []), s.note ?? ""])].join(" ");
-}
-
-function summary(record: ArticleRecord, lang: Lang): ArticleSummary {
-  const { slug, category, publishedAt, image } = record;
-  const { title, excerpt, imageAlt } = record[lang];
-  return {
-    slug, category, publishedAt, image, title, excerpt, imageAlt,
-    date: new Intl.DateTimeFormat(LOCALES[lang].hrefLang + "-u-ca-gregory-nu-latn", { dateStyle: "long", timeZone: "UTC" })
-      .format(new Date(publishedAt)),
-    minutes: Math.max(1, Math.round(words(record[lang]).split(/\s+/).length / 200)),
-  };
-}
-
-/** Lets a search match Arabic words written with or without diacritics, hamza and the like. */
-const normalize = (text: string) =>
-  text.toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
 
 export interface ArticleFilters {
   category?: string;
@@ -77,49 +36,108 @@ export interface ArticleFilters {
 }
 
 export interface ArticleList {
-  /** Only on the first page, when nothing is filtered. */
+  /** On the first page, when the team featured an article and nothing is searched. */
   featured: ArticleSummary | null;
   articles: ArticleSummary[];
   page: number;
   pages: number;
 }
 
-export async function listArticles(lang: Lang, { category, query = "", page = 1 }: ArticleFilters): Promise<ArticleList> {
-  const all = await loadArticles();
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
-  const inCategory = category && hasPage(category);
-  const featured = inCategory || terms.length ? undefined : all.find(record => record.featured) ?? all[0];
-  const matches = all.filter(record => {
-    if (record === featured || (inCategory && record.category !== category)) return false;
-    const text = terms.length ? normalize(words(record[lang])) : "";
-    return terms.every(term => text.includes(term));
-  });
-  const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
-  const current = Math.min(Math.max(1, Math.trunc(page) || 1), pages);
+/** Real estate articles wait for the registry launch (Website Texts v2). */
+const HELD: string[] = ["real-estate-registry"];
+const shown = (item: ApiArticleSummary) => !item.category || !HELD.includes(item.category.slug);
+
+/** The dashboard has no webhook: articles refresh every five minutes. */
+const FRESH = { stale: 300, revalidate: 300, expire: 3600 };
+
+function summary(item: ApiArticleSummary, lang: Lang): ArticleSummary {
+  const slug = item.category?.slug ?? "";
   return {
-    featured: featured && current === 1 ? summary(featured, lang) : null,
-    articles: matches.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE).map(record => summary(record, lang)),
-    page: current,
-    pages,
+    slug: item.slug,
+    title: item.title,
+    excerpt: item.excerpt,
+    category: isService(slug) ? slug : null,
+    categoryName: item.category?.name ?? "",
+    publishedAt: item.published_at,
+    date: new Intl.DateTimeFormat(LOCALES[lang].hrefLang + "-u-ca-gregory-nu-latn", { dateStyle: "long", timeZone: "UTC" })
+      .format(new Date(item.published_at)),
+    minutes: item.reading_minutes,
+    image: item.cover_url,
+    imageAlt: item.cover_alt ?? "",
   };
 }
 
+/**
+ * The articles come from the backend (GET /articles); the team publishes them in the dashboard.
+ * An unreachable backend shows the empty list rather than an error page.
+ */
+export async function listArticles(lang: Lang, { category, query = "", page = 1 }: ArticleFilters): Promise<ArticleList> {
+  "use cache";
+  cacheTag("insights");
+  cacheLife(FRESH);
+  const params = new URLSearchParams({ page: String(Math.max(1, Math.trunc(page) || 1)) });
+  if (category && hasPage(category)) params.set("category", category);
+  if (query.trim()) params.set("search", query.trim());
+  try {
+    const { data } = await api<ApiArticlesPage>("/articles?" + params, lang);
+    const featured = data.featured && shown(data.featured) && data.meta.current_page === 1 ? summary(data.featured, lang) : null;
+    return {
+      featured,
+      articles: data.items.filter(shown).map(item => summary(item, lang)),
+      page: data.meta.current_page,
+      pages: Math.max(1, data.meta.last_page),
+    };
+  } catch (error) {
+    console.error("Insights: the article list could not be loaded", error);
+    return { featured: null, articles: [], page: 1, pages: 1 };
+  }
+}
+
+async function loadArticle(lang: Lang, slug: string): Promise<ApiArticle | null> {
+  "use cache";
+  cacheTag("insights");
+  cacheLife(FRESH);
+  try {
+    return (await api<ApiArticle>("/articles/" + encodeURIComponent(slug), lang)).data;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
+}
+
 export async function getArticle(lang: Lang, slug: string): Promise<Article | null> {
-  const record = (await loadArticles()).find(item => item.slug === slug);
-  if (!record) return null;
-  const { intro, sections } = record[lang];
-  return { ...summary(record, lang), intro, sections };
+  const item = await loadArticle(lang, slug);
+  if (!item || !shown(item)) return null;
+  return {
+    ...summary(item, lang),
+    intro: item.content?.intro ?? [],
+    sections: item.content?.sections ?? [],
+  };
 }
 
-/** Three other articles, those in the same category first. */
-export async function getRelated(lang: Lang, { slug, category }: ArticleSummary): Promise<ArticleSummary[]> {
-  const others = (await loadArticles()).filter(record => record.slug !== slug);
-  return [...others.filter(r => r.category === category), ...others.filter(r => r.category !== category)]
-    .slice(0, 3)
-    .map(record => summary(record, lang));
+/** Up to three others, the same practice area first (chosen by the backend). */
+export async function getRelated(lang: Lang, { slug }: ArticleSummary): Promise<ArticleSummary[]> {
+  const item = await loadArticle(lang, slug);
+  return (item?.related ?? []).filter(shown).map(related => summary(related, lang));
 }
 
-/** For prerendering and the sitemap. */
-export async function getArticleIndex() {
-  return (await loadArticles()).map(({ slug, publishedAt }) => ({ slug, publishedAt }));
+/** Answers 404, for generateStaticParams while there is no article: it must return at least one. */
+export const PLACEHOLDER = "__placeholder__";
+
+/** Every published article, for prerendering and the sitemap. Empty if the backend is unreachable. */
+export async function getArticleIndex(): Promise<{ slug: string; publishedAt: string }[]> {
+  "use cache";
+  cacheTag("insights");
+  cacheLife(FRESH);
+  const all: ApiArticleSummary[] = [];
+  try {
+    for (let page = 1, last = 1; page <= last; page++) {
+      const { data } = await api<ApiArticlesPage>(`/articles?limit=100&page=${page}`, "en");
+      last = data.meta.last_page;
+      all.push(...(page === 1 && data.featured ? [data.featured] : []), ...data.items);
+    }
+  } catch (error) {
+    console.error("Insights: the article index could not be loaded", error);
+  }
+  return all.filter(shown).map(({ slug, published_at }) => ({ slug, publishedAt: published_at }));
 }

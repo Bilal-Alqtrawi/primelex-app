@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasPage, isLang, SERVICE_PAGES } from "@/lib/routes";
 import { pageMetadata, StructuredData } from "@/lib/seo";
-import { SERVICES } from "@/lib/services";
+import { loadAreas } from "@/lib/catalog";
+import { SERVICES, withCatalog } from "@/lib/services";
 import ServiceDetails from "@/views/services/ServiceDetails";
 
 type Props = PageProps<"/[lang]/services/[slug]">;
@@ -25,7 +26,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <StructuredData lang={lang} page={slug} />
-      <ServiceDetails slug={slug} data={SERVICES[slug][lang]} />
+      <ServiceDetails slug={slug} data={withCatalog(slug, SERVICES[slug][lang], (await loadAreas(lang)).find(area => area.slug === slug))} />
     </>
   );
 }

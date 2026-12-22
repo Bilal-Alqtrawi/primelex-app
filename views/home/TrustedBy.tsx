@@ -2,23 +2,19 @@
 
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { FileBadge, type LucideIcon } from "lucide-react";
-import { Registered, Trademark } from "@/components/icons/LegalMarks";
+import { type LucideIcon } from "lucide-react";
+import { Patent, Registered, Trademark } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
+import type { ApiLogo } from "@/lib/api";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./TrustedBy.module.css";
 
-/**
- * Client logos, shown only with each client's permission.
- * 1. Put the file in public/clients (SVG is best; a PNG with a transparent background works too).
- * 2. Add it here: { name: "Client name", src: "/clients/client.svg", width: 160, height: 48 },
- *    with width and height in the file's own proportions (any size; it is scaled to the row height).
- * Logos of any color are shown in one muted color that matches the theme.
- * While this is empty, the rows show the client groups from the live site as text.
+/*
+ * Client logos come from the backend (lib/logos.ts): the team adds them in the dashboard, with
+ * their order and an optional title used as the alt text. Logos of any color are shown in one
+ * muted color that matches the theme. While there are none, the rows show the client groups of
+ * the v2 copy as text.
  */
-const LOGOS: { name: string; src: string; width: number; height: number }[] =
-  [];
-
 /** Same order as `t.trusted.groups`. Each placeholder gets its own type style. */
 const MARKS: string[] = [
   "text-xl font-black uppercase italic tracking-tight",
@@ -30,7 +26,7 @@ const MARKS: string[] = [
 ];
 
 /** IP marks set between the client groups, in this order: trademark, registered, patent. */
-const SIGNS: LucideIcon[] = [Trademark, Registered, FileBadge];
+const SIGNS: LucideIcon[] = [Trademark, Registered, Patent];
 
 /**
  * Circuit lines framing the logo wall, as on nash.ai: dotted traces that turn at 45°, with a
@@ -116,17 +112,18 @@ function Row({ items, reverse }: { items: ReactNode[]; reverse?: boolean }) {
   );
 }
 
-export default function TrustedBy() {
+export default function TrustedBy({ logos }: { logos: ApiLogo[] }) {
   const { t } = useLang();
 
-  let items: ReactNode[] = LOGOS.length
-    ? LOGOS.map(({ name, src, width, height }) => (
+  // Any size and proportions: a fixed height, the width follows (width and height only set the ratio hint).
+  let items: ReactNode[] = logos.length
+    ? logos.map(({ uuid, title, image_url }) => (
         <Image
-          key={name}
-          src={src}
-          alt={name}
-          width={width}
-          height={height}
+          key={uuid}
+          src={image_url}
+          alt={title ?? ""}
+          width={240}
+          height={96}
           className={`${styles.logo} h-8 w-auto max-w-40 object-contain sm:h-10`}
         />
       ))

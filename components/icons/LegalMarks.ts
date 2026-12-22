@@ -17,3 +17,13 @@ export const Registered = createLucideIcon("registered", [
   ["path", { d: "M9.5 17V7h3a3 3 0 0 1 0 6h-3", key: "r-bowl" }],
   ["path", { d: "m12.5 13 3 4", key: "r-leg" }],
 ]);
+
+/** A patent: a certificate with a rosette and ribbons, the sign the firm pointed to for patents. */
+export const Patent = createLucideIcon("patent", [
+  ["path", { d: "M11 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l5 5v2", key: "sheet" }],
+  ["path", { d: "M14 3v5h5", key: "fold" }],
+  ["path", { d: "M8 9h3", key: "line-1" }],
+  ["path", { d: "M8 13h2", key: "line-2" }],
+  ["circle", { cx: "16.5", cy: "14.5", r: "3.5", key: "rosette" }],
+  ["path", { d: "m14.6 17.4-.9 4.1 2.8-1.4 2.8 1.4-.9-4.1", key: "ribbon" }],
+]);

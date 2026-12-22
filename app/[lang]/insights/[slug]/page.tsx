@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getArticle, getArticleIndex, getRelated } from "@/lib/insights";
+import { getArticle, getArticleIndex, getRelated, PLACEHOLDER } from "@/lib/insights";
 import { isLang } from "@/lib/routes";
 import { articleMetadata, StructuredData } from "@/lib/seo";
 import ArticlePage from "@/views/insights/ArticlePage";
@@ -12,7 +12,9 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 export async function generateStaticParams() {
-  return (await getArticleIndex()).map(({ slug }) => ({ slug }));
+  const slugs = (await getArticleIndex()).map(({ slug }) => ({ slug }));
+  // Cache Components needs at least one; the placeholder answers 404 (no such article).
+  return slugs.length ? slugs : [{ slug: PLACEHOLDER }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

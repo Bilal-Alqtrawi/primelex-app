@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, SearchX } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import type { ArticleList } from "@/lib/insights";
-import { INSIGHTS_PATH } from "@/lib/routes";
+import Logo from "@/components/Logo";
+import { CONTACT_PATH, INSIGHTS_PATH } from "@/lib/routes";
 import ArticleCard, { FeaturedArticle } from "./ArticleCard";
 import Filters, { FiltersForm } from "./Filters";
 import InsightsShell from "./InsightsShell";
@@ -61,6 +62,20 @@ function ResultList({ list: { featured, articles, page, pages }, query, category
   const { target, go } = useListNavigation();
   const { href, t } = useLang();
   const base = href(INSIGHTS_PATH);
+
+  // No article published yet (nothing searched or filtered): say so, rather than "no match".
+  if (!featured && !articles.length && !query && !category) {
+    return (
+      <div role="status" className="rounded-3xl border border-dashed border-border px-6 py-20 text-center">
+        <Logo aria-hidden="true" className="mx-auto size-10 text-primary" />
+        <p className="mt-4 text-lg font-medium">{t.insights.none}</p>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{t.insights.noneText}</p>
+        <Link href={href(CONTACT_PATH)} className="mt-5 inline-block rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground">
+          {t.insights.ask}
+        </Link>
+      </div>
+    );
+  }
 
   if (!featured && !articles.length) {
     return (

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Globe, Scale, Briefcase, HardHat, House, type LucideIcon } from "lucide-react";
+import { BadgeCheck, Globe, Stamp, Briefcase, HardHat, House, type LucideIcon } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import type { ArticleSummary } from "@/lib/insights";
@@ -11,7 +11,7 @@ import { articlePath, type ServiceSlug } from "@/lib/routes";
 const ICONS: Record<ServiceSlug, LucideIcon> = {
   "intellectual-property": BadgeCheck,
   projects: Briefcase,
-  litigation: Scale,
+  litigation: Stamp,
   "construction-law": HardHat,
   "real-estate-registry": House,
   "market-entry": Globe,
@@ -34,7 +34,7 @@ export function Cover({ article, sizes, preload }: { article: ArticleSummary; si
       />
     );
   }
-  const Icon = ICONS[article.category];
+  const Icon = article.category ? ICONS[article.category] : BadgeCheck;
   return (
     <div aria-hidden="true" className="absolute inset-0 grid place-items-center overflow-hidden bg-secondary text-white">
       <div className="absolute inset-0 bg-radial-[at_20%_15%] from-primary/35 to-transparent to-60%" />
@@ -68,7 +68,9 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
       <div data-spotlight className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-border">
         <Cover article={article} sizes="(min-width: 1152px) 360px, (min-width: 640px) 50vw, 100vw" />
       </div>
-      <p className={`${tag} mt-5`}>{t.insights.categories[article.category]}</p>
+      {(article.category || article.categoryName) && (
+        <p className={`${tag} mt-5`}>{article.category ? t.insights.categories[article.category] : article.categoryName}</p>
+      )}
       <h3 className="mb-3 mt-3 text-xl font-semibold leading-snug text-balance transition-colors group-hover:text-primary rtl:leading-relaxed">
         <Link href={href(articlePath(article.slug))} className={link}>{article.title}</Link>
       </h3>

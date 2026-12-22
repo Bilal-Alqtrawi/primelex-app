@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Copyright, Scale, ShieldCheck, type LucideIcon } from "lucide-react";
-import { Trademark } from "@/components/icons/LegalMarks";
+import { ArrowRight, BadgeCheck, ShieldCheck, Stamp, type LucideIcon } from "lucide-react";
+import { Patent, Trademark } from "@/components/icons/LegalMarks";
+import { useCatalog } from "@/components/CatalogProvider";
 import { useLang } from "@/components/LanguageProvider";
 import { servicePath } from "@/lib/routes";
 
 /** Same order as the first four entries of `t.contact.services`, the IP services. */
-const ICONS: LucideIcon[] = [Trademark, Scale, Copyright, ShieldCheck];
+const ICONS: LucideIcon[] = [Trademark, Stamp, Patent, ShieldCheck];
 
 /**
  * Intellectual property, the firm's lead practice, in the featured style the registry used to
@@ -15,8 +16,12 @@ const ICONS: LucideIcon[] = [Trademark, Scale, Copyright, ShieldCheck];
  * and lit in the brand color, unlike the other service cards.
  */
 export default function FeaturedIP() {
-  const { href, t } = useLang();
+  const { href, t, lang } = useLang();
   const featured = t.services.featured;
+  // How many IP services the dashboard has switched on; the copy's figure if it is unreachable.
+  const total = useCatalog().areas.find(area => area.slug === "intellectual-property")?.services_count;
+  const count = total ? (total > 10 ? t.service.countMany : t.service.count)
+    .replace("{n}", String(total).replace(/\d/g, d => lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[+d] : d)) : featured.count;
   const page = href(servicePath("intellectual-property"));
 
   return (
@@ -43,7 +48,7 @@ export default function FeaturedIP() {
             <span className="rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary">
               {featured.badge}
             </span>
-            <span className="text-sm font-medium text-muted-foreground">{featured.count}</span>
+            <span className="text-sm font-medium text-muted-foreground">{count}</span>
           </div>
 
           <h3 className="mt-6 text-3xl font-semibold leading-tight text-balance sm:text-4xl">
