@@ -1,4 +1,5 @@
-import type { Lang, ServiceSlug } from "./routes";
+import type { ApiPracticeArea } from "./api";
+import { MAIN_SERVICES, type Lang, type ServiceSlug } from "./routes";
 import projects from "./services/projects.json";
 import litigation from "./services/litigation.json";
 import construction from "./services/construction-law.json";
@@ -35,3 +36,24 @@ export const SERVICES: Record<ServiceSlug, Record<Lang, Catalogue | Overview>> =
   "real-estate-registry": registry,
   "market-entry": marketEntry,
 };
+
+/**
+ * A main service page with its services from the backend (the practice area of the same slug):
+ * names, groups and descriptions come from the dashboard, the rest of the page (hero, steps, FAQ)
+ * from the files above. Without that area, or with no service in it, the page keeps its own list.
+ */
+export function withCatalog(slug: ServiceSlug, data: Catalogue | Overview, area?: ApiPracticeArea): Catalogue | Overview {
+  const count = area?.groups.reduce((sum, group) => sum + group.services.length, 0) ?? 0;
+  if (!area || !count || !(MAIN_SERVICES as readonly string[]).includes(slug)) return data;
+  if ("items" in data) {
+    return { ...data, items: area.groups.flatMap(group => group.services.map(service => ({ title: service.name, desc: service.tagline ?? "" }))) };
+  }
+  const cta = data.groups[0]?.services[0]?.cta ?? "";
+  return {
+    ...data,
+    groups: area.groups.map(group => ({
+      title: group.name ?? "",
+      services: group.services.map(service => ({ title: service.name, description: service.tagline ?? "", cta })),
+    })),
+  };
+}

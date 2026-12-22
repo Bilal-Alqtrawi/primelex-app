@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BriefcaseBusiness, Scale, type LucideIcon } from "lucide-react";
+import { ArrowRight, BadgeCheck, BriefcaseBusiness, Landmark, type LucideIcon } from "lucide-react";
 import { Registered } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import { ABOUT_PATH } from "@/lib/routes";
 
 /** Same order as `t.aboutPage.licences.list`. */
-const LICENCE_ICONS: LucideIcon[] = [Scale, Registered, BriefcaseBusiness];
+const LICENCE_ICONS: LucideIcon[] = [Landmark, Registered, BriefcaseBusiness];
 
 export default function About() {
   const { href, t } = useLang();

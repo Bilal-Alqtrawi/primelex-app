@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { loadLogos } from "@/lib/logos";
+import { loadReviews } from "@/lib/reviews";
 import { isLang } from "@/lib/routes";
 import { pageMetadata, StructuredData } from "@/lib/seo";
 import Home from "@/views/home/Home";
@@ -15,7 +17,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <StructuredData lang={lang} />
-      <Home />
+      <Home logos={await loadLogos(lang)} reviews={await loadReviews(lang)} />
     </>
   );
 }

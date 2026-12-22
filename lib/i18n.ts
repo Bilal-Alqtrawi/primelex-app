@@ -64,7 +64,10 @@ export const DICTIONARY = {
       minutes: "{n} min read",
       results: "Articles",
       empty: "No articles match your search.",
+      none: "Our first articles are on the way.",
+      noneText: "Short, practical notes on Saudi law will appear here. Until then, ask us directly.",
       reset: "Show all articles",
+      ask: "Ask a lawyer",
       pages: "Pages",
       previous: "Previous",
       next: "Next",
@@ -121,7 +124,7 @@ export const DICTIONARY = {
         }
       ],
       hours: "Open 24/7",
-      signs: ["Trademarks", "Patents", "Litigation", "Fees", "Quality"]
+      signs: ["Trademarks", "Patents", "Registered marks", "Fees", "Quality"]
     },
     trusted: {
       eyebrow: "Who we serve",
@@ -163,36 +166,12 @@ export const DICTIONARY = {
         review: "Your review",
         placeholder: "What did we help you with, and how was it?",
         submit: "Submit review",
-        note: "Submitting opens an email draft to our team. We publish reviews after confirming them.",
+        note: "Your review reaches our team. We publish reviews after confirming them.",
         subject: "New client review",
         thanks: "Thank you!",
-        thanksText:
-          "Send the email draft that opened, and we will publish your review once we confirm it.",
+        thanksText: "Your review will be published once we confirm it.",
         again: "Write another review",
       },
-      list: [
-        {
-          quote:
-            "They explained every step of transferring our family property and handled the registry for us. What we expected to take months was done in a few weeks.",
-          name: "Abdullah M.",
-          role: "Property owner, Riyadh",
-          service: 11,
-        },
-        {
-          quote:
-            "Our trademark was registered with SAIP without a single surprise. They told us exactly what to file first and why.",
-          name: "Sara K.",
-          role: "Founder, e-commerce brand",
-          service: 0,
-        },
-        {
-          quote:
-            "Quick, precise answers in both Arabic and English. That made entering the Saudi market far easier for our team.",
-          name: "James R.",
-          role: "Regional director, tech company",
-          service: 8,
-        },
-      ],
     },
     services: {
       eyebrow: "Services",
@@ -608,7 +587,14 @@ export const DICTIONARY = {
       ],
       note: "All communications are strictly confidential. Nothing will be shared without your prior approval.",
       subject: "Consultation request",
-      book: "Book an appointment (optional)"
+      book: "Book an appointment (optional)",
+      sending: "Sending…",
+      sent: "Thank you. We received your request and will contact you shortly.",
+      again: "Send another request",
+      sentTitle: "Request received",
+      replyTo: "We will reply to {email}",
+      next: "What happens next",
+      later: "Too many requests from this connection. Please try again later, or email us.",
     },
     footer: {
       eyebrow: "PRIMELEX ADVISORY · RIYADH",
@@ -696,7 +682,10 @@ export const DICTIONARY = {
       minutes: "قراءة {n} د",
       results: "المقالات",
       empty: "لا توجد مقالات تطابق بحثك.",
+      none: "مقالاتنا الأولى في الطريق.",
+      noneText: "ستظهر هنا قراءات قصيرة وعملية في الأنظمة السعودية. وإلى ذلك الحين، اسألنا مباشرة.",
       reset: "عرض جميع المقالات",
+      ask: "تحدث مع محامٍ",
       pages: "الصفحات",
       previous: "السابق",
       next: "التالي",
@@ -753,7 +742,7 @@ export const DICTIONARY = {
         }
       ],
       hours: "على مدار الساعة",
-      signs: ["العلامات التجارية", "براءات الاختراع", "التقاضي", "الأتعاب", "الجودة"]
+      signs: ["العلامات التجارية", "براءات الاختراع", "العلامات المسجلة", "الأتعاب", "الجودة"]
     },
     trusted: {
       eyebrow: "من نخدم",
@@ -795,36 +784,12 @@ export const DICTIONARY = {
         review: "رأيك",
         placeholder: "بماذا ساعدناك، وكيف كانت التجربة؟",
         submit: "أرسل التقييم",
-        note: "عند الإرسال تُفتح مسودة بريد إلى فريقنا، وننشر التقييمات بعد التأكد منها.",
+        note: "يصل تقييمك إلى فريقنا، وننشر التقييمات بعد التأكد منها.",
         subject: "تقييم جديد من عميل",
         thanks: "شكرًا لك!",
-        thanksText:
-          "أرسل مسودة البريد التي فُتحت، وسننشر تقييمك بعد التأكد منه.",
+        thanksText: "سننشر تقييمك بعد التأكد منه.",
         again: "اكتب تقييمًا آخر",
       },
-      list: [
-        {
-          quote:
-            "شرحوا لنا كل خطوة في نقل ملكية عقار العائلة وتولّوا إجراءات السجل نيابةً عنا. ما توقعنا أن يستغرق أشهرًا انتهى خلال أسابيع.",
-          name: "عبدالله م.",
-          role: "مالك عقار، الرياض",
-          service: 11,
-        },
-        {
-          quote:
-            "سُجّلت علامتنا التجارية لدى SAIP دون أي مفاجآت. أخبرونا بدقة بما نبدأ به ولماذا.",
-          name: "سارة ك.",
-          role: "مؤسِّسة متجر إلكتروني",
-          service: 0,
-        },
-        {
-          quote:
-            "إجابات سريعة ودقيقة بالعربية والإنجليزية، وهذا سهّل دخول فريقنا إلى السوق السعودي كثيرًا.",
-          name: "جيمس ر.",
-          role: "مدير إقليمي، شركة تقنية",
-          service: 8,
-        },
-      ],
     },
     services: {
       eyebrow: "الخدمات",
@@ -1230,7 +1195,14 @@ export const DICTIONARY = {
       ],
       note: "جميع المراسلات سرّية، ولن نشارك أي معلومات دون موافقتكم المسبقة.",
       subject: "طلب استشارة",
-      book: "حجز موعد (اختياري)"
+      book: "حجز موعد (اختياري)",
+      sending: "جارٍ الإرسال…",
+      sent: "شكرًا لك. استلمنا طلبك وسنتواصل معك قريبًا.",
+      again: "إرسال طلب آخر",
+      sentTitle: "وصل طلبك",
+      replyTo: "سنرد على {email}",
+      next: "الخطوات التالية",
+      later: "طلبات كثيرة من هذا الاتصال. حاول لاحقًا، أو راسلنا بالبريد."
     },
     footer: {
       eyebrow: "برايم ليكس للاستشارات · الرياض",

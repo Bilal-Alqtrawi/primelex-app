@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Reveal from "@/components/ui/Reveal";
+import { useCatalog } from "@/components/CatalogProvider";
 import { useLang } from "@/components/LanguageProvider";
 import {
   CONTACT_PATH,
@@ -47,11 +48,13 @@ interface SiteFooterProps {
 
 export default function Footer({ registry }: SiteFooterProps) {
   const { home, href, t, lang } = useLang();
-  const links = t.footer.services.map((label, index) => ({
-    label,
-    to: href(index < MAIN_SERVICES.length ? servicePath(MAIN_SERVICES[index]) :
-      index === 4 ? "/services#other" : "/services#registry"),
-  }));
+  const { areas } = useCatalog();
+  // The v2 footer labels; a main service the dashboard switched off is left out.
+  const links = t.footer.services.flatMap((label, index) => {
+    const slug = MAIN_SERVICES[index];
+    if (slug && areas.length && !areas.some(area => area.slug === slug)) return [];
+    return [{ label, to: href(slug ? servicePath(slug) : index === 4 ? "/services#other" : "/services#registry") }];
+  });
   const brand = (
     <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
       <Logo className="size-8" />

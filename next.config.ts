@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
     return {
       // Cache Components answers unknown slugs with a 200 fallback shell, so send them to a path with no route.
       beforeFiles: [
+        // Development only: the browser reaches the API through the dev server (see lib/api.ts),
+        // because the API refuses browsers on localhost. Production calls it directly.
+        ...(process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_API_URL
+          ? [{ source: "/backend/:path*", destination: process.env.NEXT_PUBLIC_API_URL + "/:path*" }]
+          : []),
         {
           source: `/:lang(${LANGS.join("|")})/services/:slug((?!(?:${slugs})(?:/|$))[^/]+)/:rest*`,
           destination: "/404/unknown-service",
@@ -41,6 +46,10 @@ const nextConfig: NextConfig = {
         permanent: false,
       }))),
     ];
+  },
+  // Article covers and logos are served by the backend under /storage (lib/api.ts).
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "primelex-api.fekritak.com", pathname: "/storage/**" }],
   },
   cacheComponents: true,
   partialPrefetching: true,

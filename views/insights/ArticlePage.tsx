@@ -19,11 +19,11 @@ export default function ArticlePage({ article, related }: { article: Article; re
   const router = useRouter();
   const words = t.insights;
   const list = href(INSIGHTS_PATH);
-  const category = { label: words.categories[article.category], to: listUrl(list, { category: article.category }) };
+  const category = article.category && { label: words.categories[article.category], to: listUrl(list, { category: article.category }) };
 
   /** The contact page opens with the practice area chosen and the article named. */
   function consult() {
-    saveRequest({ slug: article.category, message: article.title });
+    saveRequest({ slug: article.category ?? undefined, message: article.title });
     router.push(href(CONTACT_PATH));
   }
 
@@ -31,7 +31,7 @@ export default function ArticlePage({ article, related }: { article: Article; re
     <InsightsShell onConsult={consult}>
       <article>
         <header className="max-w-4xl">
-          <Breadcrumb parents={[{ label: t.service.home, to: home }, { label: words.title, to: list }, category]} />
+          <Breadcrumb parents={[{ label: t.service.home, to: home }, { label: words.title, to: list }, ...(category ? [category] : [])]} />
           <h1 className="mt-8 text-4xl font-semibold leading-[1.12] text-balance rtl:leading-snug sm:text-5xl lg:text-6xl lg:rtl:leading-snug">
             {article.title}
           </h1>
@@ -50,31 +50,34 @@ export default function ArticlePage({ article, related }: { article: Article; re
         <div className="mt-12 grid items-start gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
           <div className="max-w-2xl text-[1.0625rem] leading-8 rtl:leading-9 sm:text-lg sm:leading-8">
             <div className="space-y-5 text-xl leading-relaxed rtl:leading-loose">
-              {article.intro.map(text => <p key={text}>{text}</p>)}
+              {article.intro.map((text, i) => <p key={i} className="whitespace-pre-line">{text}</p>)}
             </div>
-            {article.sections.map(({ heading, paragraphs, list: items, note }, index) => (
-              <section key={heading} aria-labelledby={sectionId(index)} className="mt-12 space-y-5">
+            {article.sections.map(({ heading, blocks }, index) => (
+              <section key={index} aria-labelledby={sectionId(index)} className="mt-12 space-y-5">
                 <h2 id={sectionId(index)} className="scroll-mt-28 text-2xl font-semibold leading-snug text-balance sm:text-3xl sm:leading-snug">
                   {heading}
                 </h2>
-                {paragraphs.map(text => <p key={text} className="text-foreground/85">{text}</p>)}
-                {items && (
-                  <ul className="space-y-3 text-foreground/85">
-                    {items.map(item => (
-                      <li key={item} className="flex gap-3">
-                        {/* As tall as one line of text, so the mark centers on the first. */}
-                        <span className="flex h-[1lh] shrink-0 items-center"><Logo className="size-5" /></span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {note && (
-                  <aside className="rounded-2xl border border-primary/25 bg-primary/8 px-6 py-5">
-                    <p className="text-sm font-semibold text-primary">{words.note}</p>
-                    <p className="mt-1">{note}</p>
-                  </aside>
-                )}
+                {/* In the team's order. Texts are plain text and may hold line breaks. */}
+                {blocks.map((block, i) => {
+                  if (block.type === "points") return (
+                    <ul key={i} className="space-y-3 text-foreground/85">
+                      {block.items.map((item, j) => (
+                        <li key={j} className="flex gap-3">
+                          {/* As tall as one line of text, so the mark centers on the first. */}
+                          <span className="flex h-[1lh] shrink-0 items-center"><Logo className="size-5" /></span>
+                          <span className="whitespace-pre-line">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                  if (block.type === "note") return (
+                    <aside key={i} className="rounded-2xl border border-primary/25 bg-primary/8 px-6 py-5">
+                      <p className="text-sm font-semibold text-primary">{words.note}</p>
+                      <p className="mt-1 whitespace-pre-line">{block.text}</p>
+                    </aside>
+                  );
+                  return <p key={i} className="whitespace-pre-line text-foreground/85">{block.text}</p>;
+                })}
               </section>
             ))}
             <p className="mt-12 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">{words.disclaimer}</p>
@@ -84,8 +87,8 @@ export default function ArticlePage({ article, related }: { article: Article; re
             <nav aria-labelledby="contents" className="rounded-3xl border border-border bg-card p-6">
               <h2 id="contents" className="font-semibold">{words.contents}</h2>
               <ol className="mt-4 space-y-3 text-sm leading-relaxed">
-                {article.sections.map(({ heading }, index) => (
-                  <li key={heading} className="flex gap-3">
+                {article.sections.map(({ heading }, index) => heading && (
+                  <li key={index} className="flex gap-3">
                     <span aria-hidden="true" className="font-medium tabular-nums text-primary">{index + 1}</span>
                     <a href={"#" + sectionId(index)} className="text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
                       {heading}

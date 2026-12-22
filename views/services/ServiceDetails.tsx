@@ -10,6 +10,7 @@ import ThemeSwitcher from "@/components/ThemeSwitcher";
 import SiteHeader from "@/components/layout/Header";
 import SiteFooter from "@/components/layout/Footer";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import { TOPICS } from "@/lib/consultation";
 import Contact, { OPTIONS } from "@/views/home/Contact";
 import type { ServiceSlug } from "@/lib/routes";
 import type { Catalogue, Overview, Service } from "@/lib/services";
@@ -136,7 +137,8 @@ function CataloguePage({ slug, data }: { slug: ServiceSlug; data: Catalogue }) {
     const form = document.getElementById("contact");
     const fields = form?.querySelector("form")?.elements as unknown as
       { service?: HTMLSelectElement; message?: HTMLTextAreaElement } | undefined;
-    if (fields?.service) fields.service.value = String(slug === "intellectual-property" && message ? [0, 1, 0, 2, 2, 2, 3, 3, 3][index] : OPTIONS[slug] ?? "");
+    // The IP services map to the first four topics, in the catalogue's order.
+    if (fields?.service) fields.service.value = (slug === "intellectual-property" && message ? TOPICS[[0, 1, 0, 2, 2, 2, 3, 3, 3][index] ?? 0] : OPTIONS[slug]) ?? "";
     if (fields?.message && message) fields.message.value = message;
     form?.scrollIntoView({ block: "start" });
     form?.focus({ preventScroll: true });

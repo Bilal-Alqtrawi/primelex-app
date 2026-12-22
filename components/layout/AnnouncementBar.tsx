@@ -7,8 +7,8 @@ import {
   type CSSProperties,
 } from "react";
 import Link from "next/link";
-import { Banknote, FileBadge, House, Scale, X, type LucideIcon } from "lucide-react";
-import { Registered, Trademark } from "@/components/icons/LegalMarks";
+import { Banknote, House, MessageSquareText, X, type LucideIcon } from "lucide-react";
+import { Patent, Registered, Trademark } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 
@@ -36,7 +36,7 @@ function isOpen() {
 }
 
 /** Icons of the firm's work beside the logo, in the order of t.banner.signs. */
-const SIGNS: LucideIcon[] = [Banknote, Trademark, Registered, FileBadge, Scale, House];
+const SIGNS: LucideIcon[] = [Banknote, Trademark, Registered, Patent, MessageSquareText, House];
 
 /** Buildings of one skyline tile: [x, width, height], on a 600×40 canvas with the ground at y=40. */
 const BUILDINGS: [number, number, number][] = [

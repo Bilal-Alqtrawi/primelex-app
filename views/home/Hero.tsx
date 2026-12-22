@@ -3,13 +3,13 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, Banknote, CalendarClock, Clock, Coins, FileBadge, Gavel, Languages, Layers, Star,
+  ArrowRight, Banknote, CalendarClock, Clock, Coins, Copyright, Languages, Layers, Star,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import Logo from "@/components/Logo";
 import WordCycle from "@/components/ui/WordCycle";
-import { Registered, Trademark } from "@/components/icons/LegalMarks";
+import { Patent, Registered, Trademark } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
 import ConsultForm from "@/views/home/ConsultForm";
 import HeroSkyline from "@/views/home/HeroSkyline";
@@ -23,15 +23,15 @@ interface HeroSectionProps {
 const METRIC_ICONS: LucideIcon[] = [CalendarClock, Trademark, Clock, Languages];
 
 /**
- * Signs that drift in and out around the text (meeting notes: ™ in a circle, patents, the gavel,
- * money, stars). `label` is a position in `t.hero.signs`; the ones without it are smaller and dimmer.
+ * Signs that drift in and out around the text (the marks the firm pointed to: ™ and ® in a circle, the patent
+ * certificate; with money and stars from the meeting notes. No scales or gavel, at the firm's request). `label` is a position in `t.hero.signs`; the ones without it are smaller and dimmer.
  * x and y are percentages of the hero: the band above the columns and the gap before the form, clear of the text.
  */
 const SIGNS: { Icon: LucideIcon; x: number; y: number; d: number; t: number; label?: number }[] = [
   { Icon: Trademark, x: 2, y: 7, d: 13, t: 0, label: 0 },
-  { Icon: Registered, x: 22, y: 2, d: 12, t: 5.5 },
-  { Icon: FileBadge, x: 38, y: 8, d: 15, t: 3.5, label: 1 },
-  { Icon: Gavel, x: 58, y: 2, d: 14, t: 7, label: 2 },
+  { Icon: Copyright, x: 22, y: 2, d: 12, t: 5.5 },
+  { Icon: Patent, x: 38, y: 8, d: 15, t: 3.5, label: 1 },
+  { Icon: Registered, x: 58, y: 2, d: 14, t: 7, label: 2 },
   { Icon: Banknote, x: 76, y: 7, d: 16, t: 9.5, label: 3 },
   { Icon: Coins, x: 50.5, y: 48, d: 13, t: 1.5 },
   { Icon: Star, x: 92, y: 13, d: 14, t: 11, label: 4 },

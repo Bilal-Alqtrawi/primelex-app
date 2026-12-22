@@ -23,7 +23,7 @@ Next.js **16.5.1**, React **19.3.1**, Tailwind **v4.3.3**. These are newer than 
 
 ## Architecture
 
-A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), a contact page (`/contact`), plus a detail page for each of the four services (`SERVICE_PAGES` in `lib/routes.ts`; commenting a slug out redirects its URL to the homepage `#services`). There are no API routes and no backend; the contact form only opens a prefilled `mailto:` draft.
+A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an about page (`/about`), articles (`/insights`), a contact page (`/contact`), plus a detail page for each of the four services (`SERVICE_PAGES` in `lib/routes.ts`; commenting a slug out redirects its URL to the homepage `#services`). There are no API routes of its own. The backend is the PrimeLex API (`lib/api.ts`, base URL `NEXT_PUBLIC_API_URL`, default `https://primelex-api.fekritak.com`): articles (`lib/insights.ts`), client logos (`lib/logos.ts`), and practice areas, services and form choices (`lib/catalog.ts`, shared through `components/CatalogProvider.tsx`) are read on the server and cached for five minutes, falling back to the copy in the files when the API is unreachable; the consultation form posts from the browser and falls back to a `mailto:` draft when the API cannot be reached (it only answers browsers on `https://primelex-app.vercel.app`, so previews use the fallback; in development the browser reaches it through the dev server's `/backend` proxy). Reviews (`lib/reviews.ts`, `views/home/Reviews.tsx`) read approved reviews and post new ones the same way. Its reference is kept in `docs/`, which is not committed. Keep the form in the browser, not a server action or route handler: the API counts 10 requests an hour per address, which every visitor would share from the server. `POST /api/revalidate` (Bearer `REVALIDATE_SECRET`, optional `?tag=insights|logos|catalog|reviews`) refreshes the cached reads at once after the team publishes.
 
 **Routing.** One `app/[lang]` tree serves every language; its `layout.tsx` is the root layout. English is public at `/` and Arabic under `/ar`. Rewrites in `next.config.ts` map the unprefixed URLs to `/en`, and `/en/*` redirects to the unprefixed URL.
 - `lib/routes.ts` is the single source for languages (`LOCALES`), service slugs (`SERVICE_SLUGS`, also the article categories), the services with a detail page (`SERVICE_PAGES`), and URL helpers. Build links in client components with `href(path)` from `useLang()`; never hardcode `/ar`.
@@ -31,7 +31,7 @@ A bilingual (EN/AR) marketing site for a legal advisory firm: a homepage, an abo
 - A new top-level page needs its own rewrite, or its English URL returns 404. Unknown service slugs are sent to a 404 by a `beforeFiles` rewrite, because Cache Components would otherwise answer them with status 200.
 - `lib/seo.tsx` builds metadata, canonical/hreflang URLs, and JSON-LD, and feeds `app/sitemap.ts` and `app/robots.ts`. Service pages are picked up from `SERVICE_PAGES`.
 
-**Adding a service.** Add the slug to `SERVICE_SLUGS` and `SERVICE_PAGES`, a `lib/services/<slug>.json` with the same shape as the others, its entry in `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`. **Articles.** `loadArticles()` in `lib/insights.ts` is the only function that knows the source (sample data in `lib/insights/articles.json` today); connect the backend there. The listing keeps its filters in the URL. `ensureStatic = "navigation"` on the article page gives unknown slugs a real 404 and renders new articles on first visit.
+**Adding a service.** Add the slug to `SERVICE_SLUGS` and `SERVICE_PAGES`, a `lib/services/<slug>.json` with the same shape as the others, its entry in `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`. **Articles.** `lib/insights.ts` reads them from the API (GET /articles); real estate articles are held back until the registry launches. With no article yet, `generateStaticParams` returns a placeholder slug that answers 404, because Cache Components refuses an empty list. The listing keeps its filters in the URL. `ensureStatic = "navigation"` on the article page gives unknown slugs a real 404 and renders new articles on first visit.
 
 **Adding a language:** add it to `LOCALES`, `lib/i18n.ts`, every service JSON file, the articles, and `home` in `lib/seo.tsx`, then check the `lang === "ar"` conditions in the components. TypeScript reports missing copy.
 
@@ -55,6 +55,8 @@ Brand terms (SAIP, MISA, FIDIC, EPC) stay in Latin script in the Arabic copy.
 ## Environment variables (optional)
 
 - `SITE_URL` — origin for canonical URLs, sitemap, and robots. Defaults to `https://primelexlawyers.com`.
+- `NEXT_PUBLIC_API_URL` — the PrimeLex API. Defaults to `https://primelex-api.fekritak.com` (the dashboard host serves the admin site, not the API). Set in `.env`, which is not committed; set it on Vercel too.
+- `REVALIDATE_SECRET` — protects `POST /api/revalidate`. Without it the route answers 401.
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` — turns the service pages' secondary hero link into a WhatsApp link instead of email. It does not affect the homepage or the floating WhatsApp button, whose number is hardcoded.
 
 ## Gotchas

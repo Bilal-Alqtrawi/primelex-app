@@ -1,9 +1,9 @@
 import {
-  BadgeCheck, Banknote, Boxes, ClipboardList, Cog, FileText, Gavel, Network, RadioTower, Route, Scale, ScanSearch, Zap, Blocks, Briefcase, Building2, Code, Copyright, Ellipsis, Factory, FileBadge, FileCheck2,
+  BadgeCheck, Banknote, Boxes, ClipboardList, Cog, FileText, Network, RadioTower, Route, ScanSearch, Stamp, Zap, Blocks, Briefcase, Building2, Code, Copyright, Ellipsis, Factory, FileCheck2,
   Globe, Handshake, HardHat, House, KeyRound, Landmark, Laptop, Lightbulb, Map, MessagesSquare, Package, Palette,
   PenTool, Plane, Rocket, ShieldCheck, Store, type LucideIcon,
 } from "lucide-react";
-import { Trademark } from "@/components/icons/LegalMarks";
+import { Patent, Registered, Trademark } from "@/components/icons/LegalMarks";
 import type { ServiceSlug } from "@/lib/routes";
 
 interface Presentation {
@@ -25,11 +25,11 @@ interface Presentation {
 export const PRESENTATION: Record<ServiceSlug, Presentation> = {
   "intellectual-property": {
     photo: "/registry-entrance.webp",
-    typeIcons: [Trademark, PenTool, FileBadge, Package, Palette, Code, Factory, KeyRound, Ellipsis],
+    typeIcons: [Trademark, PenTool, Patent, Package, Palette, Code, Factory, KeyRound, Ellipsis],
     peopleIcons: [Rocket, Lightbulb, Building2],
     faq: [0, 1, 4, 6, 7],
     topics: [{ id: 0, Icon: Trademark }, { id: 3, Icon: Copyright }, { id: 7, Icon: ShieldCheck }],
-    reasonIcons: [ScanSearch, Gavel, Scale, BadgeCheck],
+    reasonIcons: [ScanSearch, Stamp, ShieldCheck, Registered],
   },
   projects: {
     photo: "/registry-riyadh.webp", typeIcons: [], faq: [], topics: [],
@@ -39,7 +39,7 @@ export const PRESENTATION: Record<ServiceSlug, Presentation> = {
   },
   "construction-law": {
     photo: "/registry-facade.webp", typeIcons: [], peopleIcons: [], faq: [], topics: [],
-    itemIcons: [FileText, Scale, ClipboardList, Gavel, Boxes],
+    itemIcons: [FileText, Landmark, ClipboardList, Stamp, Boxes],
   },
   litigation: {
     photo: "/registry-entrance.webp", typeIcons: [], faq: [], topics: [],
