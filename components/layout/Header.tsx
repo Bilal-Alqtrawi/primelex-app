@@ -40,17 +40,13 @@ export default function Header({ active, onOpenConsult }: SiteHeaderProps) {
           </Link>
 
           <nav
-            aria-label={
-              lang === "ar" ? "القائمة الرئيسية" : "Primary navigation"
-            }
+            aria-label={lang === "ar" ? "القائمة الرئيسية" : "Primary navigation"}
             className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground"
           >
             {t.nav.map((item) => (
               <Link
                 key={item.label}
-                href={
-                  item.href.startsWith("#") ? home + item.href : href(item.href)
-                }
+                href={item.href.startsWith("#") ? home + item.href : href(item.href)}
                 aria-current={item.href === active ? "true" : undefined}
                 className="relative py-1 transition-colors hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground aria-[current]:after:absolute aria-[current]:after:inset-x-0 aria-[current]:after:-bottom-0.5 aria-[current]:after:h-0.5 aria-[current]:after:rounded-full aria-[current]:after:bg-primary"
               >
@@ -105,9 +101,7 @@ export default function Header({ active, onOpenConsult }: SiteHeaderProps) {
           {t.nav.map((item) => (
             <Link
               key={item.label}
-              href={
-                item.href.startsWith("#") ? home + item.href : href(item.href)
-              }
+              href={item.href.startsWith("#") ? home + item.href : href(item.href)}
               onClick={() => setMobileOpen(false)}
               aria-current={item.href === active ? "true" : undefined}
               className="block px-3 py-2 rounded-lg text-sm hover:bg-white/5 aria-[current]:bg-primary/10 aria-[current]:font-semibold aria-[current]:text-primary"

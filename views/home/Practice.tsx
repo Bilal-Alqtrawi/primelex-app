@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowRight,
-  Building2,
-  Compass,
-  Globe,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Building2, Compass, Globe, ShieldCheck } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -74,12 +68,9 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
                       }`}
                     >
                       {selected && (
-                        <span className="absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--brand-glow)]"
-                        />
+                        <span className="absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_-4px_var(--brand-glow)]" />
                       )}
-                      <span className="relative z-10">
-                        {t.practice.pillars[key].tab}
-                      </span>
+                      <span className="relative z-10">{t.practice.pillars[key].tab}</span>
                     </button>
                   );
                 })}
@@ -90,58 +81,63 @@ export default function Practice({ onOpenConsult }: PracticeProps) {
               </span>
             </div>
 
-              <div
-                key={activeKey}
-                className="animate-panel p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
-              >
-                <div className="lg:col-span-5">
-                  <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary mb-5">
-                    <ActiveIcon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                    {active.title}
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground">
-                    {active.desc}
-                  </p>
-
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={onOpenConsult}
-                      className="group inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full bg-primary text-primary-foreground transition-all hover:shadow-[0_0_20px_-4px_var(--brand-glow)] active:scale-95"
-                    >
-                      <span>{t.practice.cta}</span>
-                      <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
-                    </button>
-                    {activeKey !== "vision" && (
-                      <Link href={href(servicePath(PILLAR_SERVICES[activeKey]))} className="text-primary text-sm font-semibold hover:underline">
-                        {t.service.details} <ArrowRight className="inline size-4 rtl:rotate-180" />
-                      </Link>
-                    )}
-                    {activeKey === "construction" && (
-                      <Link href={href(servicePath("real-estate-registry"))} className="text-primary text-sm font-semibold hover:underline">
-                        {t.service.registry} <ArrowRight className="inline size-4 rtl:rotate-180" />
-                      </Link>
-                    )}
-                  </div>
+            <div
+              key={activeKey}
+              className="animate-panel p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center"
+            >
+              <div className="lg:col-span-5">
+                <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary mb-5">
+                  <ActiveIcon className="w-5 h-5" />
                 </div>
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                  {active.title}
+                </h3>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground">
+                  {active.desc}
+                </p>
 
-                <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
-                  {active.items.map((deliv) => (
-                    <div
-                      key={deliv.title}
-                      className="p-4 sm:p-5 rounded-2xl border border-border bg-white/[0.02] nash-surface-hover"
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={onOpenConsult}
+                    className="group inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-full bg-primary text-primary-foreground transition-all hover:shadow-[0_0_20px_-4px_var(--brand-glow)] active:scale-95"
+                  >
+                    <span>{t.practice.cta}</span>
+                    <ArrowRight className="w-4 h-4 rtl:rotate-180 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                  {activeKey !== "vision" && (
+                    <Link
+                      href={href(servicePath(PILLAR_SERVICES[activeKey]))}
+                      className="text-primary text-sm font-semibold hover:underline"
                     >
-                      <p className="font-semibold text-sm">{deliv.title}</p>
-                      <p className="text-xs mt-1.5 text-muted-foreground leading-relaxed">
-                        {deliv.sub}
-                      </p>
-                    </div>
-                  ))}
+                      {t.service.details} <ArrowRight className="inline size-4 rtl:rotate-180" />
+                    </Link>
+                  )}
+                  {activeKey === "construction" && (
+                    <Link
+                      href={href(servicePath("real-estate-registry"))}
+                      className="text-primary text-sm font-semibold hover:underline"
+                    >
+                      {t.service.registry} <ArrowRight className="inline size-4 rtl:rotate-180" />
+                    </Link>
+                  )}
                 </div>
               </div>
 
+              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
+                {active.items.map((deliv) => (
+                  <div
+                    key={deliv.title}
+                    className="p-4 sm:p-5 rounded-2xl border border-border bg-white/[0.02] nash-surface-hover"
+                  >
+                    <p className="font-semibold text-sm">{deliv.title}</p>
+                    <p className="text-xs mt-1.5 text-muted-foreground leading-relaxed">
+                      {deliv.sub}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>

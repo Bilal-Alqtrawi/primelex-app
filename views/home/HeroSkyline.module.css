@@ -9,7 +9,9 @@
   color: var(--foreground);
   pointer-events: none;
   /* The beam comes from the mark at the start side: mirror the scene for right-to-left pages. */
-  :global([dir="rtl"]) & { transform: scaleX(-1); }
+  :global([dir="rtl"]) & {
+    transform: scaleX(-1);
+  }
 }
 .base,
 .lit svg {
@@ -46,22 +48,38 @@
   inset-block: -40% 0;
   left: 0;
   width: 24%;
-  background: radial-gradient(ellipse 40% 70% at 50% 100%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%);
+  background: radial-gradient(
+    ellipse 40% 70% at 50% 100%,
+    color-mix(in srgb, var(--primary) 30%, transparent),
+    transparent 70%
+  );
   animation: ray var(--sweep) linear infinite;
   will-change: transform;
 }
 @keyframes sweep {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(calc(100% / 0.24)); }
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(calc(100% / 0.24));
+  }
 }
 @keyframes counter {
-  from { transform: translateX(24%); }
-  to { transform: translateX(-100%); }
+  from {
+    transform: translateX(24%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }
 /* The ray stays with the window: it cancels the counter-movement of .lit. */
 @keyframes ray {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(calc(100% / 0.24)); }
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(calc(100% / 0.24));
+  }
 }
 
 /* The PrimeLex mark the light comes from: it flares at the start of every sweep. */
@@ -73,15 +91,29 @@
   aspect-ratio: 1;
   color: var(--primary);
   filter: drop-shadow(0 0 14px var(--brand-glow));
-  animation: flare var(--sweep) ease-out infinite, turn 18s linear infinite;
+  animation:
+    flare var(--sweep) ease-out infinite,
+    turn 18s linear infinite;
 }
 @keyframes flare {
-  0%, 100% { opacity: 0.55; scale: 0.92; }
-  4% { opacity: 1; scale: 1.08; }
-  30% { opacity: 0.7; scale: 1; }
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.92;
+  }
+  4% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  30% {
+    opacity: 0.7;
+    scale: 1;
+  }
 }
 @keyframes turn {
-  to { rotate: 360deg; }
+  to {
+    rotate: 360deg;
+  }
 }
 
 .skyline:not([data-visible]) :is(.window, .lit, .ray, .beacon) {
@@ -89,10 +121,21 @@
 }
 /* Still states: the beam rests on the Kingdom Centre. */
 @media (prefers-reduced-motion: reduce) {
-  .window, .lit, .ray, .beacon { animation: none; }
-  .window { transform: translateX(158%); }
-  .lit { transform: translateX(-38%); }
-  .ray { transform: translateX(158%); }
+  .window,
+  .lit,
+  .ray,
+  .beacon {
+    animation: none;
+  }
+  .window {
+    transform: translateX(158%);
+  }
+  .lit {
+    transform: translateX(-38%);
+  }
+  .ray {
+    transform: translateX(158%);
+  }
 }
 :global([data-lite]) .window,
 :global([data-lite]) .lit,
@@ -100,6 +143,12 @@
 :global([data-lite]) .beacon {
   animation: none;
 }
-:global([data-lite]) .window { transform: translateX(158%); }
-:global([data-lite]) .lit { transform: translateX(-38%); }
-:global([data-lite]) .ray { transform: translateX(158%); }
+:global([data-lite]) .window {
+  transform: translateX(158%);
+}
+:global([data-lite]) .lit {
+  transform: translateX(-38%);
+}
+:global([data-lite]) .ray {
+  transform: translateX(158%);
+}

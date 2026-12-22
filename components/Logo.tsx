@@ -48,30 +48,9 @@ export default function Logo({ className = "w-8 h-8" }: PrimeLexLogoProps) {
         transform="rotate(180 50 50)"
         opacity="0.42"
       />
-      <rect
-        x="44.5"
-        y="7"
-        width="11"
-        height="26"
-        rx="5.5"
-        transform="rotate(225 50 50)"
-      />
-      <rect
-        x="44.5"
-        y="7"
-        width="11"
-        height="26"
-        rx="5.5"
-        transform="rotate(270 50 50)"
-      />
-      <rect
-        x="44.5"
-        y="7"
-        width="11"
-        height="26"
-        rx="5.5"
-        transform="rotate(315 50 50)"
-      />
+      <rect x="44.5" y="7" width="11" height="26" rx="5.5" transform="rotate(225 50 50)" />
+      <rect x="44.5" y="7" width="11" height="26" rx="5.5" transform="rotate(270 50 50)" />
+      <rect x="44.5" y="7" width="11" height="26" rx="5.5" transform="rotate(315 50 50)" />
     </svg>
   );
 }

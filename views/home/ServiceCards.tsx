@@ -10,9 +10,11 @@ import { MAIN_SERVICES, servicePath } from "@/lib/routes";
 /** Same order as `t.services.list`; the first entry, intellectual property, has FeaturedIP instead. */
 const ICONS = [null, Briefcase, HardHat, Stamp, Landmark];
 
-const card = "nash-surface-hover group relative flex h-full flex-col rounded-3xl border bg-card p-6 sm:p-7";
+const card =
+  "nash-surface-hover group relative flex h-full flex-col rounded-3xl border bg-card p-6 sm:p-7";
 /** Stretches the link over the whole card, so a click anywhere on it counts. */
-const cover = "mt-auto inline-flex w-fit items-center gap-3 rounded-full text-sm font-semibold transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:text-primary";
+const cover =
+  "mt-auto inline-flex w-fit items-center gap-3 rounded-full text-sm font-semibold transition-colors after:absolute after:inset-0 after:rounded-3xl group-hover:text-primary";
 
 /** The services after intellectual property, named and described as in the dashboard (lib/catalog.ts). The registry closes as a coming-soon card without a link. */
 export default function ServiceCards({ overview = false }: { overview?: boolean }) {
@@ -20,15 +22,24 @@ export default function ServiceCards({ overview = false }: { overview?: boolean 
   const { areas } = useCatalog();
   const { list, more, soon } = t.services;
 
+  const ordered = areas
+    ? [
+        ...areas
+          .map((area) => MAIN_SERVICES.findIndex((slug) => slug === area.slug))
+          .filter((i) => i >= 0),
+        MAIN_SERVICES.length,
+      ]
+    : list.map((_, i) => i);
   return (
     <ul className="grid gap-5 sm:grid-cols-2">
-      {list.map((service, index) => {
+      {ordered.map((index) => {
+        const service = list[index];
         const Icon = ICONS[index];
         if (!Icon) return null;
         const slug = MAIN_SERVICES[index];
         // Name and summary from the dashboard; a service it switched off is left out.
-        const area = slug && areas.find(item => item.slug === slug);
-        if (slug && areas.length && !area) return null;
+        const area = slug && areas?.find((item) => item.slug === slug);
+
         const title = (area && area.short_name) || service.title;
         const desc = (area && area.summary) || service.desc;
         return (
@@ -57,7 +68,8 @@ export default function ServiceCards({ overview = false }: { overview?: boolean 
                   </Link>
                 ) : (
                   <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
-                    <Clock aria-hidden="true" className="size-4" />{soon}
+                    <Clock aria-hidden="true" className="size-4" />
+                    {soon}
                   </span>
                 )}
               </article>

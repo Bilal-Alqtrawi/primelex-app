@@ -26,11 +26,7 @@
       "Prepare and follow up on the application",
       "Check the updated record"
     ],
-    "people": [
-      "Owners and heirs",
-      "Developers",
-      "Buyers and investors"
-    ],
+    "people": ["Owners and heirs", "Developers", "Buyers and investors"],
     "questions": [
       "What if my property is outside a designated area?",
       "What should I check before buying?",
@@ -430,15 +426,7 @@
     "help": "كيف نساعدك",
     "choose": "وش الخدمة اللي تحتاجها لعقارك؟",
     "type": "نوع العقار",
-    "types": [
-      "أرض",
-      "فيلا",
-      "شقة",
-      "مبنى",
-      "عقار تجاري",
-      "وحدة على الخارطة",
-      "عقار آخر"
-    ],
+    "types": ["أرض", "فيلا", "شقة", "مبنى", "عقار تجاري", "وحدة على الخارطة", "عقار آخر"],
     "process": "كيف نتابع طلبك؟",
     "steps": [
       "نناقش وضع عقارك",
@@ -446,11 +434,7 @@
       "نجهز الطلب ونتابعه",
       "نتحقق من البيانات المحدّثة"
     ],
-    "people": [
-      "الملاك والورثة",
-      "المطورون العقاريون",
-      "المشترون والمستثمرون"
-    ],
+    "people": ["الملاك والورثة", "المطورون العقاريون", "المشترون والمستثمرون"],
     "questions": [
       "وش أسوي إذا كان عقاري خارج النطاق المعلن؟",
       "وش أراجع قبل ما أشتري عقار؟",

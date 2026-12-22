@@ -30,9 +30,7 @@ export default function About() {
             >
               {title}
             </h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              {lead}
-            </p>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{lead}</p>
             <Link
               href={href(ABOUT_PATH)}
               className="group mt-6 inline-flex items-center gap-2 border-b-2 border-primary pb-1 text-sm font-semibold transition-colors hover:text-primary"
@@ -61,9 +59,16 @@ export default function About() {
                     </span>
                     <span className="min-w-0">
                       <span className="block font-semibold leading-snug">{credential}</span>
-                      {authority && <span className="mt-0.5 block text-sm text-muted-foreground">{authority}</span>}
+                      {authority && (
+                        <span className="mt-0.5 block text-sm text-muted-foreground">
+                          {authority}
+                        </span>
+                      )}
                     </span>
-                    <BadgeCheck aria-hidden="true" className="ms-auto size-5 shrink-0 text-primary" />
+                    <BadgeCheck
+                      aria-hidden="true"
+                      className="ms-auto size-5 shrink-0 text-primary"
+                    />
                   </li>
                 );
               })}

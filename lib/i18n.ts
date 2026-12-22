@@ -25,24 +25,24 @@ export const DICTIONARY = {
     nav: [
       {
         label: "About",
-        href: "/about"
+        href: "/about",
       },
       {
         label: "Services",
-        href: "#services"
+        href: "#services",
       },
       {
         label: "Why PrimeLex",
-        href: "#why-primelex"
+        href: "#why-primelex",
       },
       {
         label: "Insights",
-        href: "/insights"
+        href: "/insights",
       },
       {
         label: "Contact",
-        href: "/contact"
-      }
+        href: "/contact",
+      },
     ],
     insights: {
       title: "Insights",
@@ -57,7 +57,7 @@ export const DICTIONARY = {
         "real-estate-registry": "Real Estate",
         "market-entry": "Corporate & Market Entry",
         projects: "Projects",
-        litigation: "Litigation"
+        litigation: "Litigation",
       },
       featured: "Featured",
       author: "PrimeLex Team",
@@ -65,7 +65,8 @@ export const DICTIONARY = {
       results: "Articles",
       empty: "No articles match your search.",
       none: "Our first articles are on the way.",
-      noneText: "Short, practical notes on Saudi law will appear here. Until then, ask us directly.",
+      noneText:
+        "Short, practical notes on Saudi law will appear here. Until then, ask us directly.",
       reset: "Show all articles",
       ask: "Ask a lawyer",
       pages: "Pages",
@@ -75,10 +76,11 @@ export const DICTIONARY = {
       note: "Keep in mind",
       similar: "Have a similar case?",
       similarText: "Tell us what happened and we will explain your options.",
-      disclaimer: "This article gives general information and is not legal advice. Speak to a lawyer about your own situation.",
+      disclaimer:
+        "This article gives general information and is not legal advice. Speak to a lawyer about your own situation.",
       related: "Related articles",
       missing: "Article not found",
-      missingText: "It may have been moved or removed."
+      missingText: "It may have been moved or removed.",
     },
     banner: {
       label: "Announcement",
@@ -92,8 +94,8 @@ export const DICTIONARY = {
         "Registered marks",
         "Patents",
         "Legal advice",
-        "Real estate"
-      ]
+        "Real estate",
+      ],
     },
     ctaHeader: "Book a consultation",
     loading: "Loading",
@@ -101,35 +103,37 @@ export const DICTIONARY = {
       badge: "Law and legal advisory · Riyadh",
       titleTop: "Legal services to international-firm standards,",
       titleAccent: "delivered at the pace of your business, at competitive fees.",
-      subtitle: "Specialised legal counsel for companies, startups, SMEs and brands, across intellectual property, construction, projects, regulatory, corporate and real estate. Dedicated to protecting what you have built, without the complexity and cost of a large practice.",
+      subtitle:
+        "Specialised legal counsel for companies, startups, SMEs and brands, across intellectual property, construction, projects, regulatory, corporate and real estate. Dedicated to protecting what you have built, without the complexity and cost of a large practice.",
       ctaPrimary: "Book a consultation",
       ctaSecondary: "Explore our services",
       trust: "Every request is acknowledged in under two hours.",
       metrics: [
         {
           value: "8",
-          label: "years of legal practice"
+          label: "years of legal practice",
         },
         {
           value: "300+",
-          label: "IP disputes handled"
+          label: "IP disputes handled",
         },
         {
           value: "< 1 day",
-          label: "We respond in less than a day"
+          label: "We respond in less than a day",
         },
         {
           value: "AR · EN",
-          label: "Arabic and English"
-        }
+          label: "Arabic and English",
+        },
       ],
       hours: "Open 24/7",
-      signs: ["Trademarks", "Patents", "Registered marks", "Fees", "Quality"]
+      signs: ["Trademarks", "Patents", "Registered marks", "Fees", "Quality"],
     },
     trusted: {
       eyebrow: "Who we serve",
       title: "We work across sectors",
-      intro: "We work with banks, brokers, companies, institutions and sectors of every kind, and with professionals outside the law, including contractors, engineers, doctors and finance specialists. We explain the legal position clearly, in terms that serve the business decision.",
+      intro:
+        "We work with banks, brokers, companies, institutions and sectors of every kind, and with professionals outside the law, including contractors, engineers, doctors and finance specialists. We explain the legal position clearly, in terms that serve the business decision.",
       groups: [
         "Banks and financial institutions",
         "Brokers",
@@ -138,8 +142,8 @@ export const DICTIONARY = {
         "Contractors and engineers",
         "Doctors and healthcare providers",
         "Finance professionals",
-        "Lawyers and correspondent firms"
-      ]
+        "Lawyers and correspondent firms",
+      ],
     },
     reviews: {
       eyebrow: "CLIENT REVIEWS",
@@ -176,30 +180,31 @@ export const DICTIONARY = {
     services: {
       eyebrow: "Services",
       title: "What we do",
-      subtitle: "We provide comprehensive legal services to business, led by intellectual property, as follows:",
+      subtitle:
+        "We provide comprehensive legal services to business, led by intellectual property, as follows:",
       more: "View details",
       all: "All services",
       list: [
         {
           title: "Intellectual Property",
-          desc: "We handle trademark searches, filing, protection and enforcement in Saudi Arabia and the GCC, including oppositions and appeals."
+          desc: "We handle trademark searches, filing, protection and enforcement in Saudi Arabia and the GCC, including oppositions and appeals.",
         },
         {
           title: "Projects Advisory",
-          desc: "We advise on projects from structuring through to operation, across energy, telecommunications and infrastructure."
+          desc: "We advise on projects from structuring through to operation, across energy, telecommunications and infrastructure.",
         },
         {
           title: "Construction & FIDIC",
-          desc: "We draft and review construction contracts and manage claims under FIDIC forms and government contracts."
+          desc: "We draft and review construction contracts and manage claims under FIDIC forms and government contracts.",
         },
         {
           title: "Litigation & Dispute Resolution",
-          desc: "We represent clients before courts and judicial and quasi-judicial committees, and pursue settlement where it serves the client."
+          desc: "We represent clients before courts and judicial and quasi-judicial committees, and pursue settlement where it serves the client.",
         },
         {
           title: "Real Estate Registration",
-          desc: "A dedicated service for real estate title registration. Coming soon."
-        }
+          desc: "A dedicated service for real estate title registration. Coming soon.",
+        },
       ],
       featured: {
         badge: "Featured",
@@ -209,13 +214,20 @@ export const DICTIONARY = {
         desc: "Having worked at SAIP on trademark examination and appeal committees, we understand how a mark is examined, why it may be refused and how it is best protected.",
         cta: "Start with a trademark search",
         file: "Trademark application",
-        stages: ["Filing", "Formal examination", "Substantive examination", "Publication and opposition", "Registration"],
+        stages: [
+          "Filing",
+          "Formal examination",
+          "Substantive examination",
+          "Publication and opposition",
+          "Registration",
+        ],
         refusal: "Refusal",
         appeal: "Appeal committee",
         inside: "Where we have worked",
-        proof: ["Former SAIP examiner", "Appeal-committee member", "300+ IP disputes"]
+        proof: ["Former SAIP examiner", "Appeal-committee member", "300+ IP disputes"],
       },
-      intro: "We provide full legal support for business. We lead with intellectual property and cover projects, construction and litigation, alongside the contracts and everyday advice every company needs.",
+      intro:
+        "We provide full legal support for business. We lead with intellectual property and cover projects, construction and litigation, alongside the contracts and everyday advice every company needs.",
       soon: "Coming soon",
       registry: "PrimeLex Title Registry",
       registryText: "A dedicated real estate registration service, launching soon.",
@@ -223,35 +235,34 @@ export const DICTIONARY = {
       extras: [
         {
           title: "Commercial Contracts",
-          desc: "Drafting, reviewing and negotiating contracts, and tracking obligations after signing."
+          desc: "Drafting, reviewing and negotiating contracts, and tracking obligations after signing.",
         },
         {
           title: "Legal Advice & Opinions",
-          desc: "Clear written opinions that support the decision."
+          desc: "Clear written opinions that support the decision.",
         },
         {
           title: "Corporate, Investment & Market Entry",
-          desc: "Company formation, governance, and support for foreign investors entering the Saudi market."
+          desc: "Company formation, governance, and support for foreign investors entering the Saudi market.",
         },
         {
           title: "Technology & Digital Platforms",
-          desc: "Terms and conditions, privacy policies and personal data protection."
+          desc: "Terms and conditions, privacy policies and personal data protection.",
         },
         {
           title: "Government Procedures & Compliance",
-          desc: "Handling procedures with government bodies, and regulatory compliance."
+          desc: "Handling procedures with government bodies, and regulatory compliance.",
         },
         {
           title: "Legal Translation & Attestation",
-          desc: "Translation and attestation of legal documents."
-        }
-      ]
+          desc: "Translation and attestation of legal documents.",
+        },
+      ],
     },
     practice: {
       eyebrow: "THE LEGAL OS · PRACTICE ARCHITECTURE",
       title: "Precision counsel across every stage of market growth.",
-      subtitle:
-        "Switch between practice modules inside our unified advisory framework.",
+      subtitle: "Switch between practice modules inside our unified advisory framework.",
       cta: "Request Matter Review",
       ready: "READY FOR CLIENT INTAKE",
       pillars: {
@@ -358,15 +369,14 @@ export const DICTIONARY = {
       title: "About PrimeLex",
       lead: "PrimeLex Advisory is a Saudi law and legal advisory firm led by a licensed lawyer and registered IP agent, whose experience was gained at international law firms, major government entities and the Saudi Authority for Intellectual Property.",
       more: "About us",
-      cta: "Discuss your matter directly with a lawyer."
+      cta: "Discuss your matter directly with a lawyer.",
     },
     map: {
       eyebrow: "OUR CLIENTS, MAPPED",
       title: "From Riyadh to clients across the region and beyond",
       subtitle:
         "We work with clients in the Kingdom and abroad, entirely online when that suits them. Pick a location to see the work we do there.",
-      label:
-        "Map linking the PrimeLex office to the cities and countries where our clients are",
+      label: "Map linking the PrimeLex office to the cities and countries where our clients are",
       hq: "PrimeLex",
       tagline: "We serve every kind of client digitally",
       client: "OUR CLIENT IN",
@@ -413,19 +423,22 @@ export const DICTIONARY = {
     aboutPage: {
       title: "About",
       statement: "International experience. Regulator-side knowledge.",
-      intro: "PrimeLex Advisory is a digital Saudi law firm providing comprehensive legal services to business, led by intellectual property and followed by projects advisory, construction and FIDIC, real estate and litigation.",
+      intro:
+        "PrimeLex Advisory is a digital Saudi law firm providing comprehensive legal services to business, led by intellectual property and followed by projects advisory, construction and FIDIC, real estate and litigation.",
       photoAlt: "The PrimeLex sign at a building entrance, with the Riyadh skyline behind it",
       story: {
         title: "International-firm standards, without the overheads",
-        text: "We are a fully digital firm. Our time goes into the work itself, and clients see the difference in speed and fees. Every matter is handled directly by a licensed lawyer, with no intermediaries."
+        text: "We are a fully digital firm. Our time goes into the work itself, and clients see the difference in speed and fees. Every matter is handled directly by a licensed lawyer, with no intermediaries.",
       },
       vision: {
         title: "Our vision",
-        statement: "To be a trusted legal adviser to clients in Saudi Arabia and internationally, including across the Gulf, in China and in Europe."
+        statement:
+          "To be a trusted legal adviser to clients in Saudi Arabia and internationally, including across the Gulf, in China and in Europe.",
       },
       mission: {
         title: "Our mission",
-        statement: "Deliver practical legal support that helps clients protect their rights and address business needs with clarity."
+        statement:
+          "Deliver practical legal support that helps clients protect their rights and address business needs with clarity.",
       },
       founder: {
         name: "Abdulrahman AlBassam",
@@ -434,29 +447,30 @@ export const DICTIONARY = {
           "Abdulrahman AlBassam is a Saudi lawyer licensed by the Ministry of Justice, a registered IP agent with the Saudi Authority for Intellectual Property, and the founder of PrimeLex Advisory. He has eight years of legal practice.",
           "He practised in the Real Estate team of an international law firm, advising clients across Saudi Arabia and Bahrain, with a focus on construction and the energy and infrastructure sector.",
           "At SAIP he served as a trademark examiner and a member of the appeals committee. He has also worked with major government institutions.",
-          "Today he brings international-firm standards and regulator-side knowledge to companies and institutions, at fees proportionate to the work."
+          "Today he brings international-firm standards and regulator-side knowledge to companies and institutions, at fees proportionate to the work.",
         ],
-        areas: "Intellectual Property · Construction & FIDIC · Projects (energy and infrastructure) · Real Estate · Litigation",
+        areas:
+          "Intellectual Property · Construction & FIDIC · Projects (energy and infrastructure) · Real Estate · Litigation",
         languages: "Arabic · English · French",
-        cta: "Contact Abdulrahman"
+        cta: "Contact Abdulrahman",
       },
       licences: {
         title: "Licences",
         list: [
           {
             credential: "Licence to practise law",
-            authority: "Ministry of Justice"
+            authority: "Ministry of Justice",
           },
           {
             credential: "Registered IP agent",
-            authority: "Saudi Authority for Intellectual Property"
+            authority: "Saudi Authority for Intellectual Property",
           },
           {
             credential: "Freelance certificate",
-            authority: ""
-          }
-        ]
-      }
+            authority: "",
+          },
+        ],
+      },
     },
     registryFeature: {
       title: "Registry experience, direct attention",
@@ -471,24 +485,24 @@ export const DICTIONARY = {
         {
           title: "Quality to international standards",
           desc: "We deliver our services to the highest quality and to international-firm standards in drafting, analysis and review, drawing on experience gained at international law firms and major government entities.",
-          proof: "International firms · major government entities"
+          proof: "International firms · major government entities",
         },
         {
           title: "Speed",
           desc: "Business and commerce run on speed and attention, all the more so in a fast-moving world. We therefore deliver our clients' work with the utmost speed, and respond to every request in under two hours.",
-          proof: "Every request answered in under two hours"
+          proof: "Every request answered in under two hours",
         },
         {
           title: "Competitive fees",
           desc: "PrimeLex is a fully digital Saudi firm, built for a digital world and free of the overheads of a traditional office. This allows us to offer an exceptional service at competitive fees.",
-          proof: "Fully digital, no traditional office overheads"
+          proof: "Fully digital, no traditional office overheads",
         },
         {
           title: "Business focus",
           desc: "We are business-oriented. We work with banks, brokers, companies, institutions and sectors of every kind, engage readily with clients from outside the law, and give advice that serves the business decision.",
-          proof: "Advice that serves the business decision"
-        }
-      ]
+          proof: "Advice that serves the business decision",
+        },
+      ],
     },
     process: {
       eyebrow: "OUR PROCESS",
@@ -496,21 +510,21 @@ export const DICTIONARY = {
       steps: [
         {
           title: "Get in touch.",
-          desc: "Send your request by form or WhatsApp. We respond within two hours."
+          desc: "Send your request by form or WhatsApp. We respond within two hours.",
         },
         {
           title: "Assessment.",
-          desc: "We review the matter and confirm scope, fees and timeline in writing."
+          desc: "We review the matter and confirm scope, fees and timeline in writing.",
         },
         {
           title: "Delivery.",
-          desc: "We carry out the work and keep you informed at every step."
+          desc: "We carry out the work and keep you informed at every step.",
         },
         {
           title: "Follow-up.",
-          desc: "We track deadlines, renewals and next steps."
-        }
-      ]
+          desc: "We track deadlines, renewals and next steps.",
+        },
+      ],
     },
     clients: {
       eyebrow: "CLIENT OUTCOMES",
@@ -542,11 +556,28 @@ export const DICTIONARY = {
         },
       ],
     },
+    validation: {
+      articlesUnavailable: "We couldn’t load the articles. Please try again later.",
+      noTopics: "No topics available right now",
+      retryAfter: "Too many requests. Try again in {n} seconds.",
+      required: "This field is required.",
+      name: "Enter your name using letters.",
+      email: "Enter an email address such as name@example.com.",
+      code: "Enter a country code such as +966.",
+      phone: "Enter 6–15 digits without the country code.",
+      topic: "Choose a service from the list.",
+      rating: "Choose a rating from 1 to 5 stars.",
+      review: "Write at least 10 characters, excluding surrounding spaces.",
+      limit: "Use at most {n} characters.",
+      invalid: "Check the highlighted fields and try again.",
+      offline: "We couldn’t submit online. Send the draft in your email app or try again here.",
+    },
     contact: {
       eyebrow: "Get in touch",
       title: "Speak to",
       accent: "a lawyer",
-      intro: "Tell us briefly what you need. We respond to every request within two hours and confirm next steps and fees in writing before we start.",
+      intro:
+        "Tell us briefly what you need. We respond to every request within two hours and confirm next steps and fees in writing before we start.",
       phone: "Phone",
       whatsapp: "WhatsApp",
       email: "Email",
@@ -555,7 +586,7 @@ export const DICTIONARY = {
       licences: [
         "Licence to practise law — Ministry of Justice",
         "Registered IP agent — Saudi Authority for Intellectual Property",
-        "Freelance certificate"
+        "Freelance certificate",
       ],
       form: "Request a consultation",
       name: "Full name",
@@ -576,14 +607,14 @@ export const DICTIONARY = {
         "Corporate, investment and market entry",
         "Technology and data protection",
         "Legal translation and attestation",
-        "Other matter"
+        "Other matter",
       ],
       message: "Brief description",
       submit: "Prepare email request",
       examples: [
         "I want to register my trademark in Saudi Arabia.",
         "Someone is using my brand name without permission.",
-        "We are opening a company in Riyadh and need a MISA licence."
+        "We are opening a company in Riyadh and need a MISA licence.",
       ],
       note: "All communications are strictly confidential. Nothing will be shared without your prior approval.",
       subject: "Consultation request",
@@ -600,24 +631,27 @@ export const DICTIONARY = {
       eyebrow: "PRIMELEX ADVISORY · RIYADH",
       ctaTitle: "Discuss your matter directly with your lawyer.",
       ctaBtn: "Book a consultation",
-      about: "PrimeLex Advisory is a Saudi law and legal advisory firm, providing services to international-firm standards, with direct access to counsel and competitive fees.",
+      about:
+        "PrimeLex Advisory is a Saudi law and legal advisory firm, providing services to international-firm standards, with direct access to counsel and competitive fees.",
       colPractice: "Services",
       colFirm: "The firm",
       colContact: "Contact",
       address: "Riyadh, Saudi Arabia · We work digitally with clients wherever they are",
       hours: "We receive your requests 24/7.",
       rights: "© 2026 PrimeLex Advisory",
-      badge: "Licensed by the Ministry of Justice · Registered IP agent, SAIP · Freelance certificate",
+      badge:
+        "Licensed by the Ministry of Justice · Registered IP agent, SAIP · Freelance certificate",
       services: [
         "Intellectual Property",
         "Projects Advisory",
         "Construction & FIDIC",
         "Litigation",
         "Contracts & Advice",
-        "Real Estate Registration (coming soon)"
+        "Real Estate Registration (coming soon)",
       ],
       contactUs: "Contact",
-      disclaimer: "All communications are confidential. Services are provided under a written engagement letter."
+      disclaimer:
+        "All communications are confidential. Services are provided under a written engagement letter.",
     },
   },
   ar: {
@@ -638,29 +672,29 @@ export const DICTIONARY = {
       insights: "مقالات ذات صلة",
       details: "عرض تفاصيل الخدمة",
       count: "{n} خدمات",
-      countMany: "{n} خدمة"
+      countMany: "{n} خدمة",
     },
     nav: [
       {
         label: "من نحن",
-        href: "/about"
+        href: "/about",
       },
       {
         label: "الخدمات",
-        href: "#services"
+        href: "#services",
       },
       {
         label: "لماذا برايم ليكس",
-        href: "#why-primelex"
+        href: "#why-primelex",
       },
       {
         label: "المعرفة",
-        href: "/insights"
+        href: "/insights",
       },
       {
         label: "تواصل معنا",
-        href: "/contact"
-      }
+        href: "/contact",
+      },
     ],
     insights: {
       title: "المعرفة",
@@ -675,7 +709,7 @@ export const DICTIONARY = {
         "real-estate-registry": "العقار",
         "market-entry": "الشركات ودخول السوق",
         projects: "المشاريع",
-        litigation: "التقاضي"
+        litigation: "التقاضي",
       },
       featured: "مقال مميز",
       author: "فريق برايم ليكس",
@@ -696,7 +730,7 @@ export const DICTIONARY = {
       disclaimer: "يقدم هذا المقال معلومات عامة ولا يُعد استشارة قانونية. تحدث مع محامٍ بشأن حالتك.",
       related: "مقالات ذات صلة",
       missing: "المقال غير موجود",
-      missingText: "ربما نُقل المقال أو حُذف."
+      missingText: "ربما نُقل المقال أو حُذف.",
     },
     banner: {
       label: "إعلان",
@@ -710,8 +744,8 @@ export const DICTIONARY = {
         "العلامات المسجلة",
         "براءات الاختراع",
         "الاستشارات القانونية",
-        "العقار"
-      ]
+        "العقار",
+      ],
     },
     ctaHeader: "احجز استشارة",
     loading: "جارٍ التحميل",
@@ -719,35 +753,37 @@ export const DICTIONARY = {
       badge: "مكتب محاماة واستشارات قانونية · الرياض",
       titleTop: "خدمات قانونية بمعايير المكاتب الدولية،",
       titleAccent: "بسرعة تواكب أعمالكم، وبأتعاب تنافسية.",
-      subtitle: "نقدّم استشارات قانونية متخصصة للشركات والشركات الناشئة والمنشآت الصغيرة والمتوسطة وأصحاب العلامات التجارية، في مجالات الملكية الفكرية والإنشاءات والمشاريع والشؤون التنظيمية والشركات والعقارات، ونحرص على حماية ما بنيتموه، بعيدًا عن التعقيد والتكاليف المرتفعة للمكاتب الكبيرة.",
+      subtitle:
+        "نقدّم استشارات قانونية متخصصة للشركات والشركات الناشئة والمنشآت الصغيرة والمتوسطة وأصحاب العلامات التجارية، في مجالات الملكية الفكرية والإنشاءات والمشاريع والشؤون التنظيمية والشركات والعقارات، ونحرص على حماية ما بنيتموه، بعيدًا عن التعقيد والتكاليف المرتفعة للمكاتب الكبيرة.",
       ctaPrimary: "احجز استشارة",
       ctaSecondary: "استعرض خدماتنا",
       trust: "نستقبل كل طلب ونرد عليه خلال أقل من ساعتين.",
       metrics: [
         {
           value: "٨",
-          label: "سنوات من الممارسة القانونية"
+          label: "سنوات من الممارسة القانونية",
         },
         {
           value: "٣٠٠+",
-          label: "نزاع في الملكية الفكرية"
+          label: "نزاع في الملكية الفكرية",
         },
         {
           value: "أقل من يوم",
-          label: "للرد على كل طلب"
+          label: "للرد على كل طلب",
         },
         {
           value: "AR · EN",
-          label: "العربية والإنجليزية"
-        }
+          label: "العربية والإنجليزية",
+        },
       ],
       hours: "على مدار الساعة",
-      signs: ["العلامات التجارية", "براءات الاختراع", "العلامات المسجلة", "الأتعاب", "الجودة"]
+      signs: ["العلامات التجارية", "براءات الاختراع", "العلامات المسجلة", "الأتعاب", "الجودة"],
     },
     trusted: {
       eyebrow: "من نخدم",
       title: "نعمل مع مختلف القطاعات",
-      intro: "نتعامل مع البنوك والوسطاء والشركات والمؤسسات ومختلف القطاعات، كما نقدّم خدماتنا للمهنيين من غير القانونيين، كالمقاولين والمهندسين والأطباء والمختصين في الشؤون المالية وغيرهم، ونحرص على إيضاح الموقف القانوني بلغة واضحة تخدم قرار العمل.",
+      intro:
+        "نتعامل مع البنوك والوسطاء والشركات والمؤسسات ومختلف القطاعات، كما نقدّم خدماتنا للمهنيين من غير القانونيين، كالمقاولين والمهندسين والأطباء والمختصين في الشؤون المالية وغيرهم، ونحرص على إيضاح الموقف القانوني بلغة واضحة تخدم قرار العمل.",
       groups: [
         "البنوك والمؤسسات المالية",
         "الوسطاء",
@@ -756,8 +792,8 @@ export const DICTIONARY = {
         "المقاولون والمهندسون",
         "الأطباء والمنشآت الصحية",
         "المختصون في المال",
-        "المحامون والمكاتب المراسلة"
-      ]
+        "المحامون والمكاتب المراسلة",
+      ],
     },
     reviews: {
       eyebrow: "آراء العملاء",
@@ -794,30 +830,31 @@ export const DICTIONARY = {
     services: {
       eyebrow: "الخدمات",
       title: "ما نقدمه",
-      subtitle: "نقدّم خدمات قانونية متكاملة لقطاع الأعمال، وفي مقدمتها خدمات الملكية الفكرية، وذلك على النحو الآتي:",
+      subtitle:
+        "نقدّم خدمات قانونية متكاملة لقطاع الأعمال، وفي مقدمتها خدمات الملكية الفكرية، وذلك على النحو الآتي:",
       more: "عرض التفاصيل",
       all: "جميع الخدمات",
       list: [
         {
           title: "الملكية الفكرية",
-          desc: "نتولى البحث المسبق عن العلامات التجارية وتسجيلها وحمايتها وإنفاذها في المملكة ودول الخليج، بما في ذلك الاعتراضات والتظلمات."
+          desc: "نتولى البحث المسبق عن العلامات التجارية وتسجيلها وحمايتها وإنفاذها في المملكة ودول الخليج، بما في ذلك الاعتراضات والتظلمات.",
         },
         {
           title: "استشارات المشاريع",
-          desc: "نقدّم المشورة القانونية للمشاريع من مرحلة الهيكلة حتى التشغيل، في قطاعات الطاقة والاتصالات والبنية التحتية."
+          desc: "نقدّم المشورة القانونية للمشاريع من مرحلة الهيكلة حتى التشغيل، في قطاعات الطاقة والاتصالات والبنية التحتية.",
         },
         {
           title: "الإنشاءات وعقود فيديك",
-          desc: "نتولى صياغة عقود الإنشاء ومراجعتها وإدارة المطالبات، وفق نماذج فيديك والعقود الحكومية."
+          desc: "نتولى صياغة عقود الإنشاء ومراجعتها وإدارة المطالبات، وفق نماذج فيديك والعقود الحكومية.",
         },
         {
           title: "التقاضي وتسوية النزاعات",
-          desc: "نمثّل عملاءنا أمام المحاكم واللجان القضائية وشبه القضائية، ونسعى إلى التسوية الودية متى كانت تخدم مصلحة العميل."
+          desc: "نمثّل عملاءنا أمام المحاكم واللجان القضائية وشبه القضائية، ونسعى إلى التسوية الودية متى كانت تخدم مصلحة العميل.",
         },
         {
           title: "التسجيل العقاري",
-          desc: "خدمة متخصصة في التسجيل العيني للعقار. قريبًا."
-        }
+          desc: "خدمة متخصصة في التسجيل العيني للعقار. قريبًا.",
+        },
       ],
       featured: {
         badge: "الخدمة الأبرز",
@@ -831,9 +868,14 @@ export const DICTIONARY = {
         refusal: "الرفض",
         appeal: "لجنة التظلمات",
         inside: "حيث عملنا",
-        proof: ["فاحص علامات سابق في الهيئة", "عضو سابق في لجنة التظلمات", "أكثر من ٣٠٠ نزاع ملكية فكرية"]
+        proof: [
+          "فاحص علامات سابق في الهيئة",
+          "عضو سابق في لجنة التظلمات",
+          "أكثر من ٣٠٠ نزاع ملكية فكرية",
+        ],
       },
-      intro: "نقدم خدمات قانونية متكاملة للأعمال. نبدأ بالملكية الفكرية، ونغطي المشاريع والإنشاءات والتقاضي، إلى جانب العقود والاستشارات اليومية التي تحتاجها كل شركة.",
+      intro:
+        "نقدم خدمات قانونية متكاملة للأعمال. نبدأ بالملكية الفكرية، ونغطي المشاريع والإنشاءات والتقاضي، إلى جانب العقود والاستشارات اليومية التي تحتاجها كل شركة.",
       soon: "قريبًا",
       registry: "برايم ليكس للتسجيل العقاري",
       registryText: "خدمة متخصصة في التسجيل العيني للعقار، نعمل على إطلاقها قريبًا.",
@@ -841,35 +883,34 @@ export const DICTIONARY = {
       extras: [
         {
           title: "العقود التجارية وإدارتها",
-          desc: "صياغة العقود ومراجعتها والتفاوض عليها، ومتابعة الالتزامات بعد التوقيع."
+          desc: "صياغة العقود ومراجعتها والتفاوض عليها، ومتابعة الالتزامات بعد التوقيع.",
         },
         {
           title: "الاستشارات والآراء القانونية",
-          desc: "آراء قانونية مكتوبة وواضحة تخدم القرار."
+          desc: "آراء قانونية مكتوبة وواضحة تخدم القرار.",
         },
         {
           title: "الشركات والاستثمار ودخول السوق",
-          desc: "تأسيس الشركات والحوكمة، ودعم المستثمرين الأجانب في دخول السوق السعودي."
+          desc: "تأسيس الشركات والحوكمة، ودعم المستثمرين الأجانب في دخول السوق السعودي.",
         },
         {
           title: "التقنية والمنصات الرقمية",
-          desc: "الشروط والأحكام، وسياسات الخصوصية، وحماية البيانات الشخصية."
+          desc: "الشروط والأحكام، وسياسات الخصوصية، وحماية البيانات الشخصية.",
         },
         {
           title: "الإجراءات الحكومية والامتثال",
-          desc: "متابعة الإجراءات مع الجهات الحكومية، والامتثال للأنظمة واللوائح."
+          desc: "متابعة الإجراءات مع الجهات الحكومية، والامتثال للأنظمة واللوائح.",
         },
         {
           title: "الترجمة القانونية والتصديق",
-          desc: "ترجمة الوثائق القانونية والتصديق عليها."
-        }
-      ]
+          desc: "ترجمة الوثائق القانونية والتصديق عليها.",
+        },
+      ],
     },
     practice: {
       eyebrow: "منظومة الممارسة القانونية",
       title: "استشارات دقيقة تواكب كل مرحلة من نمو أعمالك.",
-      subtitle:
-        "تنقّل بين مجالات الممارسة لاستعراض آلية عمل برايم ليكس في التسجيل والحماية.",
+      subtitle: "تنقّل بين مجالات الممارسة لاستعراض آلية عمل برايم ليكس في التسجيل والحماية.",
       cta: "اطلب مراجعة قانونية",
       ready: "جاهز لاستقبال الطلبات",
       pillars: {
@@ -967,7 +1008,7 @@ export const DICTIONARY = {
       title: "عن برايم ليكس",
       lead: "برايم ليكس للاستشارات مكتب محاماة واستشارات قانونية سعودي، يقوده محامٍ مرخّص ووكيل ملكية فكرية معتمد، اكتسب خبرته في مكاتب محاماة دولية وجهات حكومية كبرى والهيئة السعودية للملكية الفكرية.",
       more: "تعرّف علينا",
-      cta: "ناقش احتياجك مع محامٍ مباشرة."
+      cta: "ناقش احتياجك مع محامٍ مباشرة.",
     },
     map: {
       eyebrow: "عملاؤنا على الخريطة",
@@ -1021,19 +1062,22 @@ export const DICTIONARY = {
     aboutPage: {
       title: "من نحن",
       statement: "خبرة دولية، ومعرفة من داخل الجهة.",
-      intro: "برايم ليكس للاستشارات مكتب محاماة سعودي رقمي، نقدّم من خلاله خدمات قانونية متكاملة لقطاع الأعمال، وفي مقدمتها الملكية الفكرية، تليها استشارات المشاريع والإنشاءات وعقود فيديك والعقارات والتقاضي.",
+      intro:
+        "برايم ليكس للاستشارات مكتب محاماة سعودي رقمي، نقدّم من خلاله خدمات قانونية متكاملة لقطاع الأعمال، وفي مقدمتها الملكية الفكرية، تليها استشارات المشاريع والإنشاءات وعقود فيديك والعقارات والتقاضي.",
       photoAlt: "شعار برايم ليكس على مدخل مبنى وخلفه أفق مدينة الرياض",
       story: {
         title: "معايير المكاتب الدولية، دون تكاليفها",
-        text: "مكتبنا رقمي بالكامل. نضع الوقت والجهد في العمل نفسه، ويصل هذا الفرق إلى العميل في السرعة والأتعاب. ويتولى كل ملف محامٍ مرخص مباشرة، دون وسطاء."
+        text: "مكتبنا رقمي بالكامل. نضع الوقت والجهد في العمل نفسه، ويصل هذا الفرق إلى العميل في السرعة والأتعاب. ويتولى كل ملف محامٍ مرخص مباشرة، دون وسطاء.",
       },
       vision: {
         title: "رؤيتنا",
-        statement: "أن نكون المستشار القانوني الموثوق لعملائنا في المملكة وخارجها، بما في ذلك الخليج والصين وأوروبا."
+        statement:
+          "أن نكون المستشار القانوني الموثوق لعملائنا في المملكة وخارجها، بما في ذلك الخليج والصين وأوروبا.",
       },
       mission: {
         title: "رسالتنا",
-        statement: "تقديم دعم قانوني عملي يساعد العملاء على حماية حقوقهم وتلبية احتياجات أعمالهم بوضوح."
+        statement:
+          "تقديم دعم قانوني عملي يساعد العملاء على حماية حقوقهم وتلبية احتياجات أعمالهم بوضوح.",
       },
       founder: {
         name: "عبدالرحمن البسام",
@@ -1042,29 +1086,30 @@ export const DICTIONARY = {
           "عبدالرحمن البسام محامٍ سعودي مرخص من وزارة العدل، ووكيل ملكية فكرية مسجل لدى الهيئة السعودية للملكية الفكرية، ومؤسس برايم ليكس للاستشارات. له ثماني سنوات من الممارسة القانونية.",
           "عمل في مكتب محاماة دولي ضمن فريق العقارات، وقدّم المشورة لعملاء في المملكة ومملكة البحرين، مع تركيز على الإنشاءات وقطاع الطاقة والبنية التحتية.",
           "وعمل في الهيئة السعودية للملكية الفكرية فاحصًا للعلامات التجارية وعضوًا في لجنة التظلمات، إلى جانب عمله في جهات حكومية كبرى.",
-          "يجمع اليوم بين معايير المكاتب الدولية والمعرفة من داخل الجهات التنظيمية، ويقدمها للشركات والمؤسسات بأتعاب تتناسب مع العمل."
+          "يجمع اليوم بين معايير المكاتب الدولية والمعرفة من داخل الجهات التنظيمية، ويقدمها للشركات والمؤسسات بأتعاب تتناسب مع العمل.",
         ],
-        areas: "الملكية الفكرية · الإنشاءات وفيديك · المشاريع (الطاقة والبنية التحتية) · العقارات · التقاضي",
+        areas:
+          "الملكية الفكرية · الإنشاءات وفيديك · المشاريع (الطاقة والبنية التحتية) · العقارات · التقاضي",
         languages: "العربية · الإنجليزية · الفرنسية",
-        cta: "تواصل مع عبدالرحمن"
+        cta: "تواصل مع عبدالرحمن",
       },
       licences: {
         title: "التراخيص",
         list: [
           {
             credential: "ترخيص مزاولة المحاماة",
-            authority: "وزارة العدل"
+            authority: "وزارة العدل",
           },
           {
             credential: "وكيل ملكية فكرية مسجل",
-            authority: "الهيئة السعودية للملكية الفكرية"
+            authority: "الهيئة السعودية للملكية الفكرية",
           },
           {
             credential: "وثيقة العمل الحر",
-            authority: ""
-          }
-        ]
-      }
+            authority: "",
+          },
+        ],
+      },
     },
     registryFeature: {
       title: "خبرة في التسجيل واهتمام مباشر",
@@ -1079,24 +1124,24 @@ export const DICTIONARY = {
         {
           title: "الجودة بمعايير دولية",
           desc: "نقدّم خدماتنا بأعلى درجات الجودة وبمعايير المكاتب الدولية في الصياغة والتحليل والمراجعة، استنادًا إلى خبرة اكتسبناها في مكاتب محاماة دولية وجهات حكومية كبرى.",
-          proof: "مكاتب محاماة دولية · جهات حكومية كبرى"
+          proof: "مكاتب محاماة دولية · جهات حكومية كبرى",
         },
         {
           title: "السرعة",
           desc: "ندرك أن الأعمال والتجارة تقوم على السرعة والاهتمام، ولا سيما في عالم تتسارع فيه الأعمال، وعليه فإننا نحرص على إنجاز أعمال عملائنا بأعلى درجات السرعة، ونرد على كل طلب خلال أقل من ساعتين.",
-          proof: "رد على كل طلب خلال أقل من ساعتين"
+          proof: "رد على كل طلب خلال أقل من ساعتين",
         },
         {
           title: "أتعاب تنافسية",
           desc: "برايم ليكس مكتب سعودي رقمي بالكامل، يعمل بما يتواءم مع العالم الرقمي ودون التكاليف التشغيلية للمكاتب التقليدية، وهو ما يمكّننا من تقديم خدمة استثنائية بأتعاب تنافسية.",
-          proof: "مكتب رقمي بالكامل دون تكاليف المكاتب التقليدية"
+          proof: "مكتب رقمي بالكامل دون تكاليف المكاتب التقليدية",
         },
         {
           title: "التوجه نحو الأعمال",
           desc: "نحرص على أن نكون متوائمين مع قطاع الأعمال، فنعمل مع البنوك والوسطاء والشركات والمؤسسات ومختلف القطاعات، ونتعامل باحترافية مع غير المختصين في الشأن القانوني، ونقدّم رأيًا قانونيًا يخدم قرار العمل.",
-          proof: "رأي قانوني يخدم قرار العمل"
-        }
-      ]
+          proof: "رأي قانوني يخدم قرار العمل",
+        },
+      ],
     },
     process: {
       eyebrow: "منهجية عملنا",
@@ -1104,21 +1149,21 @@ export const DICTIONARY = {
       steps: [
         {
           title: "تواصل.",
-          desc: "أرسل طلبك عبر النموذج أو واتساب، ونرد خلال ساعتين."
+          desc: "أرسل طلبك عبر النموذج أو واتساب، ونرد خلال ساعتين.",
         },
         {
           title: "تقييم.",
-          desc: "نراجع الموقف ونؤكد النطاق والأتعاب والمدة كتابيًا."
+          desc: "نراجع الموقف ونؤكد النطاق والأتعاب والمدة كتابيًا.",
         },
         {
           title: "تنفيذ.",
-          desc: "ننفذ العمل ونبقيك على اطلاع بكل خطوة."
+          desc: "ننفذ العمل ونبقيك على اطلاع بكل خطوة.",
         },
         {
           title: "متابعة.",
-          desc: "نتابع المواعيد والتجديدات والخطوات اللاحقة."
-        }
-      ]
+          desc: "نتابع المواعيد والتجديدات والخطوات اللاحقة.",
+        },
+      ],
     },
     clients: {
       eyebrow: "نتائج العملاء",
@@ -1150,11 +1195,28 @@ export const DICTIONARY = {
         },
       ],
     },
+    validation: {
+      articlesUnavailable: "تعذّر تحميل المقالات. يرجى المحاولة لاحقًا.",
+      noTopics: "لا توجد مواضيع متاحة حاليًا",
+      retryAfter: "طلبات كثيرة. حاول مجددًا بعد {n} ثانية.",
+      required: "هذا الحقل مطلوب.",
+      name: "أدخل اسمك بالحروف.",
+      email: "أدخل بريدًا إلكترونيًا صحيحًا مثل name@example.com.",
+      code: "أدخل مفتاح الدولة مثل ‎+966.",
+      phone: "أدخل من ٦ إلى ١٥ رقمًا دون مفتاح الدولة.",
+      topic: "اختر خدمة من القائمة.",
+      rating: "اختر تقييمًا من نجمة إلى خمس نجوم.",
+      review: "اكتب ١٠ أحرف على الأقل دون احتساب المسافات في البداية والنهاية.",
+      limit: "الحد الأقصى {n} حرفًا.",
+      invalid: "راجع الحقول المحددة وحاول مرة أخرى.",
+      offline: "تعذر الإرسال عبر الموقع. أرسل المسودة من تطبيق البريد أو حاول مرة أخرى هنا.",
+    },
     contact: {
       eyebrow: "تواصل معنا",
       title: "تحدث مع",
       accent: "محامٍ",
-      intro: "أخبرنا باختصار عن احتياجك. نرد على كل طلب خلال ساعتين، ونؤكد الخطوات والأتعاب كتابيًا قبل البدء.",
+      intro:
+        "أخبرنا باختصار عن احتياجك. نرد على كل طلب خلال ساعتين، ونؤكد الخطوات والأتعاب كتابيًا قبل البدء.",
       phone: "الجوال",
       whatsapp: "واتساب",
       email: "البريد الإلكتروني",
@@ -1163,7 +1225,7 @@ export const DICTIONARY = {
       licences: [
         "ترخيص مزاولة المحاماة — وزارة العدل",
         "وكيل ملكية فكرية مسجل — الهيئة السعودية للملكية الفكرية",
-        "وثيقة العمل الحر"
+        "وثيقة العمل الحر",
       ],
       form: "اطلب استشارة",
       name: "الاسم الكامل",
@@ -1184,14 +1246,14 @@ export const DICTIONARY = {
         "الشركات والاستثمار ودخول السوق",
         "التقنية وحماية البيانات",
         "الترجمة القانونية والتصديق",
-        "أخرى"
+        "أخرى",
       ],
       message: "وصف مختصر",
       submit: "إعداد الطلب بالبريد",
       examples: [
         "أرغب في تسجيل علامتي التجارية في السعودية.",
         "هناك من يستخدم اسم علامتي التجارية دون إذن.",
-        "نؤسس شركة في الرياض ونحتاج ترخيص MISA."
+        "نؤسس شركة في الرياض ونحتاج ترخيص MISA.",
       ],
       note: "جميع المراسلات سرّية، ولن نشارك أي معلومات دون موافقتكم المسبقة.",
       subject: "طلب استشارة",
@@ -1202,30 +1264,32 @@ export const DICTIONARY = {
       sentTitle: "وصل طلبك",
       replyTo: "سنرد على {email}",
       next: "الخطوات التالية",
-      later: "طلبات كثيرة من هذا الاتصال. حاول لاحقًا، أو راسلنا بالبريد."
+      later: "طلبات كثيرة من هذا الاتصال. حاول لاحقًا، أو راسلنا بالبريد.",
     },
     footer: {
       eyebrow: "برايم ليكس للاستشارات · الرياض",
       ctaTitle: "ناقش احتياجك مع المحامي مباشرة.",
       ctaBtn: "احجز استشارة",
-      about: "برايم ليكس مكتب محاماة واستشارات قانونية سعودي، يقدّم خدماته بمعايير المكاتب الدولية، مع تواصل مباشر مع المحامي وأتعاب تنافسية.",
+      about:
+        "برايم ليكس مكتب محاماة واستشارات قانونية سعودي، يقدّم خدماته بمعايير المكاتب الدولية، مع تواصل مباشر مع المحامي وأتعاب تنافسية.",
       colPractice: "الخدمات",
       colFirm: "المكتب",
       colContact: "تواصل",
       address: "الرياض، المملكة العربية السعودية · نعمل رقميًا مع عملائنا أينما كانوا",
       hours: "نستقبل طلباتكم على مدار الساعة، طوال أيام الأسبوع.",
       rights: "© ٢٠٢٦ برايم ليكس للاستشارات",
-      badge: "مرخّص من وزارة العدل · وكيل ملكية فكرية مسجّل لدى الهيئة السعودية للملكية الفكرية · وثيقة العمل الحر",
+      badge:
+        "مرخّص من وزارة العدل · وكيل ملكية فكرية مسجّل لدى الهيئة السعودية للملكية الفكرية · وثيقة العمل الحر",
       services: [
         "الملكية الفكرية",
         "استشارات المشاريع",
         "الإنشاءات وفيديك",
         "التقاضي",
         "العقود والاستشارات",
-        "التسجيل العقاري (قريبًا)"
+        "التسجيل العقاري (قريبًا)",
       ],
       contactUs: "تواصل معنا",
-      disclaimer: "جميع المراسلات سرّية، وتُقدّم الخدمات بموجب اتفاقية أتعاب مكتوبة."
+      disclaimer: "جميع المراسلات سرّية، وتُقدّم الخدمات بموجب اتفاقية أتعاب مكتوبة.",
     },
   },
 } as const satisfies Record<Lang, unknown>;

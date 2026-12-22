@@ -4,7 +4,7 @@ import type { Lang } from "./routes";
 
 /**
  * The client logos of the homepage strip (GET /logos), in the order the team set in the dashboard.
- * An empty list, or an unreachable backend, leaves the strip showing the client groups as text.
+ * An empty list, or an unreachable backend, hides the strip while keeping the section intro.
  */
 export async function loadLogos(lang: Lang): Promise<ApiLogo[]> {
   "use cache";

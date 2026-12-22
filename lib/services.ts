@@ -1,5 +1,5 @@
 import type { ApiPracticeArea } from "./api";
-import { MAIN_SERVICES, type Lang, type ServiceSlug } from "./routes";
+import { type Lang, type ServiceSlug } from "./routes";
 import projects from "./services/projects.json";
 import litigation from "./services/litigation.json";
 import construction from "./services/construction-law.json";
@@ -7,8 +7,13 @@ import intellectualProperty from "./services/intellectual-property.json";
 import marketEntry from "./services/market-entry.json";
 import registry from "./services/real-estate-registry.json";
 
-export type Overview = (typeof projects)[Lang];
+type BaseOverview = (typeof projects)[Lang];
+export type Overview = Omit<BaseOverview, "items"> & {
+  items: (BaseOverview["items"][number] & { slug?: string })[];
+};
 export type Service = {
+  slug?: string;
+  originalIndex?: number;
   title: string;
   headline?: string;
   description: string;
@@ -37,23 +42,77 @@ export const SERVICES: Record<ServiceSlug, Record<Lang, Catalogue | Overview>> =
   "market-entry": marketEntry,
 };
 
-/**
- * A main service page with its services from the backend (the practice area of the same slug):
- * names, groups and descriptions come from the dashboard, the rest of the page (hero, steps, FAQ)
- * from the files above. Without that area, or with no service in it, the page keeps its own list.
- */
-export function withCatalog(slug: ServiceSlug, data: Catalogue | Overview, area?: ApiPracticeArea): Catalogue | Overview {
-  const count = area?.groups.reduce((sum, group) => sum + group.services.length, 0) ?? 0;
-  if (!area || !count || !(MAIN_SERVICES as readonly string[]).includes(slug)) return data;
+// Stable IDs connect editorial text and form choices to dashboard rows across reorders.
+const editorialIds: Partial<Record<ServiceSlug, string[]>> = {
+  "market-entry": [
+    "misa-investment-licensing",
+    "company-formation",
+    "branches-and-regional-headquarters",
+    "employment-and-saudization",
+    "commercial-permits",
+    "corporate-governance",
+    "distribution-and-agency",
+    "joint-ventures",
+    "cross-border-contracts",
+  ],
+  "intellectual-property": [
+    "trademark-search-and-filing",
+    "opposition-and-refusals",
+    "renewals-and-portfolio-monitoring",
+    "copyright-protection",
+    "patents-and-industrial-designs",
+    "trade-secrets-and-confidentiality",
+    "licensing-and-franchising",
+    "infringement-and-counterfeits",
+    "ip-disputes",
+  ],
+};
+export function withCatalog(
+  slug: ServiceSlug,
+  data: Catalogue | Overview,
+  lang: Lang,
+  area?: ApiPracticeArea,
+): Catalogue | Overview {
+  if (!area) return data;
   if ("items" in data) {
-    return { ...data, items: area.groups.flatMap(group => group.services.map(service => ({ title: service.name, desc: service.tagline ?? "" }))) };
+    return {
+      ...data,
+      items: area.groups.flatMap((group) =>
+        group.services.map((service) => ({
+          slug: service.slug,
+          title: service.name,
+          desc: service.tagline ?? "",
+        })),
+      ),
+    };
   }
-  const cta = data.groups[0]?.services[0]?.cta ?? "";
+  const originals = data.groups.flatMap((group) => group.services);
   return {
     ...data,
-    groups: area.groups.map(group => ({
-      title: group.name ?? "",
-      services: group.services.map(service => ({ title: service.name, description: service.tagline ?? "", cta })),
-    })),
+    answers:
+      slug === "market-entry" ? [0, 2, 3, 6, 7].map((i) => originals[i].description) : data.answers,
+    groups: area.groups
+      .filter((group) => group.services.length)
+      .map((group) => ({
+        title: group.name ?? "",
+        services: group.services.map((service) => {
+          const originalIndex = editorialIds[slug]?.indexOf(service.slug) ?? -1;
+          const original = originals[originalIndex];
+          const market = slug === "market-entry";
+          const tagline =
+            market && original && lang === "ar" && !/\p{Script=Arabic}/u.test(service.tagline ?? "")
+              ? original.headline
+              : service.tagline;
+          return {
+            headline: market ? tagline || original?.headline : undefined,
+            steps: original?.steps,
+            slug: service.slug,
+            originalIndex,
+            title: service.name,
+            description: (market ? original?.description : tagline || original?.description) ?? "",
+            cta: original?.cta ?? originals[0]?.cta ?? "",
+          };
+        }),
+      })),
   };
 }

@@ -1,30 +1,25 @@
 "use client";
 
-import {
-  BadgeCheck,
-  ChevronDown,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { BadgeCheck, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import type { ServiceSlug } from "@/lib/routes";
-import ConsultForm, { email } from "./ConsultForm";
+import type { Ref } from "react";
+import ConsultForm, { type ConsultationHandle } from "./ConsultForm";
+import { email } from "./FormFields";
 import styles from "./Contact.module.css";
 
-export { email, OPTIONS } from "./ConsultForm";
 const number = "966530028660";
 
 interface ContactProps {
+  formRef?: Ref<ConsultationHandle>;
   /** Service whose page this form sits on; it starts chosen in the list. */
   slug?: ServiceSlug;
   /** The contact page has no heading above the form, so this one is the h1. */
   page?: boolean;
 }
 
-export default function Contact({ slug, page }: ContactProps) {
+export default function Contact({ slug, page, formRef }: ContactProps) {
   const Title = page ? "h1" : "h2";
   const { t } = useLang();
   const c = t.contact;
@@ -46,22 +41,13 @@ export default function Contact({ slug, page }: ContactProps) {
             className="mt-5 text-4xl sm:text-5xl font-semibold leading-[1.15] rtl:leading-relaxed"
           >
             {c.title}
-            <span className="block text-primary font-medium ltr:italic">
-              {c.accent}
-            </span>
+            <span className="block text-primary font-medium ltr:italic">{c.accent}</span>
           </Title>
-          <p className="mt-5 leading-7 text-muted-foreground max-w-md">
-            {c.intro}
-          </p>
+          <p className="mt-5 leading-7 text-muted-foreground max-w-md">{c.intro}</p>
           <div className="mt-8 grid gap-5">
             <div className={styles.row}>
               {/* The icons repeat the link beside them, so keyboards and screen readers skip them. */}
-              <a
-                href={`tel:+${number}`}
-                tabIndex={-1}
-                aria-hidden="true"
-                className={styles.icon}
-              >
+              <a href={`tel:+${number}`} tabIndex={-1} aria-hidden="true" className={styles.icon}>
                 <Phone />
               </a>
               <div>
@@ -81,12 +67,7 @@ export default function Contact({ slug, page }: ContactProps) {
               </div>
             </div>
             <div className={styles.row}>
-              <a
-                href={`mailto:${email}`}
-                tabIndex={-1}
-                aria-hidden="true"
-                className={styles.icon}
-              >
+              <a href={`mailto:${email}`} tabIndex={-1} aria-hidden="true" className={styles.icon}>
                 <Mail />
               </a>
               <div>
@@ -121,7 +102,7 @@ export default function Contact({ slug, page }: ContactProps) {
           </details>
         </div>
 
-        <ConsultForm id="contact" slug={slug} prefill={page} />
+        <ConsultForm formRef={formRef} id="contact" slug={slug} prefill={page} />
       </div>
     </section>
   );

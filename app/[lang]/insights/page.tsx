@@ -28,9 +28,16 @@ export default async function Page({ params, searchParams }: Props) {
   );
 }
 
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
+const first = (value: string | string[] | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? "";
 
-async function ArticleResults({ lang, searchParams }: { lang: Lang; searchParams: Props["searchParams"] }) {
+async function ArticleResults({
+  lang,
+  searchParams,
+}: {
+  lang: Lang;
+  searchParams: Props["searchParams"];
+}) {
   const params = await searchParams;
   const query = first(params.q);
   const category = first(params.category);

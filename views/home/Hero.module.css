@@ -17,15 +17,34 @@
   opacity: 0;
   animation: drift var(--d, 12s) ease-in-out var(--t, 0s) infinite;
 }
-.sign > span { color: var(--foreground); padding-inline-end: 0.35rem; }
+.sign > span {
+  color: var(--foreground);
+  padding-inline-end: 0.35rem;
+}
 /* The dimmer signs without a label sit further back. */
-.far { scale: 0.8; filter: saturate(0.7); }
+.far {
+  scale: 0.8;
+  filter: saturate(0.7);
+}
 
 @keyframes drift {
-  0% { opacity: 0; transform: translate3d(0, 26px, 0) rotate(-6deg) scale(0.8); }
-  14% { opacity: 0.95; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  70% { opacity: 0.95; transform: translate3d(6px, -18px, 0) rotate(3deg) scale(1); }
-  86%, 100% { opacity: 0; transform: translate3d(10px, -44px, 0) rotate(6deg) scale(0.85); }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) rotate(-6deg) scale(0.8);
+  }
+  14% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  70% {
+    opacity: 0.95;
+    transform: translate3d(6px, -18px, 0) rotate(3deg) scale(1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -44px, 0) rotate(6deg) scale(0.85);
+  }
 }
 
 /* The stars of the meeting notes, drawn as small PrimeLex marks: each one turns as it glows. */
@@ -37,15 +56,30 @@
   animation: twinkle var(--d, 4s) ease-in-out var(--t, 0s) infinite;
 }
 @keyframes twinkle {
-  0%, 100% { opacity: 0.12; scale: 0.55; rotate: 0deg; }
-  50% { opacity: 0.85; scale: 1; rotate: 45deg; }
+  0%,
+  100% {
+    opacity: 0.12;
+    scale: 0.55;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 0.85;
+    scale: 1;
+    rotate: 45deg;
+  }
 }
 
-.signs:not([data-visible]) :is(.sign, .star) { animation-play-state: paused; }
+.signs:not([data-visible]) :is(.sign, .star) {
+  animation-play-state: paused;
+}
 
 /* Still states: the signs simply stand in place. */
 @media (prefers-reduced-motion: reduce) {
-  .sign, .star { animation: none; opacity: 0.7; }
+  .sign,
+  .star {
+    animation: none;
+    opacity: 0.7;
+  }
 }
 :global([data-lite]) .sign,
 :global([data-lite]) .star {
@@ -60,23 +94,37 @@
   will-change: transform;
 }
 @keyframes turn {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mark { animation: none; }
+  .mark {
+    animation: none;
+  }
 }
 
 /* The response dial: the hand sweeps the shaded two hours and comes back. */
 .hand {
   transform-box: view-box;
   transform-origin: 50% 50%;
-  animation: sweep-hours 5s cubic-bezier(.65, 0, .35, 1) infinite alternate;
+  animation: sweep-hours 5s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
 }
 @keyframes sweep-hours {
-  from { rotate: 0deg; }
-  to { rotate: 60deg; }
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 60deg;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hand { animation: none; rotate: 60deg; }
+  .hand {
+    animation: none;
+    rotate: 60deg;
+  }
 }
-:global([data-lite]) .hand { animation: none; rotate: 60deg; }
+:global([data-lite]) .hand {
+  animation: none;
+  rotate: 60deg;
+}

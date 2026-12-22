@@ -26,7 +26,9 @@ export default function ScrollToTop() {
 function scrollWithinPage(event: MouseEvent) {
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   // Only the menus: links inside a page, such as the article filters, decide for themselves.
-  const link = (event.target as Element).closest?.<HTMLAnchorElement>("header a[href], #footer a[href]");
+  const link = (event.target as Element).closest?.<HTMLAnchorElement>(
+    "header a[href], #footer a[href]",
+  );
   if (!link || link.target) return;
   const { origin, pathname, search, hash, href } = link;
   if (origin + pathname + search !== location.origin + location.pathname + location.search) return;

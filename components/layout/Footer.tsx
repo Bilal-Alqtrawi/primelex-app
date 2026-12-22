@@ -6,12 +6,7 @@ import Logo from "@/components/Logo";
 import Reveal from "@/components/ui/Reveal";
 import { useCatalog } from "@/components/CatalogProvider";
 import { useLang } from "@/components/LanguageProvider";
-import {
-  CONTACT_PATH,
-  INSIGHTS_PATH,
-  MAIN_SERVICES,
-  servicePath,
-} from "@/lib/routes";
+import { CONTACT_PATH, INSIGHTS_PATH, MAIN_SERVICES, servicePath } from "@/lib/routes";
 
 const SOCIAL = [
   {
@@ -35,11 +30,7 @@ function FooterColumn({
   delay: number;
   children: ReactNode;
 }) {
-  return registry ? (
-    <div>{children}</div>
-  ) : (
-    <Reveal delay={delay}>{children}</Reveal>
-  );
+  return registry ? <div>{children}</div> : <Reveal delay={delay}>{children}</Reveal>;
 }
 
 interface SiteFooterProps {
@@ -52,8 +43,14 @@ export default function Footer({ registry }: SiteFooterProps) {
   // The v2 footer labels; a main service the dashboard switched off is left out.
   const links = t.footer.services.flatMap((label, index) => {
     const slug = MAIN_SERVICES[index];
-    if (slug && areas.length && !areas.some(area => area.slug === slug)) return [];
-    return [{ label, to: href(slug ? servicePath(slug) : index === 4 ? "/services#other" : "/services#registry") }];
+    const area = areas?.find((item) => item.slug === slug);
+    if (slug && areas && !area) return [];
+    return [
+      {
+        label: area?.short_name || label,
+        to: href(slug ? servicePath(slug) : index === 4 ? "/services#other" : "/services#registry"),
+      },
+    ];
   });
   const brand = (
     <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
@@ -61,8 +58,7 @@ export default function Footer({ registry }: SiteFooterProps) {
       <span className="font-semibold tracking-tight text-lg">
         {lang === "ar" ? (
           <>
-            برايم {" "}
-            <span className="text-primary">ليكس</span>
+            برايم <span className="text-primary">ليكس</span>
           </>
         ) : (
           <>
@@ -111,11 +107,7 @@ export default function Footer({ registry }: SiteFooterProps) {
                       aria-label={label}
                       className="grid size-10 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                     >
-                      <svg
-                        viewBox="0 0 16 16"
-                        className="size-4 fill-current"
-                        aria-hidden="true"
-                      >
+                      <svg viewBox="0 0 16 16" className="size-4 fill-current" aria-hidden="true">
                         <path d={path} />
                       </svg>
                     </a>
@@ -132,10 +124,7 @@ export default function Footer({ registry }: SiteFooterProps) {
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   {links.map(({ label, to }) => (
                     <li key={label}>
-                      <Link
-                        href={to}
-                        className="hover:text-foreground transition-colors"
-                      >
+                      <Link href={to} className="hover:text-foreground transition-colors">
                         {label}
                       </Link>
                     </li>
@@ -194,16 +183,14 @@ export default function Footer({ registry }: SiteFooterProps) {
                 <ul className="space-y-2.5 text-xs text-muted-foreground">
                   <li>{t.footer.address}</li>
                   <li>
-                    <a
-                      href="tel:+966530028660"
-                      className="hover:text-primary"
-                      dir="ltr"
-                    >
+                    <a href="tel:+966530028660" className="hover:text-primary" dir="ltr">
                       +966 53 002 8660
                     </a>
                   </li>
                   <li className="wrap-anywhere">
-                    <a href="mailto:info@primelexlawyers.com" dir="ltr">info@primelexlawyers.com</a>
+                    <a href="mailto:info@primelexlawyers.com" dir="ltr">
+                      info@primelexlawyers.com
+                    </a>
                   </li>
                   <li>{t.footer.hours}</li>
                 </ul>

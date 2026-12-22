@@ -4,7 +4,9 @@ import { isLang } from "@/lib/routes";
 import { pageMetadata, StructuredData } from "@/lib/seo";
 import ContactPage from "@/views/contact/ContactPage";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   return isLang(lang) ? pageMetadata(lang, "contact") : {};
 }

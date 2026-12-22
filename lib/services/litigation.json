@@ -33,12 +33,7 @@
       }
     ],
     "audience": "Who we help",
-    "people": [
-      "Companies",
-      "Banks and financial institutions",
-      "Contractors",
-      "IP rights holders"
-    ],
+    "people": ["Companies", "Banks and financial institutions", "Contractors", "IP rights holders"],
     "booking": "Facing a dispute or a notice? We review your position before any step."
   },
   "ar": {
@@ -75,12 +70,7 @@
       }
     ],
     "audience": "من نساعد",
-    "people": [
-      "الشركات",
-      "البنوك والمؤسسات المالية",
-      "المقاولون",
-      "أصحاب الحقوق الفكرية"
-    ],
+    "people": ["الشركات", "البنوك والمؤسسات المالية", "المقاولون", "أصحاب الحقوق الفكرية"],
     "booking": "لديك نزاع أو إنذار؟ نراجع موقفك قبل أي خطوة."
   }
 }

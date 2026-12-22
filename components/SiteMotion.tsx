@@ -39,7 +39,7 @@ export default function SiteMotion() {
     // Lets globals.css hide entrances until they start, so nothing flashes before it slides in.
     document.documentElement.toggleAttribute("data-motion", motion);
 
-    const observer = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         target.toggleAttribute("data-visible", isIntersecting);
         if (!isIntersecting) continue;
@@ -89,9 +89,10 @@ export default function SiteMotion() {
         mutations.observe(document.body, { childList: true, subtree: true });
       };
       // Safari before 26 has no requestIdleCallback.
-      idle = typeof requestIdleCallback === "function"
-        ? requestIdleCallback(run, { timeout: 1500 })
-        : setTimeout(run, 300) as unknown as number;
+      idle =
+        typeof requestIdleCallback === "function"
+          ? requestIdleCallback(run, { timeout: 1500 })
+          : (setTimeout(run, 300) as unknown as number);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });

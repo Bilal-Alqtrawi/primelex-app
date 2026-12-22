@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { startProgress } from "@/components/progress";
 import { DICTIONARY } from "@/lib/i18n";
 import { LANGS, LOCALES, localePath, type Lang } from "@/lib/routes";
