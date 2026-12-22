@@ -1,7 +1,9 @@
 /* Client map (ClientMap.tsx). Looping effects run only while .frame has data-visible
    (set by SiteMotion through data-loop), and stop under [data-lite] and reduced motion. */
 
-.frame { min-height: 100%; }
+.frame {
+  min-height: 100%;
+}
 
 .map {
   display: block;
@@ -11,7 +13,9 @@
   font-family: inherit;
 }
 
-.gridDot { fill: color-mix(in srgb, var(--foreground) 14%, transparent); }
+.gridDot {
+  fill: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
 
 .globe {
   fill: none;
@@ -30,7 +34,9 @@
   stroke: color-mix(in srgb, var(--primary) 34%, transparent);
   stroke-width: 1.5;
   stroke-dasharray: 100;
-  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+  transition:
+    stroke 0.4s ease,
+    stroke-width 0.4s ease;
 }
 .comet {
   stroke: var(--primary);
@@ -38,7 +44,9 @@
   stroke-dasharray: 9 91;
   opacity: 0.55;
   filter: drop-shadow(0 0 4px var(--primary));
-  transition: opacity 0.4s ease, stroke-width 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    stroke-width 0.4s ease;
 }
 .link[data-active] .route {
   stroke: var(--primary);
@@ -50,9 +58,15 @@
 }
 
 /* Pins */
-.spot { cursor: pointer; }
-.hit { fill: transparent; }
-.shadow { fill: color-mix(in srgb, var(--foreground) 22%, transparent); }
+.spot {
+  cursor: pointer;
+}
+.hit {
+  fill: transparent;
+}
+.shadow {
+  fill: color-mix(in srgb, var(--foreground) 22%, transparent);
+}
 .pin {
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -87,12 +101,21 @@
   transition: opacity 0.3s ease;
 }
 .spot[data-active] .pin,
-.spot:hover .pin { transform: scale(1.25); }
+.spot:hover .pin {
+  transform: scale(1.25);
+}
 .spot[data-active] .pinBody,
-.spot:hover .pinBody { fill: var(--primary); }
+.spot:hover .pinBody {
+  fill: var(--primary);
+}
 .spot[data-active] .pinDot,
-.spot:hover .pinDot { fill: var(--background); }
-.spot[data-active] .label { opacity: 1; fill: var(--primary); }
+.spot:hover .pinDot {
+  fill: var(--background);
+}
+.spot[data-active] .label {
+  opacity: 1;
+  fill: var(--primary);
+}
 
 /* The PrimeLex mark */
 .hqBase {
@@ -100,7 +123,9 @@
   stroke: var(--primary);
   stroke-width: 2;
 }
-.hqMark { fill: var(--logo-mark, var(--primary)); }
+.hqMark {
+  fill: var(--logo-mark, var(--primary));
+}
 .hqLabel {
   fill: var(--foreground);
   font-size: 16px;
@@ -118,37 +143,82 @@
   transform-origin: center;
 }
 
-@keyframes draw { from { stroke-dashoffset: 100; } }
-@keyframes travel { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes travel {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes ping {
-  0% { opacity: 0.55; transform: scale(1); }
-  100% { opacity: 0; transform: scale(4); }
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4);
+  }
 }
 @keyframes radar {
-  0% { opacity: 0.7; transform: scale(1); }
-  100% { opacity: 0; transform: scale(5); }
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(5);
+  }
 }
 @keyframes breathe {
-  50% { opacity: 0.65; }
+  50% {
+    opacity: 0.65;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame[data-visible] .route { animation: draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-  .comet { animation: travel 3.2s linear infinite; }
-  .ping { animation: ping 2.4s ease-out infinite; }
-  .radar { animation: radar 3.3s ease-out infinite; }
-  .glow { animation: breathe 6s ease-in-out infinite; }
+  .frame[data-visible] .route {
+    animation: draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .comet {
+    animation: travel 3.2s linear infinite;
+  }
+  .ping {
+    animation: ping 2.4s ease-out infinite;
+  }
+  .radar {
+    animation: radar 3.3s ease-out infinite;
+  }
+  .glow {
+    animation: breathe 6s ease-in-out infinite;
+  }
 
-  .frame:not([data-visible]) :is(.comet, .ping, .radar, .glow) { animation-play-state: paused; }
+  .frame:not([data-visible]) :is(.comet, .ping, .radar, .glow) {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .comet,
-  .link[data-active] .comet { opacity: 0; }
-  .pin { transition: none; }
+  .link[data-active] .comet {
+    opacity: 0;
+  }
+  .pin {
+    transition: none;
+  }
 }
 
 /* Weak devices: a still map with every line drawn. */
-:global([data-lite]) .frame :is(.route, .comet, .ping, .radar, .glow) { animation: none; }
+:global([data-lite]) .frame :is(.route, .comet, .ping, .radar, .glow) {
+  animation: none;
+}
 :global([data-lite]) .comet,
-:global([data-lite]) .link[data-active] .comet { opacity: 0; }
+:global([data-lite]) .link[data-active] .comet {
+  opacity: 0;
+}

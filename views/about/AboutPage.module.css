@@ -1,7 +1,7 @@
 /* The photo stands in an arched gateway: two outer arches, steps below,
    and the logo radiating from the centre of the arch. Symmetrical, so it needs no RTL variant. */
 .portal {
-  --gap: clamp(.55rem, 1.2vw, 1.05rem);
+  --gap: clamp(0.55rem, 1.2vw, 1.05rem);
   position: relative;
   isolation: isolate;
   width: min(27rem, 100% - 4.5 * var(--gap));
@@ -35,15 +35,21 @@
 .line + .line {
   inset: calc(var(--gap) * -2) calc(var(--gap) * -2) 0;
   border-width: 1px;
-  opacity: .45;
+  opacity: 0.45;
 }
 
-.steps::before, .steps::after {
+.steps::before,
+.steps::after {
   content: "";
   display: block;
-  height: clamp(.5rem, .9vw, .75rem);
+  height: clamp(0.5rem, 0.9vw, 0.75rem);
   margin-inline: calc(var(--gap) * -2.6);
-  background: linear-gradient(90deg, var(--secondary), color-mix(in srgb, var(--primary) 30%, var(--secondary)), var(--secondary));
+  background: linear-gradient(
+    90deg,
+    var(--secondary),
+    color-mix(in srgb, var(--primary) 30%, var(--secondary)),
+    var(--secondary)
+  );
   border-top: 1.5px solid var(--primary);
 }
 /* A box shadow, not a filter: a filter is redrawn while the logo turns behind it. */
@@ -53,7 +59,8 @@
 }
 
 /* Centred on the arch: its radius is half the width, which is 39.7% of the photo's height. */
-.portal .sun, .halo {
+.portal .sun,
+.halo {
   position: absolute;
   z-index: -2;
   width: 168%;
@@ -68,10 +75,12 @@
 .portal .sun {
   fill: color-mix(in srgb, currentColor 14%, transparent);
   stroke: currentColor;
-  stroke-width: .22;
-  opacity: .8;
+  stroke-width: 0.22;
+  opacity: 0.8;
 }
-.halo { scale: 1.2; }
+.halo {
+  scale: 1.2;
+}
 
 /* The photo grows from the steps once, then the arches open around it. Only transform and
    opacity move, so nothing is repainted, and the photo is visible from the first frame. */

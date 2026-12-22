@@ -21,7 +21,10 @@ export default function InsightsShell({ children, onConsult }: InsightsShellProp
 
   return (
     <div className="flex flex-1 flex-col">
-      <Header active={INSIGHTS_PATH} onOpenConsult={onConsult ?? (() => router.push(href(CONTACT_PATH)))} />
+      <Header
+        active={INSIGHTS_PATH}
+        onOpenConsult={onConsult ?? (() => router.push(href(CONTACT_PATH)))}
+      />
       <main className="relative isolate flex-1 px-4 pb-20 pt-12 sm:px-6 sm:pb-28 sm:pt-16">
         <div
           aria-hidden="true"

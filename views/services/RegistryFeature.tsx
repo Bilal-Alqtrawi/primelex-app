@@ -22,7 +22,10 @@ export default function RegistryFeature() {
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground">
           <BadgeCheck aria-hidden="true" className="size-5" />
         </span>
-        <h2 style={{ marginBottom: 0 }} className="mt-6 max-w-xl text-2xl font-semibold leading-snug tracking-tight text-balance sm:text-3xl">
+        <h2
+          style={{ marginBottom: 0 }}
+          className="mt-6 max-w-xl text-2xl font-semibold leading-snug tracking-tight text-balance sm:text-3xl"
+        >
           {title}
         </h2>
         <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{desc}</p>

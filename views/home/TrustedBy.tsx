@@ -1,32 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
-import { type LucideIcon } from "lucide-react";
-import { Patent, Registered, Trademark } from "@/components/icons/LegalMarks";
+import type { CSSProperties } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import type { ApiLogo } from "@/lib/api";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./TrustedBy.module.css";
-
-/*
- * Client logos come from the backend (lib/logos.ts): the team adds them in the dashboard, with
- * their order and an optional title used as the alt text. Logos of any color are shown in one
- * muted color that matches the theme. While there are none, the rows show the client groups of
- * the v2 copy as text.
- */
-/** Same order as `t.trusted.groups`. Each placeholder gets its own type style. */
-const MARKS: string[] = [
-  "text-xl font-black uppercase italic tracking-tight",
-  "text-xl font-semibold",
-  "text-2xl italic",
-  "text-sm font-bold uppercase tracking-[0.2em]",
-  "text-2xl font-light",
-  "font-mono text-lg font-bold",
-];
-
-/** IP marks set between the client groups, in this order: trademark, registered, patent. */
-const SIGNS: LucideIcon[] = [Trademark, Registered, Patent];
 
 /**
  * Circuit lines framing the logo wall, as on nash.ai: dotted traces that turn at 45°, with a
@@ -48,12 +27,7 @@ const NODES = [
 
 function Circuit() {
   return (
-    <svg
-      aria-hidden="true"
-      data-loop
-      viewBox="0 0 2000 200"
-      className={styles.circuit}
-    >
+    <svg aria-hidden="true" data-loop viewBox="0 0 2000 200" className={styles.circuit}>
       {TRACES.map(([d], index) => (
         <path key={index} d={d} className={styles.trace} />
       ))}
@@ -74,11 +48,7 @@ function Circuit() {
       ))}
       {NODES.map(([x, y], index) => (
         <g key={index} transform={`translate(${x} ${y})`}>
-          <circle
-            r="4"
-            className={styles.ring}
-            style={{ animationDelay: index * 0.6 + "s" }}
-          />
+          <circle r="4" className={styles.ring} style={{ animationDelay: index * 0.6 + "s" }} />
           <circle r="3.5" className={styles.node} />
         </g>
       ))}
@@ -86,25 +56,32 @@ function Circuit() {
   );
 }
 
-/** One moving row: four copies of the list, so moving by half of them loops without a seam. */
-function Row({ items, reverse }: { items: ReactNode[]; reverse?: boolean }) {
+/** Two identical lists, each at least a viewport wide, keep the loop seamless. */
+function Row({ logos, reverse = false }: { logos: ApiLogo[]; reverse?: boolean }) {
+  const repeats = Math.ceil(8 / logos.length);
   return (
-    <div className={styles.row}>
-      <div
-        data-loop
-        className={`${styles.track} ${reverse ? styles.reverse : ""}`}
-      >
-        {[0, 1, 2, 3].map((copy) => (
-          <ul
-            key={copy}
-            aria-hidden={copy > 0 || undefined}
-            className="flex shrink-0 items-center"
-          >
-            {items.map((item, index) => (
-              <li key={index} className={styles.item}>
-                {item}
-              </li>
-            ))}
+    <div data-no-reveal aria-hidden={reverse || undefined} className={styles.row}>
+      <div className={`${styles.track} ${reverse ? styles.reverse : ""}`}>
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy === 1 || undefined} className={styles.sequence}>
+            {Array.from({ length: repeats }, (_, repeat) =>
+              logos.map(({ uuid, title, image_url }) => (
+                <li
+                  key={`${repeat}-${uuid}`}
+                  aria-hidden={repeat > 0 || undefined}
+                  className={styles.item}
+                >
+                  <Image
+                    src={image_url}
+                    alt={title ?? ""}
+                    width={160}
+                    height={40}
+                    className={`${styles.logo} h-8 w-24 object-contain sm:h-10 sm:w-32`}
+                  />
+                  <span aria-hidden="true">{title}</span>
+                </li>
+              )),
+            )}
           </ul>
         ))}
       </div>
@@ -114,42 +91,8 @@ function Row({ items, reverse }: { items: ReactNode[]; reverse?: boolean }) {
 
 export default function TrustedBy({ logos }: { logos: ApiLogo[] }) {
   const { t } = useLang();
-
-  // Any size and proportions: a fixed height, the width follows (width and height only set the ratio hint).
-  let items: ReactNode[] = logos.length
-    ? logos.map(({ uuid, title, image_url }) => (
-        <Image
-          key={uuid}
-          src={image_url}
-          alt={title ?? ""}
-          width={240}
-          height={96}
-          className={`${styles.logo} h-8 w-auto max-w-40 object-contain sm:h-10`}
-        />
-      ))
-    : t.trusted.groups.flatMap((group, index) => {
-        const Sign = SIGNS[index % SIGNS.length];
-        return [
-          <span
-            key={group}
-            className={`max-w-[min(60vw,20rem)] text-center leading-snug rtl:font-semibold rtl:tracking-normal rtl:not-italic ${MARKS[index % MARKS.length]}`}
-          >
-            {group}
-          </span>,
-          <Sign
-            key={group + "-sign"}
-            aria-hidden="true"
-            strokeWidth={1.5}
-            className="size-9 sm:size-10"
-          />,
-        ];
-      });
-  // With only a few logos, repeat them so each row is long enough to look full.
-  while (items.length < 6) items = [...items, ...items];
-
-  // The second row starts halfway through the list, so the two rows never line up.
-  const half = Math.ceil(items.length / 2);
-  const shifted = [...items.slice(half), ...items.slice(0, half)];
+  const half = Math.ceil(logos.length / 2);
+  const shifted = [...logos.slice(half), ...logos.slice(0, half)];
 
   return (
     <section
@@ -157,7 +100,7 @@ export default function TrustedBy({ logos }: { logos: ApiLogo[] }) {
       aria-labelledby="clients-heading"
       className={`${styles.section} scroll-mt-28 border-b border-border py-12 sm:py-16`}
     >
-      <Reveal className="mx-auto mb-8 max-w-2xl px-4 text-center sm:mb-10">
+      <Reveal className="mx-auto max-w-2xl px-4 text-center">
         <p className="nash-eyebrow">{t.trusted.eyebrow}</p>
         <h2
           id="clients-heading"
@@ -167,11 +110,13 @@ export default function TrustedBy({ logos }: { logos: ApiLogo[] }) {
         </h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">{t.trusted.intro}</p>
       </Reveal>
-      <div className="relative flex flex-col gap-4 sm:gap-6">
-        <Circuit />
-        <Row items={items} />
-        <Row items={shifted} reverse />
-      </div>
+      {logos.length > 0 && (
+        <div className="relative mt-8 flex flex-col gap-4 sm:mt-10 sm:gap-6">
+          <Circuit />
+          <Row logos={logos} />
+          <Row logos={shifted} reverse />
+        </div>
+      )}
     </section>
   );
 }

@@ -41,9 +41,7 @@ export default function CustomCursor() {
         isVisible = true;
       }
       const target = e.target as HTMLElement | null;
-      const interactive = Boolean(
-        target?.closest("a, button, [role='tab'], input, select"),
-      );
+      const interactive = Boolean(target?.closest("a, button, [role='tab'], input, select"));
       if (interactive !== isHover) {
         isHover = interactive;
         ringRef.current?.classList.toggle("cursor-ring-hover", isHover);
@@ -82,8 +80,7 @@ export default function CustomCursor() {
         ringRef.current.style.opacity = isVisible ? "1" : "0";
         ringRef.current.style.transform = `translate3d(${rx - half}px, ${ry - half}px, 0) scale(${scale})`;
       }
-      rafId =
-        isVisible && (rx !== mx || ry !== my) ? requestAnimationFrame(loop) : 0;
+      rafId = isVisible && (rx !== mx || ry !== my) ? requestAnimationFrame(loop) : 0;
     }
 
     window.addEventListener("pointermove", onMove, { passive: true });

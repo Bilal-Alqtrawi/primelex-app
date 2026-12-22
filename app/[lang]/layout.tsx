@@ -29,10 +29,7 @@ export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
 
-export default async function Layout({
-  children,
-  params,
-}: LayoutProps<"/[lang]">) {
+export default async function Layout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const [areas, topics] = await Promise.all([loadAreas(lang), loadTopics(lang)]);

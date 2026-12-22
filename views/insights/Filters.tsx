@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type FormEvent } from "react";
+import { useCatalog } from "@/components/CatalogProvider";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { LoaderCircle, Search } from "lucide-react";
@@ -18,9 +19,14 @@ export default function Filters() {
 /** Also the prerendered fallback, with nothing selected. */
 export function FiltersForm({ query = "", category = "" }: { query?: string; category?: string }) {
   const { href, t } = useLang();
+  const { areas } = useCatalog();
+  const categories =
+    areas?.filter((area) => area.slug !== "real-estate-registry") ??
+    SERVICE_PAGES.map((slug) => ({ slug, short_name: t.insights.categories[slug] }));
   const { target, go } = useListNavigation();
   /** The chip just clicked, while its articles load. */
-  const selected = target === null ? category : new URLSearchParams(target.split("?")[1]).get("category") ?? "";
+  const selected =
+    target === null ? category : (new URLSearchParams(target.split("?")[1]).get("category") ?? "");
   const Icon = target === null ? Search : LoaderCircle;
   const input = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -45,8 +51,16 @@ export function FiltersForm({ query = "", category = "" }: { query?: string; cat
 
   return (
     <>
-      <form role="search" action={base} onSubmit={submit} className="relative mx-auto mt-8 max-w-xl">
-        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-5 grid place-items-center text-muted-foreground">
+      <form
+        role="search"
+        action={base}
+        onSubmit={submit}
+        className="relative mx-auto mt-8 max-w-xl"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 start-5 grid place-items-center text-muted-foreground"
+        >
           <Icon className={`size-5 ${target === null ? "" : "animate-spin text-primary"}`} />
         </span>
         <input
@@ -72,19 +86,19 @@ export function FiltersForm({ query = "", category = "" }: { query?: string; cat
       </form>
       <nav aria-label={t.insights.topics} className="mt-7">
         <ul className="flex flex-wrap justify-center gap-2">
-          {["" as const, ...SERVICE_PAGES].map(slug => (
+          {[{ slug: "", short_name: t.insights.all }, ...categories].map(({ slug, short_name }) => (
             <li key={slug}>
               <Link
                 href={listUrl(base, { q: query, category: slug })}
                 scroll={false}
-                onNavigate={event => {
+                onNavigate={(event) => {
                   event.preventDefault();
                   if (slug !== selected) go(listUrl(base, { q: query, category: slug }));
                 }}
                 aria-current={slug === selected ? "true" : undefined}
                 className="block rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition duration-200 active:scale-95 hover:border-primary/50 hover:text-foreground aria-[current]:border-foreground aria-[current]:bg-foreground aria-[current]:text-background"
               >
-                {slug ? t.insights.categories[slug] : t.insights.all}
+                {short_name}
               </Link>
             </li>
           ))}

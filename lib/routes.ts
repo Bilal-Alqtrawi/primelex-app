@@ -23,11 +23,7 @@ export const MAIN_SERVICES = [
   "litigation",
 ] as const;
 
-export const SERVICE_SLUGS = [
-  ...MAIN_SERVICES,
-  "real-estate-registry",
-  "market-entry",
-] as const;
+export const SERVICE_SLUGS = [...MAIN_SERVICES, "real-estate-registry", "market-entry"] as const;
 
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
@@ -35,7 +31,10 @@ export const isService = (value: string): value is ServiceSlug =>
   (SERVICE_SLUGS as readonly string[]).includes(value);
 
 /** Registry content stays offline until launch. */
-export const SERVICE_PAGES = [...MAIN_SERVICES, "market-entry"] as const satisfies readonly ServiceSlug[];
+export const SERVICE_PAGES = [
+  ...MAIN_SERVICES,
+  "market-entry",
+] as const satisfies readonly ServiceSlug[];
 
 export const hasPage = (value: string): value is ServiceSlug =>
   (SERVICE_PAGES as readonly string[]).includes(value);

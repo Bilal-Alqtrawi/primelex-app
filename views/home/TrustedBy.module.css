@@ -10,9 +10,22 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 45% 70% at 20% 50%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
-    radial-gradient(ellipse 45% 70% at 80% 50%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%),
-    radial-gradient(circle, color-mix(in srgb, var(--foreground) 14%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    radial-gradient(
+      ellipse 45% 70% at 20% 50%,
+      color-mix(in srgb, var(--primary) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 70% at 80% 50%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+        transparent 1.5px
+      )
+      0 0 / 22px 22px;
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
 }
 
@@ -24,14 +37,26 @@
 .track {
   display: flex;
   width: max-content;
-  animation: slide 60s linear infinite paused;
+  animation: slide 30s linear infinite;
 }
-.track[data-visible] { animation-play-state: running; }
-.reverse { animation-direction: reverse; animation-duration: 70s; }
-.row:hover .track { animation-play-state: paused; }
-.track:dir(rtl) { --end: 50%; }
+.sequence {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+}
+.reverse {
+  animation-direction: reverse;
+  animation-duration: 35s;
+}
+.track:dir(rtl) {
+  --end: 50%;
+}
 @keyframes slide {
-  to { transform: translateX(var(--end, -50%)); }
+  to {
+    transform: translateX(var(--end, -50%));
+  }
 }
 
 /* Each mark: muted at rest; on hover it lights up and a beam runs around it. */
@@ -45,14 +70,18 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  margin-inline: 1.5rem;
-  padding: .75rem 1.25rem;
-  border-radius: .75rem;
+  margin-inline: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.75rem;
   color: color-mix(in srgb, var(--foreground) 55%, transparent);
-  transition: color .3s ease, transform .25s ease;
+  transition:
+    color 0.3s ease,
+    transform 0.25s ease;
 }
 @media (min-width: 640px) {
-  .item { margin-inline: 2.5rem; }
+  .item {
+    margin-inline: 1rem;
+  }
 }
 .item::before {
   content: "";
@@ -70,43 +99,55 @@
     color-mix(in srgb, var(--primary) 45%, transparent) 92%,
     transparent 100%
   );
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity .35s ease;
+  transition: opacity 0.35s ease;
   pointer-events: none;
 }
-.item:hover { color: var(--foreground); transform: translateY(-1px); }
-.item:hover::before { opacity: 1; animation: beam 4.5s linear infinite; }
+.item:hover {
+  color: var(--foreground);
+  transform: translateY(-1px);
+}
+.item:hover::before {
+  opacity: 1;
+  animation: beam 4.5s linear infinite;
+}
 @keyframes beam {
-  to { --beam: 360deg; }
+  to {
+    --beam: 360deg;
+  }
 }
 
 /* Real logos: one flat color that matches the wordmarks. */
 .logo {
   filter: grayscale(1) brightness(0) invert(1);
-  opacity: .55;
-  transition: opacity .3s ease;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
 }
-:global(.light) .logo { filter: grayscale(1) brightness(0); }
-.item:hover .logo { opacity: 1; }
+:global(.light) .logo {
+  filter: grayscale(1) brightness(0);
+}
+.item:hover .logo {
+  opacity: 1;
+}
 
-/* Standing still (weak devices, reduced motion): the list is shown once per row and wraps,
-   so every mark stays readable, and the second row is hidden. */
-:global([data-lite]) .row { mask-image: none; }
-:global([data-lite]) .track { width: auto; justify-content: center; animation: none; }
-:global([data-lite]) .track > [aria-hidden="true"],
-:global([data-lite]) .row + .row { display: none; }
-:global([data-lite]) .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
-:global([data-lite]) .item { margin-inline: .5rem; transition: none; }
-:global([data-lite]) .item::before { animation: none; }
+/* Lite mode only disables the decorative effects, never the logo tracks. */
+:global([data-lite]) .item::before {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .row { mask-image: none; }
-  .track { width: auto; justify-content: center; animation: none; }
-  .track > [aria-hidden="true"], .row + .row { display: none; }
-  .track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
-  .item { margin-inline: .5rem; transition: none; transform: none !important; }
-  .item::before { animation: none; }
+  .track {
+    animation-duration: 120s;
+  }
+  .item:hover {
+    transform: none;
+  }
+  .item::before {
+    animation: none;
+  }
 }
 
 /* Circuit lines around the rows (Circuit in TrustedBy.tsx). The light runs only while the
@@ -124,7 +165,9 @@
   pointer-events: none;
 }
 @media (min-width: 768px) {
-  .circuit { display: block; }
+  .circuit {
+    display: block;
+  }
 }
 .trace,
 .halo,
@@ -152,7 +195,9 @@
   stroke-dashoffset: 100;
   opacity: 0;
 }
-.node { fill: var(--primary); }
+.node {
+  fill: var(--primary);
+}
 .ring {
   fill: none;
   stroke: var(--primary);
@@ -163,18 +208,43 @@
 }
 
 @keyframes run {
-  0% { stroke-dashoffset: 100; opacity: 0; }
-  8% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { stroke-dashoffset: -5; opacity: 0; }
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -5;
+    opacity: 0;
+  }
 }
 @keyframes nodePing {
-  0% { opacity: 0.8; transform: scale(1); }
-  100% { opacity: 0; transform: scale(4.5); }
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pulse :is(.halo, .spark) { animation: run var(--run) linear var(--delay) infinite; }
-  .ring { animation: nodePing 2.6s ease-out infinite; }
-  .circuit:not([data-visible]) :is(.halo, .spark, .ring) { animation-play-state: paused; }
+  .pulse :is(.halo, .spark) {
+    animation: run var(--run) linear var(--delay) infinite;
+  }
+  .ring {
+    animation: nodePing 2.6s ease-out infinite;
+  }
+  .circuit:not([data-visible]) :is(.halo, .spark, .ring) {
+    animation-play-state: paused;
+  }
 }
-:global([data-lite]) .circuit :is(.halo, .spark, .ring) { animation: none; opacity: 0; }
+:global([data-lite]) .circuit :is(.halo, .spark, .ring) {
+  animation: none;
+  opacity: 0;
+}

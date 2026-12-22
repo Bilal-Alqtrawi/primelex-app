@@ -12,16 +12,9 @@ export default function WhyPrimeLex() {
   const { t, lang } = useLang();
 
   return (
-    <section
-      id="why-primelex"
-      className="relative scroll-mt-12 py-20 sm:py-28 px-4 sm:px-6"
-    >
+    <section id="why-primelex" className="relative scroll-mt-12 py-20 sm:py-28 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          eyebrow={t.why.eyebrow}
-          title={t.why.title}
-          subtitle={t.why.subtitle}
-        />
+        <SectionHeading eyebrow={t.why.eyebrow} title={t.why.title} subtitle={t.why.subtitle} />
 
         <div className="grid gap-5 md:grid-cols-2">
           {t.why.reasons.map((reason, index) => {
@@ -36,8 +29,13 @@ export default function WhyPrimeLex() {
                     <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                       <Icon aria-hidden="true" className="size-5" />
                     </span>
-                    <span aria-hidden="true" className="text-5xl font-semibold leading-none tracking-tight text-primary/15 transition-colors duration-300 group-hover:text-primary/40">
-                      {String(index + 1).padStart(2, "0").replace(/\d/g, d => lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[+d] : d)}
+                    <span
+                      aria-hidden="true"
+                      className="text-5xl font-semibold leading-none tracking-tight text-primary/15 transition-colors duration-300 group-hover:text-primary/40"
+                    >
+                      {String(index + 1)
+                        .padStart(2, "0")
+                        .replace(/\d/g, (d) => (lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[+d] : d))}
                     </span>
                   </div>
                   <h3 className="mt-6 text-xl font-semibold leading-snug tracking-tight text-balance">

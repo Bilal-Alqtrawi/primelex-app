@@ -26,11 +26,7 @@
       "Prepare and follow up on the filings",
       "Support your ongoing compliance"
     ],
-    "people": [
-      "Foreign companies",
-      "Founders and startups",
-      "Regional and global groups"
-    ],
+    "people": ["Foreign companies", "Founders and startups", "Regional and global groups"],
     "questions": [
       "Where do I start with a MISA application?",
       "Should I open a company or a branch?",
@@ -184,11 +180,7 @@
       "نجهز الطلبات ونتابعها",
       "ندعم امتثالك المستمر"
     ],
-    "people": [
-      "الشركات الأجنبية",
-      "المؤسسون والشركات الناشئة",
-      "المجموعات الإقليمية والعالمية"
-    ],
+    "people": ["الشركات الأجنبية", "المؤسسون والشركات الناشئة", "المجموعات الإقليمية والعالمية"],
     "questions": [
       "من وين أبدأ بطلب MISA؟",
       "أفتح شركة أو فرع؟",

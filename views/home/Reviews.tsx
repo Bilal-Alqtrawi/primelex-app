@@ -1,19 +1,25 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type RefObject } from "react";
-import { CheckCircle2, ChevronDown, LoaderCircle, MessageSquareHeart, PenLine, Send, Star, X } from "lucide-react";
-import { useCatalog } from "@/components/CatalogProvider";
+import { useRef, useState, type RefObject } from "react";
+import {
+  CheckCircle2,
+  LoaderCircle,
+  MessageSquareHeart,
+  PenLine,
+  Send,
+  Star,
+  X,
+} from "lucide-react";
+import { useForm, useWatch } from "react-hook-form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { FieldError, FieldLegend, FieldSet } from "@/components/ui/field";
+import { BotTrap, FormField, openDraft, showErrors, TopicField, useFormRules } from "./FormFields";
 import { useLang } from "@/components/LanguageProvider";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import type { ApiReview } from "@/lib/api";
-import { sendReview, TOPICS } from "@/lib/consultation";
-import { email } from "@/views/home/Contact";
-
-const input =
-  "w-full rounded-xl border border-border bg-background py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary";
-const field = `${input} mt-2 px-4`;
-const labelClass = "block text-sm font-medium";
+import type { ApiReview, ReviewForm } from "@/lib/api";
+import { sendReview } from "@/lib/consultation";
 
 /**
  * Client reviews: the ones the team approved in the dashboard (lib/reviews.ts), and a button that
@@ -44,15 +50,23 @@ export default function Reviews({ reviews: list }: { reviews: ApiReview[] }) {
             {list.map((review, index) => (
               <li key={review.uuid}>
                 <Reveal delay={(index % 3) * 80} className="h-full">
-                  <figure data-spotlight className="nash-surface-hover relative flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/50 sm:p-7">
+                  <figure
+                    data-spotlight
+                    className="nash-surface-hover relative flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-6 transition-colors duration-300 hover:border-primary/50 sm:p-7"
+                  >
                     <div className="flex items-center justify-between gap-3">
                       {review.service ? (
                         <span className="inline-flex min-w-0 items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary">
                           <span className="sr-only">{reviews.about}: </span>
                           <span className="truncate">{review.service}</span>
                         </span>
-                      ) : <span />}
-                      <Stars rating={review.rating} label={reviews.stars.replace("{n}", String(review.rating))} />
+                      ) : (
+                        <span />
+                      )}
+                      <Stars
+                        rating={review.rating}
+                        label={reviews.stars.replace("{n}", String(review.rating))}
+                      />
                     </div>
 
                     <blockquote className="mt-5 mb-6 leading-relaxed text-pretty" dir="auto">
@@ -68,7 +82,9 @@ export default function Reviews({ reviews: list }: { reviews: ApiReview[] }) {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold">{review.name}</span>
-                        {review.role && <span className="block text-xs text-muted-foreground">{review.role}</span>}
+                        {review.role && (
+                          <span className="block text-xs text-muted-foreground">{review.role}</span>
+                        )}
                       </span>
                     </figcaption>
                   </figure>
@@ -110,100 +126,80 @@ function Stars({ rating = 5, label }: { rating?: number; label: string }) {
   return (
     <div role="img" aria-label={label} className="flex shrink-0 items-center gap-0.5 text-primary">
       {Array.from({ length: 5 }, (_, index) => (
-        <Star key={index} aria-hidden="true" className={`size-4 ${index < rating ? "fill-current" : "opacity-30"}`} />
+        <Star
+          key={index}
+          aria-hidden="true"
+          className={`size-4 ${index < rating ? "fill-current" : "opacity-30"}`}
+        />
       ))}
     </div>
   );
 }
 
-/** The backend's field names, and the form's. */
-const FIELDS: Record<string, string> = { topic: "service", rating: "rating", name: "name", role: "role", body: "review" };
+type Values = Omit<Required<ReviewForm>, "rating"> & { rating: string };
 
-type Status = { state: "idle" | "sending" } | { state: "sent"; message: string } | { state: "error"; message: string; fields: Record<string, string> };
-
-/**
- * The review form, in a modal so the section stays light. It sends the review to the backend
- * (sendReview), where it waits for the team's approval; when the backend cannot be reached it
- * opens an email draft instead.
- */
 function ReviewDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
   const { t, lang } = useLang();
-  const { topics } = useCatalog();
   const reviews = t.reviews;
   const f = reviews.form;
-  /** The dashboard's choices; the v2 copy with its known slugs if the backend was unreachable. */
-  const choices = topics.length ? topics : t.contact.services.map((name, i) => ({ slug: TOPICS[i] ?? "other-matter", name }));
-
-  const [rating, setRating] = useState(0);
+  const v = t.validation;
+  const rules = useFormRules();
+  const {
+    register,
+    control,
+    handleSubmit,
+    reset,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<Values>({
+    mode: "onTouched",
+    defaultValues: { topic: "", rating: "", name: "", role: "", body: "", website: "" },
+  });
   const [hover, setHover] = useState(0);
-  const [status, setStatus] = useState<Status>({ state: "idle" });
-  const shown = hover || rating;
+  const [sent, setSent] = useState("");
+  const rating = useWatch({ control, name: "rating" });
+  const shown = hover || Number(rating);
 
   function close() {
     dialog.current?.close();
   }
 
-  function reset() {
-    setRating(0);
+  function clear() {
+    reset();
     setHover(0);
-    setStatus({ state: "idle" });
+    setSent("");
   }
 
-  function emailDraft(fields: FormData) {
-    const value = (key: string) => String(fields.get(key) ?? "").trim();
-    const chosen = choices.find(choice => choice.slug === value("service"))?.name ?? "";
-    const body = [
-      reviews.about + ": " + chosen,
-      f.rating + ": " + "★".repeat(rating) + "☆".repeat(5 - rating) + ` (${rating}/5)`,
-      f.name + ": " + value("name"),
-      value("role") ? f.role + ": " + value("role") : null,
-      "",
-      value("review"),
-    ].filter((line) => line !== null).join("\r\n");
-    const subject = encodeURIComponent(`${f.subject} — ${chosen} — ${rating}/5`);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-  }
-
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (status.state === "sending") return;
-    const fields = new FormData(event.currentTarget);
-    const value = (key: string) => String(fields.get(key) ?? "").trim();
-    setStatus({ state: "sending" });
-    const result = await sendReview({
-      topic: value("service"),
-      rating,
-      name: value("name"),
-      role: value("role"),
-      body: value("review"),
-      website: value("website"),
-    }, lang);
+  async function send(fields: Values) {
+    const rating = Number(fields.rating);
+    const result = await sendReview({ ...fields, rating }, lang);
+    if (!dialog.current?.open) return;
     if (result.ok) {
-      setStatus({ state: "sent", message: result.message || f.thanksText });
-    } else if (result.reason === "invalid") {
-      const errors = Object.fromEntries(Object.entries(result.fields).map(([key, text]) => [FIELDS[key] ?? key, text]));
-      setStatus({ state: "error", message: result.message, fields: errors });
-    } else if (result.reason === "busy") {
-      setStatus({ state: "error", message: t.contact.later, fields: {} });
+      setSent(result.message || f.thanksText);
+    } else if (result.reason === "offline") {
+      const chosen = rules.choices.find((choice) => choice.slug === fields.topic)?.name;
+      setError("root.server", { message: v.offline });
+      openDraft(`${f.subject} — ${chosen} — ${rating}/5`, [
+        reviews.about + ": " + chosen,
+        f.rating + ": " + "★".repeat(rating) + "☆".repeat(5 - rating) + ` (${rating}/5)`,
+        f.name + ": " + fields.name,
+        fields.role && f.role + ": " + fields.role,
+        fields.body,
+      ]);
     } else {
-      // The backend is not reachable from here: open the email draft instead.
-      emailDraft(fields);
-      setStatus({ state: "sent", message: f.thanksText });
+      showErrors<Values>(result, setError, ["topic", "rating", "name", "role", "body"], {
+        later: t.contact.later,
+        retryAfter: v.retryAfter,
+        invalid: v.invalid,
+      });
     }
   }
-
-  const fieldError = (name: string) => {
-    const text = status.state === "error" ? status.fields[name] : undefined;
-    return text ? <span id={`review-${name}-error`} className="mt-1.5 block text-xs font-medium text-primary">{text}</span> : null;
-  };
-  const invalid = (name: string) =>
-    status.state === "error" && status.fields[name] ? { "aria-invalid": true, "aria-describedby": `review-${name}-error` } : {};
 
   return (
     <dialog
       ref={dialog}
       aria-labelledby="review-form-title"
-      onClose={reset}
+      onClose={clear}
       // A click on the dimmed backdrop lands on the dialog itself, not on its content.
       onClick={(event) => event.target === event.currentTarget && close()}
       className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-[1.75rem] border border-border bg-card p-0 text-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
@@ -211,8 +207,10 @@ function ReviewDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | null> 
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 id="review-form-title" className="text-2xl font-semibold">{f.title}</h3>
-            {status.state !== "sent" && <p className="mt-1.5 text-sm text-muted-foreground">{f.text}</p>}
+            <h3 id="review-form-title" className="text-2xl font-semibold">
+              {f.title}
+            </h3>
+            {!sent && <p className="mt-1.5 text-sm text-muted-foreground">{f.text}</p>}
           </div>
           <button
             type="button"
@@ -224,38 +222,38 @@ function ReviewDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | null> 
           </button>
         </div>
 
-        {status.state === "sent" ? (
+        {sent ? (
           <div role="status" className="flex flex-col items-center py-8 text-center">
             <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
               <CheckCircle2 aria-hidden="true" className="size-8" />
             </span>
             <p className="mt-5 text-xl font-semibold">{f.thanks}</p>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{status.message}</p>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{sent}</p>
             <button
               type="button"
-              onClick={reset}
+              onClick={clear}
               className="mt-7 rounded-full border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
             >
               {f.again}
             </button>
           </div>
         ) : (
-          <form onSubmit={send} className="relative mt-6 flex flex-col gap-5" aria-busy={status.state === "sending"}>
-            <label className={labelClass}>
-              {f.service}
-              <span className="relative mt-2 block">
-                <select name="service" required defaultValue="" {...invalid("service")} className={`${input} cursor-pointer appearance-none ps-4 pe-10`}>
-                  <option value="" disabled>{t.contact.choose}</option>
-                  {choices.map(choice => <option key={choice.slug} value={choice.slug}>{choice.name}</option>)}
-                </select>
-                <ChevronDown aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-3.5 my-auto size-4 text-muted-foreground" />
-              </span>
-              {fieldError("service")}
-            </label>
+          <form
+            noValidate
+            onSubmit={(event) => handleSubmit(send)(event)}
+            className="relative mt-6 flex flex-col gap-5"
+            aria-busy={isSubmitting}
+          >
+            <TopicField
+              label={f.service}
+              choices={rules.choices}
+              registration={register("topic", rules.topic)}
+              error={errors.topic}
+            />
 
-            <fieldset>
-              <legend className="text-sm font-medium">{f.rating}</legend>
-              <div className="mt-2 flex items-center gap-1" onMouseLeave={() => setHover(0)}>
+            <FieldSet data-invalid={!!errors.rating}>
+              <FieldLegend variant="label">{f.rating}</FieldLegend>
+              <div className="flex items-center gap-1" onMouseLeave={() => setHover(0)}>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <label
                     key={n}
@@ -264,11 +262,13 @@ function ReviewDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | null> 
                   >
                     <input
                       type="radio"
-                      name="rating"
+                      {...register("rating", {
+                        required: v.rating,
+                        pattern: { value: /^[1-5]$/, message: v.rating },
+                      })}
+                      aria-describedby={errors.rating ? "review-rating-error" : undefined}
                       value={n}
                       required
-                      checked={rating === n}
-                      onChange={() => setRating(n)}
                       className="sr-only"
                     />
                     <span className="sr-only">{reviews.stars.replace("{n}", String(n))}</span>
@@ -281,58 +281,72 @@ function ReviewDialog({ dialog }: { dialog: RefObject<HTMLDialogElement | null> 
                   </label>
                 ))}
               </div>
-              {fieldError("rating")}
-            </fieldset>
+              <FieldError id="review-rating-error">{errors.rating?.message}</FieldError>
+            </FieldSet>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className={labelClass}>
-                {f.name}
-                <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={120} className={field} {...invalid("name")} />
-                {fieldError("name")}
-              </label>
-              <label className={labelClass}>
-                {f.role} <span className="font-normal text-muted-foreground">({f.optional})</span>
-                <input name="role" autoComplete="organization-title" maxLength={160} className={field} {...invalid("role")} />
-                {fieldError("role")}
-              </label>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <FormField label={f.name} error={errors.name}>
+                {(props) => (
+                  <Input
+                    {...props}
+                    {...register("name", rules.name)}
+                    autoComplete="name"
+                    required
+                    maxLength={120}
+                  />
+                )}
+              </FormField>
+              <FormField label={f.role} optional={f.optional} error={errors.role}>
+                {(props) => (
+                  <Input
+                    {...props}
+                    {...register("role", rules.text(160))}
+                    autoComplete="organization-title"
+                    maxLength={160}
+                  />
+                )}
+              </FormField>
             </div>
-
-            <label className={labelClass}>
-              {f.review}
-              <textarea
-                name="review"
-                rows={4}
-                required
-                minLength={10}
-                maxLength={2000}
-                dir="auto"
-                placeholder={f.placeholder}
-                className={`${field} resize-none`}
-                {...invalid("review")}
-              />
-              {fieldError("review")}
-            </label>
-
-            {/* The backend's bot trap: people never see or reach it, so it stays empty. */}
-            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute inset-s-[-9999px] size-px opacity-0" />
-
-            {status.state === "error" && (
-              <p role="alert" className="rounded-2xl border border-primary/30 bg-primary/8 p-4 text-sm font-medium text-primary">{status.message}</p>
-            )}
-
+            <FormField label={f.review} error={errors.body}>
+              {(props) => (
+                <Textarea
+                  {...props}
+                  required
+                  rows={4}
+                  maxLength={2000}
+                  dir="auto"
+                  placeholder={f.placeholder}
+                  {...register("body", {
+                    ...rules.text(2000),
+                    required: v.required,
+                    minLength: { value: 10, message: v.review },
+                  })}
+                />
+              )}
+            </FormField>
+            <BotTrap registration={register("website")} />
+            <FieldError>{errors.root?.server?.message}</FieldError>
             <div>
               <button
                 type="submit"
-                disabled={status.state === "sending"}
+                disabled={isSubmitting || !rules.choices.length}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform active:scale-95 disabled:opacity-70"
               >
-                {status.state === "sending" ? (
-                  <><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />{t.contact.sending}</>
+                {isSubmitting ? (
+                  <>
+                    <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+                    {t.contact.sending}
+                  </>
                 ) : (
-                  <>{f.submit}<Send aria-hidden="true" className="size-4 rtl:-scale-x-100" /></>
+                  <>
+                    {f.submit}
+                    <Send aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+                  </>
                 )}
               </button>
-              <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">{f.note}</p>
+              <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+                {f.note}
+              </p>
             </div>
           </form>
         )}

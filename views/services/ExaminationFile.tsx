@@ -19,12 +19,17 @@ export default function ExaminationFile() {
   const { file, stages, refusal, appeal, inside } = t.services.featured;
   const tag = (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[0.7rem] font-semibold text-primary-foreground">
-      <ScanSearch aria-hidden="true" className="size-3.5" />{inside}
+      <ScanSearch aria-hidden="true" className="size-3.5" />
+      {inside}
     </span>
   );
 
   return (
-    <figure data-loop data-no-reveal className={`${styles.file} relative overflow-hidden rounded-3xl border border-primary/40 bg-card p-6 sm:p-8`}>
+    <figure
+      data-loop
+      data-no-reveal
+      className={`${styles.file} relative overflow-hidden rounded-3xl border border-primary/40 bg-card p-6 sm:p-8`}
+    >
       <figcaption className="flex items-center justify-between gap-3 border-b border-border pb-4">
         <span className="inline-flex items-center gap-3 font-semibold">
           <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -32,7 +37,9 @@ export default function ExaminationFile() {
           </span>
           {file}
         </span>
-        <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">SAIP · KSA</span>
+        <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">
+          SAIP · KSA
+        </span>
       </figcaption>
 
       <div className="relative mt-6">
@@ -53,9 +60,14 @@ export default function ExaminationFile() {
               </div>
               {i === EXAMINATION && (
                 <div className="ms-[3.1rem] mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-dashed border-primary/40 bg-primary/5 px-4 py-3 text-sm">
-                  <CornerDownRight aria-hidden="true" className="size-4 shrink-0 text-primary rtl:-scale-x-100" />
+                  <CornerDownRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-primary rtl:-scale-x-100"
+                  />
                   <span className="text-muted-foreground">{refusal}</span>
-                  <span aria-hidden="true" className="inline-block text-primary rtl:-scale-x-100">→</span>
+                  <span aria-hidden="true" className="inline-block text-primary rtl:-scale-x-100">
+                    →
+                  </span>
                   <span className="font-semibold">{appeal}</span>
                   {tag}
                 </div>

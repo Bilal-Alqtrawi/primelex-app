@@ -48,7 +48,9 @@ export default function NavigationProgress() {
   return (
     <div ref={root} data-state="idle" className={styles.progress}>
       <div aria-hidden="true" className={styles.bar} />
-      <div aria-hidden="true" className={styles.mark}><Logo className="size-7" /></div>
+      <div aria-hidden="true" className={styles.mark}>
+        <Logo className="size-7" />
+      </div>
       <span ref={status} role="status" className="sr-only" />
     </div>
   );

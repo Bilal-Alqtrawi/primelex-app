@@ -33,11 +33,7 @@
       }
     ],
     "audience": "Sectors",
-    "people": [
-      "Energy",
-      "Telecommunications",
-      "Infrastructure"
-    ],
+    "people": ["Energy", "Telecommunications", "Infrastructure"],
     "booking": "Planning a project? We review its structure with you early."
   },
   "ar": {
@@ -74,11 +70,7 @@
       }
     ],
     "audience": "القطاعات",
-    "people": [
-      "الطاقة",
-      "الاتصالات",
-      "البنية التحتية"
-    ],
+    "people": ["الطاقة", "الاتصالات", "البنية التحتية"],
     "booking": "لديك مشروع في مرحلة التخطيط؟ نراجع هيكلته معك مبكرًا."
   }
 }

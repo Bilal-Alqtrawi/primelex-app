@@ -125,8 +125,13 @@ function Founder() {
           <p className="mt-4 text-muted-foreground">{founder.languages}</p>
         </div>
         <div className="space-y-5 text-lg leading-relaxed">
-          {founder.paragraphs.map(text => <p key={text}>{text}</p>)}
-          <Link className="inline-block font-semibold text-primary hover:underline" href={href(CONTACT_PATH)}>
+          {founder.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <Link
+            className="inline-block font-semibold text-primary hover:underline"
+            href={href(CONTACT_PATH)}
+          >
             {founder.cta}
           </Link>
         </div>
@@ -215,11 +220,20 @@ function Licences() {
             return (
               <li key={authority}>
                 <Reveal delay={index * 60} className="h-full">
-                  <div data-spotlight className="relative flex h-full items-start gap-5 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-primary/50 md:flex-col sm:p-8">
-                    <Icon aria-hidden="true" strokeWidth={1.4} className="size-9 shrink-0 text-primary sm:size-10" />
+                  <div
+                    data-spotlight
+                    className="relative flex h-full items-start gap-5 rounded-3xl border border-border bg-background p-6 transition-colors duration-300 hover:border-primary/50 md:flex-col sm:p-8"
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      strokeWidth={1.4}
+                      className="size-9 shrink-0 text-primary sm:size-10"
+                    />
                     <div>
                       <h3 className="text-lg font-semibold leading-snug">{credential}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{authority}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {authority}
+                      </p>
                     </div>
                   </div>
                 </Reveal>

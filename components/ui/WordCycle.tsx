@@ -27,13 +27,14 @@ export default function WordCycle({ phrases, byWord = false, intervalMs = 3400 }
 
   useEffect(() => {
     const node = root.current;
-    if (!node || phrases.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!node || phrases.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     let visible = false;
     const observer = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
     observer.observe(node);
     const timer = setInterval(() => {
       if (!visible || document.hidden || document.documentElement.hasAttribute("data-lite")) return;
-      setIndex(current => (current + 1) % phrases.length);
+      setIndex((current) => (current + 1) % phrases.length);
     }, intervalMs);
     return () => {
       clearInterval(timer);
@@ -42,7 +43,11 @@ export default function WordCycle({ phrases, byWord = false, intervalMs = 3400 }
   }, [phrases.length, intervalMs]);
 
   return (
-    <span ref={root} className={phrases.length < 2 ? `${styles.cycle} ${styles.wave}` : styles.cycle} data-loop={phrases.length < 2 || undefined}>
+    <span
+      ref={root}
+      className={phrases.length < 2 ? `${styles.cycle} ${styles.wave}` : styles.cycle}
+      data-loop={phrases.length < 2 || undefined}
+    >
       {phrases.map((phrase, p) => {
         let unit = 0;
         return (
@@ -56,11 +61,17 @@ export default function WordCycle({ phrases, byWord = false, intervalMs = 3400 }
               <span key={w}>
                 {w > 0 && " "}
                 {byWord ? (
-                  <span className={styles.unit} style={{ "--i": unit++ } as CSSProperties}>{word}</span>
+                  <span className={styles.unit} style={{ "--i": unit++ } as CSSProperties}>
+                    {word}
+                  </span>
                 ) : (
                   <span className={styles.word}>
                     {[...word].map((letter, l) => (
-                      <span key={l} className={styles.unit} style={{ "--i": unit++ } as CSSProperties}>
+                      <span
+                        key={l}
+                        className={styles.unit}
+                        style={{ "--i": unit++ } as CSSProperties}
+                      >
                         {letter}
                       </span>
                     ))}

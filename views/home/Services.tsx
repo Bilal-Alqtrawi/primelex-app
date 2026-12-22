@@ -30,7 +30,10 @@ export default function Services() {
         </Reveal>
 
         <div className="mt-8 text-center">
-          <Link className="group inline-flex items-center gap-2 font-semibold text-primary hover:underline" href={href("/services")}>
+          <Link
+            className="group inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+            href={href("/services")}
+          >
             {t.services.all}
             <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
           </Link>

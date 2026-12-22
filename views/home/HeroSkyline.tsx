@@ -4,9 +4,25 @@ import styles from "./HeroSkyline.module.css";
 
 /** Low-rise blocks between the landmarks: [x, width, height], on the 1200 × 260 canvas. */
 const BLOCKS: [number, number, number][] = [
-  [0, 46, 38], [44, 30, 62], [78, 52, 44], [134, 34, 78], [172, 40, 52], [430, 44, 70], [478, 30, 46],
-  [512, 40, 88], [650, 44, 96], [698, 34, 58], [736, 50, 74], [790, 28, 48], [890, 46, 66], [940, 34, 104],
-  [978, 54, 58], [1036, 30, 84], [1070, 48, 50], [1122, 36, 72], [1160, 40, 42],
+  [0, 46, 38],
+  [44, 30, 62],
+  [78, 52, 44],
+  [134, 34, 78],
+  [172, 40, 52],
+  [430, 44, 70],
+  [478, 30, 46],
+  [512, 40, 88],
+  [650, 44, 96],
+  [698, 34, 58],
+  [736, 50, 74],
+  [790, 28, 48],
+  [890, 46, 66],
+  [940, 34, 104],
+  [978, 54, 58],
+  [1036, 30, 84],
+  [1070, 48, 50],
+  [1122, 36, 72],
+  [1160, 40, 42],
 ];
 
 /** Kingdom Centre: the tapering tower with the parabolic opening and its sky bridge. */
@@ -48,7 +64,9 @@ export default function HeroSkyline() {
             <path d={FAISALIAH} />
             <circle cx="850" cy="86" r="9" />
             <path d={KAFD} />
-            {BLOCKS.map(([x, w, h]) => <rect key={x} x={x} y={260 - h} width={w} height={h} />)}
+            {BLOCKS.map(([x, w, h]) => (
+              <rect key={x} x={x} y={260 - h} width={w} height={h} />
+            ))}
           </g>
         </defs>
         <use href={`#${towers}`} fill={`url(#${id}-fade)`} />

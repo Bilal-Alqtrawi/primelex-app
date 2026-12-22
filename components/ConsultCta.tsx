@@ -23,7 +23,10 @@ export default function ConsultCta({ home = false }: { home?: boolean }) {
           <h2 className="mx-auto mt-5 max-w-3xl text-3xl font-semibold leading-tight text-balance rtl:leading-snug sm:text-4xl lg:text-5xl">
             {home ? t.about.cta : t.footer.ctaTitle}
           </h2>
-          <Link href={href(CONTACT_PATH)} className="nash-orbit-btn mt-9 inline-flex active:scale-95">
+          <Link
+            href={href(CONTACT_PATH)}
+            className="nash-orbit-btn mt-9 inline-flex active:scale-95"
+          >
             <span className="nash-orbit-btn-inner px-8 py-3.5 text-sm font-semibold sm:text-base">
               {t.footer.ctaBtn}
             </span>

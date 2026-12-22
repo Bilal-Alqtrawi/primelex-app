@@ -3,7 +3,15 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, Banknote, CalendarClock, Clock, Coins, Copyright, Languages, Layers, Star,
+  ArrowRight,
+  Banknote,
+  CalendarClock,
+  Clock,
+  Coins,
+  Copyright,
+  Languages,
+  Layers,
+  Star,
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
@@ -37,8 +45,11 @@ const SIGNS: { Icon: LucideIcon; x: number; y: number; d: number; t: number; lab
   { Icon: Star, x: 92, y: 13, d: 14, t: 11, label: 4 },
 ];
 const STARS = [
-  { x: 14, y: 4, d: 3.6, t: 0 }, { x: 31, y: 12, d: 4.4, t: 1.2 }, { x: 51, y: 30, d: 3.2, t: 2 },
-  { x: 69, y: 11, d: 5, t: 0.6 }, { x: 97, y: 58, d: 4, t: 1.8 },
+  { x: 14, y: 4, d: 3.6, t: 0 },
+  { x: 31, y: 12, d: 4.4, t: 1.2 },
+  { x: 51, y: 30, d: 3.2, t: 2 },
+  { x: 69, y: 11, d: 5, t: 0.6 },
+  { x: 97, y: 58, d: 4, t: 1.8 },
 ];
 
 export default function Hero({ onOpenConsult }: HeroSectionProps) {
@@ -49,31 +60,50 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
       id="hero"
       className="relative bg-nash-hero pt-14 sm:pt-24 px-4 sm:px-6 overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] rounded-full ambient-light" />
         {/* Behind the text column, turning without a pause. */}
-        <Logo className={`${styles.mark} absolute top-10 start-[-6rem] lg:start-[8%] size-[34rem] opacity-[0.045] text-primary`} />
+        <Logo
+          className={`${styles.mark} absolute top-10 start-[-6rem] lg:start-[8%] size-[34rem] opacity-[0.045] text-primary`}
+        />
       </div>
 
-      <div data-loop aria-hidden="true" className={`${styles.signs} pointer-events-none absolute inset-x-0 top-0 h-[44rem] hidden md:block`}>
+      <div
+        data-loop
+        aria-hidden="true"
+        className={`${styles.signs} pointer-events-none absolute inset-x-0 top-0 h-[44rem] hidden md:block`}
+      >
         <div className="relative mx-auto h-full max-w-7xl">
           {SIGNS.map(({ Icon, x, y, d, t: delay, label }) => (
             <span
               key={`${x}-${y}`}
-              style={{ insetInlineStart: `${x}%`, top: `${y}%`, "--d": `${d}s`, "--t": `${delay}s` } as CSSProperties}
+              style={
+                {
+                  insetInlineStart: `${x}%`,
+                  top: `${y}%`,
+                  "--d": `${d}s`,
+                  "--t": `${delay}s`,
+                } as CSSProperties
+              }
               className={`${styles.sign} ${label === undefined ? styles.far : ""}`}
             >
               <Icon className="size-5" strokeWidth={1.6} />
-              {label !== undefined && <span className="hidden xl:inline">{t.hero.signs[label]}</span>}
+              {label !== undefined && (
+                <span className="hidden xl:inline">{t.hero.signs[label]}</span>
+              )}
             </span>
           ))}
           {STARS.map(({ x, y, d, t: delay }) => (
             <span
               key={`${x}-${y}`}
-              style={{ insetInlineStart: `${x}%`, top: `${y}%`, "--d": `${d}s`, "--t": `${delay}s` } as CSSProperties}
+              style={
+                {
+                  insetInlineStart: `${x}%`,
+                  top: `${y}%`,
+                  "--d": `${d}s`,
+                  "--t": `${delay}s`,
+                } as CSSProperties
+              }
               className={styles.star}
             >
               <Logo className="size-full" />
@@ -132,14 +162,20 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
                 <ResponseDial />
                 <div className="text-start">
                   <p className="text-sm font-semibold leading-snug">{t.hero.trust}</p>
-                  <p className="mt-0.5 text-xs font-medium uppercase tracking-wider text-primary">{t.hero.hours}</p>
+                  <p className="mt-0.5 text-xs font-medium uppercase tracking-wider text-primary">
+                    {t.hero.hours}
+                  </p>
                 </div>
               </div>
             </Reveal>
           </div>
 
           <Reveal delay={160}>
-            <ConsultForm id="hero-request" compact className="mx-auto w-full max-w-xl lg:max-w-none" />
+            <ConsultForm
+              id="hero-request"
+              compact
+              className="mx-auto w-full max-w-xl lg:max-w-none"
+            />
           </Reveal>
         </div>
 
@@ -148,14 +184,21 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
             const Icon = METRIC_ICONS[idx];
             return (
               <Reveal key={item.label} delay={280 + idx * 70}>
-                <div data-spotlight className="nash-card nash-surface-hover relative flex h-full items-start gap-4 rounded-2xl p-5">
+                <div
+                  data-spotlight
+                  className="nash-card nash-surface-hover relative flex h-full items-start gap-4 rounded-2xl p-5"
+                >
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                     <Icon aria-hidden="true" className="size-5" strokeWidth={1.7} />
                   </span>
                   <div className="flex min-w-0 flex-col-reverse">
-                    <dt className="mt-1 text-sm leading-snug text-muted-foreground">{item.label}</dt>
+                    <dt className="mt-1 text-sm leading-snug text-muted-foreground">
+                      {item.label}
+                    </dt>
                     <dd className="text-xl sm:text-2xl font-semibold tracking-tight text-primary">
-                      <bdi dir={idx === 2 ? "auto" : "ltr"} data-count={idx < 2 ? "" : undefined}>{item.value}</bdi>
+                      <bdi dir={idx === 2 ? "auto" : "ltr"} data-count={idx < 2 ? "" : undefined}>
+                        {item.value}
+                      </bdi>
                     </dd>
                   </div>
                 </div>
@@ -168,7 +211,10 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
       {/* No divider below: the towers and the dot grid dissolve into the next section. */}
       <div className="relative -mx-4 sm:-mx-6 mt-4">
         <HeroSkyline />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-linear-to-b from-transparent via-background/70 to-background" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-linear-to-b from-transparent via-background/70 to-background"
+        />
       </div>
     </section>
   );
@@ -181,11 +227,30 @@ function ResponseDial() {
       <circle cx="24" cy="24" r="21" fill="var(--card)" stroke="currentColor" strokeOpacity=".35" />
       {/* 12 to 2 o'clock: 60 degrees of the dial. */}
       <path d="M24 24V6A18 18 0 0 1 39.6 15Z" fill="currentColor" fillOpacity=".18" />
-      {[0, 90, 180, 270].map(angle => (
-        <path key={angle} d="M24 5.5V8.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" transform={`rotate(${angle} 24 24)`} />
+      {[0, 90, 180, 270].map((angle) => (
+        <path
+          key={angle}
+          d="M24 5.5V8.5"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          transform={`rotate(${angle} 24 24)`}
+        />
       ))}
-      <path d="M24 24L31 18" stroke="currentColor" strokeOpacity=".5" strokeWidth="1.6" strokeLinecap="round" />
-      <path className={styles.hand} d="M24 24V9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path
+        d="M24 24L31 18"
+        stroke="currentColor"
+        strokeOpacity=".5"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        className={styles.hand}
+        d="M24 24V9"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
       <circle cx="24" cy="24" r="2.2" fill="currentColor" />
     </svg>
   );

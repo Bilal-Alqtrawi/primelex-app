@@ -51,11 +51,12 @@ export function useListNavigation() {
 
 /** Resolves when the scroll ends. Swapping a long list for a short one before that would make the page jump. */
 function scrollToList() {
-  return new Promise<void>(resolve => {
+  return new Promise<void>((resolve) => {
     const list = document.getElementById(LIST_ID);
     if (!list) return resolve();
     // Already there: no scroll would start, so no scrollend would come.
-    const distance = list.getBoundingClientRect().top - parseFloat(getComputedStyle(list).scrollMarginTop);
+    const distance =
+      list.getBoundingClientRect().top - parseFloat(getComputedStyle(list).scrollMarginTop);
     if (Math.abs(distance) < 2) return resolve();
     const done = () => {
       clearTimeout(timer);

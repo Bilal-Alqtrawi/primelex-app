@@ -1,14 +1,10 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useSyncExternalStore,
-  type CSSProperties,
-} from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import { Banknote, House, MessageSquareText, X, type LucideIcon } from "lucide-react";
 import { Patent, Registered, Trademark } from "@/components/icons/LegalMarks";
+import { useCatalog } from "@/components/CatalogProvider";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 
@@ -83,13 +79,7 @@ function SkylineTile() {
     <svg viewBox="0 0 600 40" className={styles.tile} aria-hidden="true">
       {BUILDINGS.map(([x, width, height], building) => (
         <g key={x}>
-          <rect
-            x={x}
-            y={40 - height}
-            width={width}
-            height={height}
-            className={styles.building}
-          />
+          <rect x={x} y={40 - height} width={width} height={height} className={styles.building} />
           {/* A few windows on the taller blocks; some of them blink. */}
           {height > 15 &&
             Array.from({ length: Math.floor((height - 6) / 6) }, (_, row) =>
@@ -135,6 +125,7 @@ function SkylineTile() {
  * It sits in the page flow, so the sticky header starts below it, and it folds away when closed.
  */
 export default function AnnouncementBar() {
+  const { areas } = useCatalog();
   const { href, t, lang } = useLang();
   const b = t.banner;
   // Hidden on the server and on first paint, then it unfolds unless the visitor closed it before.
@@ -159,6 +150,7 @@ export default function AnnouncementBar() {
     window.dispatchEvent(new Event(EVENT));
   }
 
+  if (areas && !areas.some((area) => area.slug === "intellectual-property")) return null;
   return (
     <div
       inert={!open}
@@ -167,12 +159,7 @@ export default function AnnouncementBar() {
       }`}
     >
       <div className="min-h-0 overflow-hidden">
-        <div
-          ref={bar}
-          role="region"
-          aria-label={b.label}
-          className={styles.bar}
-        >
+        <div ref={bar} role="region" aria-label={b.label} className={styles.bar}>
           <div aria-hidden="true" className={styles.dots} />
           <div aria-hidden="true" className={styles.sweep} />
           <div aria-hidden="true" className={styles.skyline}>
@@ -221,15 +208,27 @@ export default function AnnouncementBar() {
                   </span>
                 )}
               </span>
-              <ul aria-label={b.signsLabel} className="hidden shrink-0 items-center gap-1.5 lg:flex">
+              <ul
+                aria-label={b.signsLabel}
+                className="hidden shrink-0 items-center gap-1.5 lg:flex"
+              >
                 {SIGNS.map((Icon, index) => (
-                  <li key={index} title={b.signs[index]} style={{ "--i": index } as CSSProperties} className={styles.sign}>
+                  <li
+                    key={index}
+                    title={b.signs[index]}
+                    style={{ "--i": index } as CSSProperties}
+                    className={styles.sign}
+                  >
                     <Icon aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
                     <span className="sr-only">{b.signs[index]}</span>
                   </li>
                 ))}
               </ul>
-              <span className={`${styles.badge} rounded-full px-3 py-1 font-semibold text-[#1c0f0a]`}>{b.title}</span>
+              <span
+                className={`${styles.badge} rounded-full px-3 py-1 font-semibold text-[#1c0f0a]`}
+              >
+                {b.title}
+              </span>
               <Link
                 href={href("/services/intellectual-property")}
                 className="group inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline decoration-[#fdba74]"

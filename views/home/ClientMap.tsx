@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useCatalog } from "@/components/CatalogProvider";
 import Link from "next/link";
 import { ArrowRight, MapPin, MonitorSmartphone } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
@@ -81,6 +82,9 @@ export default function ClientMap() {
   }
 
   const spot = map.spots[active];
+  const { areas } = useCatalog();
+  const slug = SPOTS[active].slug;
+  const available = !areas || areas.some((area) => area.slug === slug);
 
   return (
     <section
@@ -89,19 +93,39 @@ export default function ClientMap() {
       className="relative scroll-mt-12 overflow-hidden border-b border-border px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading id="clients-map-heading" eyebrow={map.eyebrow} title={map.title} subtitle={map.subtitle} />
+        <SectionHeading
+          id="clients-map-heading"
+          eyebrow={map.eyebrow}
+          title={map.title}
+          subtitle={map.subtitle}
+        />
 
         <div className="grid items-stretch gap-5 lg:grid-cols-[1.45fr_1fr]">
           <Reveal variant="scale" className="h-full">
-            <div ref={frame} data-loop className={`nash-card relative h-full overflow-hidden rounded-[1.75rem] p-3 sm:p-5 ${styles.frame}`}>
+            <div
+              ref={frame}
+              data-loop
+              className={`nash-card relative h-full overflow-hidden rounded-[1.75rem] p-3 sm:p-5 ${styles.frame}`}
+            >
               <p className="mx-auto mb-2 flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-background/80 px-3 py-1.5 text-xs font-medium sm:absolute sm:inset-x-0 sm:top-6 sm:mb-0 sm:text-sm">
                 <MonitorSmartphone aria-hidden="true" className="size-4 text-primary" />
                 {map.tagline}
               </p>
 
-              <svg viewBox="0 0 640 480" role="img" aria-label={map.label} className={styles.map} direction="ltr">
+              <svg
+                viewBox="0 0 640 480"
+                role="img"
+                aria-label={map.label}
+                className={styles.map}
+                direction="ltr"
+              >
                 <defs>
-                  <pattern id="client-map-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <pattern
+                    id="client-map-dots"
+                    width="16"
+                    height="16"
+                    patternUnits="userSpaceOnUse"
+                  >
                     <circle cx="2" cy="2" r="1" className={styles.gridDot} />
                   </pattern>
                   <radialGradient id="client-map-glow">
@@ -111,7 +135,14 @@ export default function ClientMap() {
                 </defs>
 
                 <rect width="640" height="480" fill="url(#client-map-dots)" />
-                <ellipse cx={HQ.x} cy={HQ.y + 40} rx="230" ry="150" fill="url(#client-map-glow)" className={styles.glow} />
+                <ellipse
+                  cx={HQ.x}
+                  cy={HQ.y + 40}
+                  rx="230"
+                  ry="150"
+                  fill="url(#client-map-glow)"
+                  className={styles.glow}
+                />
                 {GLOBE.map((d) => (
                   <path key={d} d={d} className={styles.globe} />
                 ))}
@@ -119,9 +150,23 @@ export default function ClientMap() {
                 {SPOTS.map(({ x, y }, index) => {
                   const d = line(x, y);
                   return (
-                    <g key={index} className={styles.link} data-active={index === active || undefined}>
-                      <path d={d} pathLength={100} className={styles.route} style={{ animationDelay: index * 120 + "ms" }} />
-                      <path d={d} pathLength={100} className={styles.comet} style={{ animationDelay: -index * 0.45 + "s" }} />
+                    <g
+                      key={index}
+                      className={styles.link}
+                      data-active={index === active || undefined}
+                    >
+                      <path
+                        d={d}
+                        pathLength={100}
+                        className={styles.route}
+                        style={{ animationDelay: index * 120 + "ms" }}
+                      />
+                      <path
+                        d={d}
+                        pathLength={100}
+                        className={styles.comet}
+                        style={{ animationDelay: -index * 0.45 + "s" }}
+                      />
                     </g>
                   );
                 })}
@@ -136,7 +181,12 @@ export default function ClientMap() {
                     onClick={() => pick(index)}
                   >
                     <circle cy="-14" r="24" className={styles.hit} />
-                    <ellipse rx="7" ry="2.5" className={styles.ping} style={{ animationDelay: index * 0.3 + "s" }} />
+                    <ellipse
+                      rx="7"
+                      ry="2.5"
+                      className={styles.ping}
+                      style={{ animationDelay: index * 0.3 + "s" }}
+                    />
                     <ellipse rx="5" ry="1.8" className={styles.shadow} />
                     <g className={styles.pin}>
                       <path d={PIN_PATH} className={styles.pinBody} />
@@ -150,7 +200,12 @@ export default function ClientMap() {
 
                 <g transform={`translate(${HQ.x} ${HQ.y})`} className={styles.hq}>
                   {[0, 1, 2].map((ring) => (
-                    <circle key={ring} r="18" className={styles.radar} style={{ animationDelay: ring * 1.1 + "s" }} />
+                    <circle
+                      key={ring}
+                      r="18"
+                      className={styles.radar}
+                      style={{ animationDelay: ring * 1.1 + "s" }}
+                    />
                   ))}
                   <circle r="22" className={styles.hqBase} />
                   <g transform="translate(-17 -17) scale(0.34)" className={styles.hqMark}>
@@ -200,13 +255,21 @@ export default function ClientMap() {
               className="nash-card animate-panel flex flex-1 flex-col rounded-[1.75rem] p-6 sm:p-7"
             >
               <p className="nash-eyebrow">{map.client}</p>
-              <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-tight text-balance">{spot.name}</h3>
+              <h3 className="mt-3 text-2xl font-semibold leading-snug tracking-tight text-balance">
+                {spot.name}
+              </h3>
               <p className="mt-3 w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                 {spot.service}
               </p>
               <p className="mt-4 leading-relaxed text-muted-foreground">{spot.note}</p>
               <Link
-                href={href(servicePath(SPOTS[active].slug))}
+                href={href(
+                  slug === "real-estate-registry"
+                    ? "/services#registry"
+                    : available
+                      ? servicePath(slug)
+                      : "/services",
+                )}
                 className="group mt-auto inline-flex w-fit items-center gap-2 border-b-2 border-primary pb-1 pt-6 text-sm font-semibold transition-colors hover:text-primary"
               >
                 {map.cta}

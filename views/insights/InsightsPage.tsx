@@ -22,7 +22,9 @@ export default function InsightsPage({ children }: { children: ReactNode }) {
     <InsightsShell>
       <ListNavigation>
         <header className="text-center">
-          <h1 className="text-5xl font-semibold leading-tight rtl:leading-[1.4] sm:text-6xl">{insights.title}</h1>
+          <h1 className="text-5xl font-semibold leading-tight rtl:leading-[1.4] sm:text-6xl">
+            {insights.title}
+          </h1>
           <p className="mx-auto mt-4 max-w-xl leading-relaxed text-balance text-muted-foreground sm:text-lg">
             {insights.subtitle}
           </p>
@@ -30,7 +32,9 @@ export default function InsightsPage({ children }: { children: ReactNode }) {
             <Filters />
           </Suspense>
         </header>
-        <div id={LIST_ID} className="mt-12 min-h-[60svh] scroll-mt-32 sm:mt-16">{children}</div>
+        <div id={LIST_ID} className="mt-12 min-h-[60svh] scroll-mt-32 sm:mt-16">
+          {children}
+        </div>
       </ListNavigation>
     </InsightsShell>
   );
@@ -58,19 +62,37 @@ export function Results(props: ResultsProps) {
   );
 }
 
-function ResultList({ list: { featured, articles, page, pages }, query, category }: ResultsProps) {
+function ResultList({
+  list: { featured, articles, page, pages, unavailable },
+  query,
+  category,
+}: ResultsProps) {
   const { target, go } = useListNavigation();
   const { href, t } = useLang();
   const base = href(INSIGHTS_PATH);
 
+  if (unavailable)
+    return (
+      <p role="status" className="py-12 text-center">
+        {t.validation.articlesUnavailable}
+      </p>
+    );
   // No article published yet (nothing searched or filtered): say so, rather than "no match".
   if (!featured && !articles.length && !query && !category) {
     return (
-      <div role="status" className="rounded-3xl border border-dashed border-border px-6 py-20 text-center">
+      <div
+        role="status"
+        className="rounded-3xl border border-dashed border-border px-6 py-20 text-center"
+      >
         <Logo aria-hidden="true" className="mx-auto size-10 text-primary" />
         <p className="mt-4 text-lg font-medium">{t.insights.none}</p>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{t.insights.noneText}</p>
-        <Link href={href(CONTACT_PATH)} className="mt-5 inline-block rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground">
+        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+          {t.insights.noneText}
+        </p>
+        <Link
+          href={href(CONTACT_PATH)}
+          className="mt-5 inline-block rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
+        >
           {t.insights.ask}
         </Link>
       </div>
@@ -79,17 +101,21 @@ function ResultList({ list: { featured, articles, page, pages }, query, category
 
   if (!featured && !articles.length) {
     return (
-      <div role="status" className="rounded-3xl border border-dashed border-border px-6 py-20 text-center">
+      <div
+        role="status"
+        className="rounded-3xl border border-dashed border-border px-6 py-20 text-center"
+      >
         <SearchX aria-hidden="true" strokeWidth={1.4} className="mx-auto size-10 text-primary" />
         <p className="mt-4 text-lg font-medium">{t.insights.empty}</p>
         <Link
           href={base}
           scroll={false}
-          onNavigate={event => {
+          onNavigate={(event) => {
             event.preventDefault();
             go(base);
           }}
-          className="mt-3 inline-block font-semibold text-primary underline-offset-4 hover:underline">
+          className="mt-3 inline-block font-semibold text-primary underline-offset-4 hover:underline"
+        >
           {t.insights.reset}
         </Link>
       </div>
@@ -97,7 +123,8 @@ function ResultList({ list: { featured, articles, page, pages }, query, category
   }
 
   const pageUrl = (target: number) => listUrl(base, { q: query, category, page: target });
-  const selected = target === null ? page : Number(new URLSearchParams(target.split("?")[1]).get("page") ?? 1);
+  const selected =
+    target === null ? page : Number(new URLSearchParams(target.split("?")[1]).get("page") ?? 1);
   /** Glides back to the start of the list while the next page loads. */
   const linkTo = (number: number) => ({
     href: pageUrl(number),
@@ -107,7 +134,8 @@ function ResultList({ list: { featured, articles, page, pages }, query, category
       if (number !== selected) go(pageUrl(number), { toTop: true });
     },
   });
-  const step = "inline-flex h-11 items-center gap-1 rounded-full border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary";
+  const step =
+    "inline-flex h-11 items-center gap-1 rounded-full border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/50 hover:text-primary";
 
   return (
     <>
@@ -118,16 +146,24 @@ function ResultList({ list: { featured, articles, page, pages }, query, category
       )}
       <h2 className="sr-only">{t.insights.results}</h2>
       <ul className={grid}>
-        {articles.map(article => <li key={article.slug}><ArticleCard article={article} /></li>)}
+        {articles.map((article) => (
+          <li key={article.slug}>
+            <ArticleCard article={article} />
+          </li>
+        ))}
       </ul>
       {pages > 1 && (
-        <nav aria-label={t.insights.pages} className="mt-16 flex flex-wrap items-center justify-center gap-2">
+        <nav
+          aria-label={t.insights.pages}
+          className="mt-16 flex flex-wrap items-center justify-center gap-2"
+        >
           {page > 1 && (
             <Link {...linkTo(page - 1)} rel="prev" className={step}>
-              <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />{t.insights.previous}
+              <ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
+              {t.insights.previous}
             </Link>
           )}
-          {Array.from({ length: pages }, (_, i) => i + 1).map(number => (
+          {Array.from({ length: pages }, (_, i) => i + 1).map((number) => (
             <Link
               key={number}
               {...linkTo(number)}
@@ -139,7 +175,8 @@ function ResultList({ list: { featured, articles, page, pages }, query, category
           ))}
           {page < pages && (
             <Link {...linkTo(page + 1)} rel="next" className={step}>
-              {t.insights.next}<ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+              {t.insights.next}
+              <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" />
             </Link>
           )}
         </nav>

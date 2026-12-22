@@ -13,7 +13,9 @@
     radial-gradient(rgb(255 255 255 / 7%) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--background);
 }
-:global(html:not(.light)) .band { --background: #181c28; }
+:global(html:not(.light)) .band {
+  --background: #181c28;
+}
 
 /* Scroll-driven: the line fills as the section scrolls in and lights each step it reaches.
    The markup is already the finished state, so browsers without support simply show that. */
@@ -22,36 +24,84 @@
     /* The band arrives as a small rounded panel and opens to the full width by the time it is reached. */
     .band {
       /* Text runs close to the edges on small screens, so the panel starts wider and opens sooner. */
-      --side: 7%; --top: 4%; --done: 45%;
+      --side: 7%;
+      --top: 4%;
+      --done: 45%;
       view-timeline: --band;
       animation: open linear both;
       animation-timeline: --band;
       animation-range: entry 0% entry var(--done);
     }
     @media (min-width: 64rem) {
-      .band { --side: 22%; --top: 16%; --done: 90%; }
+      .band {
+        --side: 22%;
+        --top: 16%;
+        --done: 90%;
+      }
     }
 
-    .step { view-timeline: --step; --from: 22%; --slot: 18%; --flat: 1 0; }
-    .step > *, .fill { animation: copy linear both; animation-timeline: --step; animation-range: cover var(--from) cover calc(var(--from) + var(--slot) / 2); }
-    .step > .track { animation: none; }
-    .step > .node { animation-name: node; }
-    .fill { animation-name: fill; animation-range-end: cover calc(var(--from) + var(--slot)); }
+    .step {
+      view-timeline: --step;
+      --from: 22%;
+      --slot: 18%;
+      --flat: 1 0;
+    }
+    .step > *,
+    .fill {
+      animation: copy linear both;
+      animation-timeline: --step;
+      animation-range: cover var(--from) cover calc(var(--from) + var(--slot) / 2);
+    }
+    .step > .track {
+      animation: none;
+    }
+    .step > .node {
+      animation-name: node;
+    }
+    .fill {
+      animation-name: fill;
+      animation-range-end: cover calc(var(--from) + var(--slot));
+    }
 
     /* Side by side, the steps share one scroll position, so each starts a slot later. */
     @media (min-width: 64rem) {
-      .step { --slot: 5%; --from: calc(6% + var(--i) * var(--slot)); --flat: 0 1; }
+      .step {
+        --slot: 5%;
+        --from: calc(6% + var(--i) * var(--slot));
+        --flat: 0 1;
+      }
     }
   }
 }
 /* Weak devices show the finished state: clipping the band repaints it on every scrolled frame. */
-:global([data-lite]) :is(.band, .fill, .step > *) { animation: none; }
+:global([data-lite]) :is(.band, .fill, .step > *) {
+  animation: none;
+}
 @keyframes open {
-  from { clip-path: inset(var(--top) var(--side) 0% var(--side) round 4rem); }
-  to { clip-path: inset(0% 0% 0% 0% round 0rem); }
+  from {
+    clip-path: inset(var(--top) var(--side) 0% var(--side) round 4rem);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0% round 0rem);
+  }
 }
 @keyframes node {
-  from { scale: .8; background: var(--background); color: var(--muted-foreground); border-color: var(--border); box-shadow: none; }
+  from {
+    scale: 0.8;
+    background: var(--background);
+    color: var(--muted-foreground);
+    border-color: var(--border);
+    box-shadow: none;
+  }
 }
-@keyframes copy { from { opacity: .25; translate: 0 .75rem; } }
-@keyframes fill { from { scale: var(--flat); } }
+@keyframes copy {
+  from {
+    opacity: 0.25;
+    translate: 0 0.75rem;
+  }
+}
+@keyframes fill {
+  from {
+    scale: var(--flat);
+  }
+}

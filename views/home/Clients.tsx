@@ -7,10 +7,7 @@ export default function Clients() {
   const { t } = useLang();
 
   return (
-    <section
-      id="clients"
-      className="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6"
-    >
+    <section id="clients" className="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto relative">
         {/* Nash-Style Rounded Results Banner */}
         <Reveal>
@@ -24,16 +21,9 @@ export default function Clients() {
 
             <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
               {t.clients.stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="p-4 rounded-2xl border border-border bg-white/[0.02]"
-                >
-                  <p className="text-2xl sm:text-3xl font-semibold text-primary">
-                    {s.value}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground leading-snug">
-                    {s.label}
-                  </p>
+                <div key={s.label} className="p-4 rounded-2xl border border-border bg-white/[0.02]">
+                  <p className="text-2xl sm:text-3xl font-semibold text-primary">{s.value}</p>
+                  <p className="mt-1 text-xs text-muted-foreground leading-snug">{s.label}</p>
                 </div>
               ))}
             </div>

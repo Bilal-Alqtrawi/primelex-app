@@ -2,11 +2,6 @@ import type { Lang } from "./routes";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-/**
- * Where requests go. The API only answers browsers on the production origin, so in development the
- * browser's requests (the forms) go through the dev server's /backend proxy (next.config.ts), from
- * the same origin. The server, and production browsers, call the API directly.
- */
 export const DEV_PROXY = "/backend";
 const base = () =>
   process.env.NODE_ENV === "development" && typeof window !== "undefined" ? DEV_PROXY : API_URL;
@@ -39,6 +34,7 @@ export async function api<T>(
 ): Promise<{ data: T; message: string }> {
   const response = await fetch(`${base()}/api/v1${path}`, {
     ...init,
+    signal: init.signal ?? AbortSignal.timeout(15000),
     headers: {
       Accept: "application/json",
       "app-language": lang,
@@ -46,11 +42,14 @@ export async function api<T>(
       ...init.headers,
     },
   });
-  // A 500 keeps Laravel's own shape, and a proxy error may not be JSON at all.
-  const answer = (await response
-    .json()
-    .catch(() => null)) as Envelope<T> | null;
-  if (!response.ok || !answer || answer.error) {
+  const answer = (await response.json().catch(() => null)) as Envelope<T> | null;
+  if (
+    !response.ok ||
+    !answer ||
+    typeof answer !== "object" ||
+    answer.error ||
+    !("data" in answer)
+  ) {
     throw new ApiError(
       response.status,
       answer?.message || "Request failed",
@@ -111,6 +110,11 @@ export interface ApiService {
   name: string;
   group: string | null;
   tagline: string | null;
+}
+
+export interface ApiServiceDetail extends ApiService {
+  body: string | null;
+  practice_area: Pick<ApiPracticeArea, "slug" | "name" | "short_name" | "summary"> | null;
 }
 
 export interface ApiPracticeArea {

@@ -43,9 +43,11 @@ export default function ThemeSwitcher() {
 
   useLayoutEffect(() => {
     const media = matchMedia("(prefers-color-scheme: light)");
-    const apply = () => document.documentElement.classList.toggle(
-      "light", mode === "light" || (mode === "system" && media.matches)
-    );
+    const apply = () =>
+      document.documentElement.classList.toggle(
+        "light",
+        mode === "light" || (mode === "system" && media.matches),
+      );
     apply();
     if (mode !== "system") return;
     media.addEventListener("change", apply);

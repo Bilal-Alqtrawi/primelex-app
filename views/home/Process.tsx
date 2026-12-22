@@ -15,11 +15,7 @@ export default function Process() {
       className={`${styles.band} scroll-mt-12 py-20 sm:py-24 px-4 sm:px-6`}
     >
       <div className="max-w-6xl mx-auto">
-        <SectionHeading
-          id="process-heading"
-          eyebrow={t.process.eyebrow}
-          title={t.process.title}
-        />
+        <SectionHeading id="process-heading" eyebrow={t.process.eyebrow} title={t.process.title} />
 
         {/* The steps have their own scroll animation (Process.module.css). */}
         <ol data-no-reveal className="grid lg:grid-cols-4">
@@ -44,12 +40,8 @@ export default function Process() {
                 {index + 1}
               </span>
               <div className="pt-2.5 lg:px-4 lg:pt-6">
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {step.desc}
-                </p>
+                <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
               </div>
             </li>
           ))}

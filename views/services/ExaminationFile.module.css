@@ -21,21 +21,41 @@
   animation: run var(--run) linear infinite;
 }
 @keyframes run {
-  to { transform: translateY(440%); }
+  to {
+    transform: translateY(440%);
+  }
 }
 .node {
   /* The light's centre runs from -15% to 117% of the track: reach stage i when it passes it. */
-  animation: lit var(--run) linear calc(var(--run) * (var(--i) / (var(--n) - 1) + 0.15) / 1.32) infinite;
+  animation: lit var(--run) linear calc(var(--run) * (var(--i) / (var(--n) - 1) + 0.15) / 1.32)
+    infinite;
 }
 @keyframes lit {
-  0%, 22% { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 0 18px var(--brand-glow); }
-  30%, 100% { background: var(--card); color: var(--primary); box-shadow: none; }
+  0%,
+  22% {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 0 18px var(--brand-glow);
+  }
+  30%,
+  100% {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: none;
+  }
 }
-.file:not([data-visible]) .track::after { animation-play-state: paused; }
-.file:not([data-visible]) .node { animation-play-state: paused; }
+.file:not([data-visible]) .track::after {
+  animation-play-state: paused;
+}
+.file:not([data-visible]) .node {
+  animation-play-state: paused;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .track::after, .node { animation: none; }
+  .track::after,
+  .node {
+    animation: none;
+  }
 }
 :global([data-lite]) .track::after,
 :global([data-lite]) .node {
