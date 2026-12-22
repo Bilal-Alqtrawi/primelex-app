@@ -10,7 +10,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import SiteMotion from "@/components/SiteMotion";
 import WhatsAppBtn from "@/components/WhatsAppBtn";
 import { loadAreas, loadTopics } from "@/lib/catalog";
-import { isLang, LANGS, LOCALES } from "@/lib/routes";
+import { isLang, LOCALES } from "@/lib/routes";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -24,10 +24,6 @@ const cairo = Cairo({
   subsets: ["arabic"],
   display: "swap",
 });
-
-export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
-}
 
 export default async function Layout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;

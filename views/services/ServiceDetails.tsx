@@ -22,6 +22,7 @@ import {
   Mail,
   MessageCircle,
 } from "lucide-react";
+import { useCatalog } from "@/components/CatalogProvider";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
@@ -77,20 +78,25 @@ export default function ServiceDetails({ slug, data }: ServiceDetailsProps) {
 
 function ServiceBody({ slug }: { slug?: string }) {
   const { lang } = useLang();
+  // Reload the expanded detail when a server refresh replaces the catalog.
+  const { areas } = useCatalog();
   const [body, setBody] = useState("");
   useEffect(() => {
     if (!slug) return;
     const controller = new AbortController();
-    fetch("/api/service?" + new URLSearchParams({ lang, slug }), { signal: controller.signal })
+    fetch("/api/service?" + new URLSearchParams({ lang, slug }), {
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (!controller.signal.aborted && data?.body) setBody(data.body);
+        if (!controller.signal.aborted) setBody(data?.body ?? "");
       })
       .catch(() => {
         /* The service summary remains available. */
       });
     return () => controller.abort();
-  }, [lang, slug]);
+  }, [areas, lang, slug]);
   return body ? <p className="mt-3 whitespace-pre-line leading-relaxed">{body}</p> : null;
 }
 

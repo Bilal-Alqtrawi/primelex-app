@@ -34,6 +34,7 @@ export async function api<T>(
 ): Promise<{ data: T; message: string }> {
   const response = await fetch(`${base()}/api/v1${path}`, {
     ...init,
+    cache: "no-store",
     signal: init.signal ?? AbortSignal.timeout(15000),
     headers: {
       Accept: "application/json",

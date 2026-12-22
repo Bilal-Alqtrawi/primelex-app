@@ -1,7 +1,7 @@
 import { loadAreas, loadServiceBody } from "@/lib/catalog";
 import { hasPage, isLang } from "@/lib/routes";
 
-// Only fetch details for services published in the catalog. The server cache is shared by visitors.
+// Only fetch details for services published in the catalog.
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const lang = params.get("lang");

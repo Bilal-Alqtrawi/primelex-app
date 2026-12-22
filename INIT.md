@@ -8,7 +8,7 @@ Keep it in sync when structure, routing, styling, or the i18n shape changes.
 A bilingual marketing site for **PrimeLex Advisory**, a Riyadh legal advisory firm
 (intellectual property, projects, construction and FIDIC, litigation and business advice).
 English and Arabic copy follows PrimeLex Website Texts v2. Registry services and articles are held until launch.
-It uses pre-rendered bilingual pages with interactive client sections, and reads the PrimeLex API (lib/api.ts; reference in docs/, not committed): articles, client logos and the consultation form. No API routes of its own, no auth.
+Bilingual pages read the PrimeLex API at request time with no-store (lib/api.ts). CatalogProvider refreshes the route when the tab becomes visible and every 30 seconds while visible. There is no backend push channel.
 The consultation form (page `/contact`, the hero, and the bottom of every service page) posts to the API from the browser; the v2 choices map to the API topics in ConsultForm TOPICS (choices without a topic go as other-matter, the label opens the description), and an unreachable API falls back to a mailto draft for info@primelexlawyers.com. Service inquiries open email drafts and the optional NEXT_PUBLIC_WHATSAPP_NUMBER enables WhatsApp.
 
 ## 2. Stack (exact)
@@ -19,7 +19,7 @@ The consultation form (page `/contact`, the hero, and the bottom of every servic
 - `lucide-react` icons
 - shadcn config style `base-nova`, RSC on, alias `@/*` → repo root (`tsconfig.json`)
 - Path aliases: `@/components`, `@/lib`, `@/views`, `@/components/ui`
-- Next config: `cacheComponents: true`, `partialPrefetching: true`, Turbopack CSS rule for `@tailwindcss/turbopack`, `experimental.agentFeedback: true`
+- Next config: Turbopack CSS rule for `@tailwindcss/turbopack`, `experimental.agentFeedback: true`
 - `next dev` rewrites the Next.js blocks in `AGENTS.md`; do not fight that, commit it
 
 Commands: `npm run dev` · `npm run build` · `npm run start` · `npm run lint`
@@ -62,7 +62,7 @@ views/home/
   TrustedBy.tsx     #clients, a logo wall: two rows sliding in opposite directions (run while [data-loop] is visible) over a faint dot grid. Client logos come from the API (lib/logos.ts, passed down from app/[lang]/page.tsx through Home), added by the team in the dashboard; they show in one muted theme color, repeated if there are fewer than 6. While there are none, the marks are the eight client groups of the v2 copy as text, each in its own type style (MARKS cycles over t.trusted.groups). Hover lights a mark and runs an orange beam around it. Lite/reduced motion: one still, wrapped row. Circuit (in the file) frames the rows from md up, as on nash.ai: dotted traces with a light running along each to a pulsing node, drawn at a fixed 2000 × 200 and centred so nothing stretches; animation timing comes through --run/--delay (CSS modules rename `animation: inherit`)
   Services.tsx      #services: ServiceCards (the four services after IP), then FeaturedIP, then the /services link
   FeaturedIP.tsx    Intellectual property in the featured style the registry panel used to have (orange outline and glow, solid icon tile, badge + count, two links to the IP page #finder and #contact, four tiles from the first four t.contact.services). Copy in t.services.featured. Also leads the /services page
-  Reviews.tsx       After Process. Approved reviews from the API (lib/reviews.ts, tag "reviews"; hidden when there are none) and a "Write a review" dialog that posts to /reviews (sendReview in lib/consultation.ts, bot trap, field errors, email draft if the API is unreachable). The sample quotes were removed: only real, approved reviews show. Old note: 3 published quotes (each tagged with a service by its position in t.contact.services) + a "Write a review" bar that opens a <dialog> form (service, stars, name, role, review → mailto draft to the firm, like Contact). Copy in t.reviews; approved reviews are added by hand to t.reviews.list (current ones are samples)
+  Reviews.tsx       Approved API reviews and a React Hook Form dialog with a 1–5 star rating and a 10–2000 character review.
   ServiceCards.tsx  t.services.list after the first entry (IP has FeaturedIP), 2 × 2: three service links and a dashed coming-soon registry card. Shared with ServicesPage
   Practice.tsx      NOT MOUNTED (commented out in Home.tsx). Tabbed "Legal OS" panel with 4 pillars + delivery items
   About.tsx         #about, short intro beside the three licences (t.aboutPage.licences, LICENCE_ICONS by position), links to /about
@@ -93,11 +93,12 @@ lib/routes.ts       Languages, service slugs, SERVICE_PAGES (services that have 
 lib/services.ts     Server-side map of slug to bilingual catalogue, plus its types
 lib/services/*.json Bilingual copy and metadata per service. real-estate-registry comes from the supplied Word file (31 services); IP has nine services with dedicated FAQ answers, market entry has nine services, and three overview pages use items
 lib/api.ts          The PrimeLex API: fetch helper, ApiError, response types (from docs/types.md). In development the browser goes through the /backend proxy (beforeFiles rewrite in next.config.ts), because the API refuses browsers on localhost; production calls it directly
-lib/insights.ts     Articles from the API: list (search, category, page, featured), one article (ordered blocks), related, index for prerendering and the sitemap. Cached 5 min (tag "insights"); real estate articles held back
-lib/logos.ts        Client logos for the TrustedBy strip from the API, cached 5 min (tag "logos")
-lib/catalog.ts      Practice areas with their services, and the form choices (enquiry topics), from the API, cached 5 min (tag "catalog"). The root layout loads both into components/CatalogProvider.tsx; useCatalog() gives them to ServiceCards (names, summaries, a switched-off area is hidden), FeaturedIP (service count), Footer (hides switched-off areas, keeps the v2 labels) and ConsultForm (its choices). Service pages get theirs merged on the server by withCatalog() in lib/services.ts: names, groups and descriptions from the dashboard, hero, steps and FAQ from the JSON files. Empty lists (unreachable API) fall back to the v2 copy
+lib/insights.ts     Articles from the API: list (search, category, page, featured), one article (ordered blocks), related, index for the sitemap. React cache deduplicates article detail within a render; real estate articles held back
+lib/logos.ts        Client logos for the TrustedBy strip from the API
+lib/reviews.ts      Approved reviews from GET /reviews?limit=6 on each homepage request
+lib/catalog.ts      Practice areas, area detail, service body and enquiry topics from the API. CatalogProvider supplies active areas and topics to cards, navigation, filters and forms. Null lists mean an outage and allow editorial fallback. Empty lists remain empty. A missing area (404) hides its page. lib/services.ts merges published groups by slug, including market entry, with local hero, FAQ and fallback descriptions.
 lib/consultation.ts sendConsultation(): posts the form from the browser (a switched-off topic is resent as other-matter with its label in the text). TOPICS: the dashboard's topic slugs in v2 order, the form's fallback list and the map for positions other pages pass; SERVICE_TOPICS: each service page's topic and returns ok, invalid (field messages), busy (429) or offline. Also carries a choice to the contact page in sessionStorage
-app/api/revalidate  POST with Bearer REVALIDATE_SECRET (optional ?tag=insights|logos|catalog|reviews) refreshes the API reads at once: revalidateTag(tag, { expire: 0 })
+app/api/revalidate  POST with Bearer REVALIDATE_SECRET (optional ?tag=insights|logos|catalog|reviews) retained for compatibility. API reads no longer rely on this endpoint.
 lib/i18n.ts         Typed EN/AR dictionary (single source of all copy)
 public/             Default create-next-app SVGs, unused
 .github/modernize/  Tooling runtime, ignore
@@ -159,8 +160,8 @@ Extra motion in globals.css ("Extra motion" block): a light streak across `bg-pr
   Create it before running `npx shadcn add ...`.
 - Installed but unused: `@base-ui/react`, `class-variance-authority`, `cn`,
   `shadcn`, `tw-animate-css` (imported in CSS only).
-- Articles are samples with sample dates until the backend exists. Remote article images will need `images.remotePatterns` in next.config.ts.
-- No tests, no CI beyond `.github/modernize` tooling, no `/api` routes.
+- Article cards and metadata use dashboard authors, categories and update dates. Insights distinguishes API outages from empty results.
+- No tests, no CI beyond `.github/modernize` tooling, protected POST /api/revalidate and GET /api/service?lang=ar&slug=… for published service bodies. See artifacts/PrimeLex-Backend-AR.html for the Arabic integration guide.
 - `primelex-app.rar`, `.next/`, `node_modules/` are noise — never read them.
 
 ## 8. Recipes
@@ -172,7 +173,7 @@ Extra motion in globals.css ("Extra motion" block): a light streak across `bg-pr
   icon in `Practice.tsx` `ICONS` map, extend `PillarKey`.
 - **New service page**: add the slug to `SERVICE_SLUGS` and `SERVICE_PAGES` in `lib/routes.ts`, `lib/services/<slug>.json`, its entry in
   `lib/services.ts`, and its photo and icons in `views/services/presentation.ts`.
-- **New article**: add an object to `lib/insights/articles.json`; listing, search, related, sitemap and metadata follow.
+- **New article**: publish in the dashboard. Listing, search, related articles, sitemap and metadata read the API on demand.
 - **New UI primitive**: put it in `components/ui/`, keep it client-safe and
   token-driven; prefer existing `.nash-*` utilities over raw colors.
 - **Theme change**: edit tokens in `:root` and `.light`; never hardcode hex in JSX.

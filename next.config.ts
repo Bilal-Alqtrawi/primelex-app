@@ -19,7 +19,6 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const slugs = SERVICE_PAGES.join("|");
     return {
-      // Cache Components answers unknown slugs with a 200 fallback shell, so send them to a path with no route.
       beforeFiles: [
         // Development only: the browser reaches the API through the dev server (see lib/api.ts),
         // because the API refuses browsers on localhost. Production calls it directly.
@@ -81,8 +80,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "primelex-api.fekritak.com", pathname: "/storage/**" },
     ],
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
