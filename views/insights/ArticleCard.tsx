@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Globe, HardHat, House, type LucideIcon } from "lucide-react";
+import { BadgeCheck, Globe, Scale, Briefcase, HardHat, House, type LucideIcon } from "lucide-react";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 import type { ArticleSummary } from "@/lib/insights";
@@ -10,6 +10,8 @@ import { articlePath, type ServiceSlug } from "@/lib/routes";
 
 const ICONS: Record<ServiceSlug, LucideIcon> = {
   "intellectual-property": BadgeCheck,
+  projects: Briefcase,
+  litigation: Scale,
   "construction-law": HardHat,
   "real-estate-registry": House,
   "market-entry": Globe,

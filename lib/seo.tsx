@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { Article } from "./insights";
 import { ABOUT_PATH, articlePath, CONTACT_PATH, DEFAULT_LANG, INSIGHTS_PATH, LANGS, LOCALES, localePath, servicePath, type Lang, type ServiceSlug } from "./routes";
+import { DICTIONARY } from "./i18n";
 import { SERVICES } from "./services";
 
 export const origin = new URL(process.env.SITE_URL || "https://primelexlawyers.com").origin;
 
 /** A page other than the homepage. */
-type PageKey = ServiceSlug | "about" | "insights" | "contact";
+type PageKey = ServiceSlug | "services" | "about" | "insights" | "contact";
 
 const allLanguages = (path: string): Record<string, string> =>
   Object.fromEntries(LANGS.map(lang => [LOCALES[lang].hrefLang, origin + localePath(lang, path)]));
@@ -16,58 +17,58 @@ export const articleUrls = (slug: string) => allLanguages(articlePath(slug));
 /** Absolute URL of a page in every language, keyed by hreflang. */
 export function urls(page?: PageKey): Record<string, string> {
   return allLanguages(
-    !page ? "/" : page === "about" ? ABOUT_PATH : page === "insights" ? INSIGHTS_PATH : page === "contact" ? CONTACT_PATH : servicePath(page)
+    !page ? "/" : page === "services" ? "/services" : page === "about" ? ABOUT_PATH : page === "insights" ? INSIGHTS_PATH : page === "contact" ? CONTACT_PATH : servicePath(page)
   );
 }
 
 const home = {
   en: {
     title: "PrimeLex Advisory | Legal Counsel in Riyadh, Saudi Arabia",
-    description: "Get legal support in Saudi Arabia for intellectual property, construction contracts, real estate registration and international market entry.",
+    description: DICTIONARY.en.about.lead,
     firm: "PrimeLex Advisory", city: "Riyadh",
   },
   ar: {
     title: "برايم ليكس | استشارات قانونية في الرياض للشركات والأفراد",
-    description: "تحتاج مشورة قانونية في السعودية؟ فريق برايم ليكس في الرياض يساعدك في حماية علامتك التجارية ومراجعة عقود الإنشاءات وتسجيل عقارك ودخول السوق السعودي.",
+    description: DICTIONARY.ar.about.lead,
     firm: "برايم ليكس للاستشارات القانونية", city: "الرياض",
   },
 } satisfies Record<Lang, object>;
 
 const about = {
   en: {
-    title: "Who We Are | PrimeLex Advisory, Riyadh",
-    description: "Meet PrimeLex: a boutique legal practice in Riyadh founded by a licensed Saudi attorney and former SAIP trademark examiner. Our story, vision, values and licences.",
+    title: "About | PrimeLex Advisory, Riyadh",
+    description: DICTIONARY.en.aboutPage.intro,
   },
   ar: {
     title: "من نحن | برايم ليكس للاستشارات القانونية في الرياض",
-    description: "تعرّف على برايم ليكس: مكتب قانوني متخصص في الرياض أسسه محامٍ سعودي مرخّص وفاحص علامات تجارية سابق. قصتنا ورؤيتنا وقيمنا وتراخيصنا.",
+    description: DICTIONARY.ar.aboutPage.intro,
   },
 } satisfies Record<Lang, object>;
 
 const insights = {
   en: {
     title: "Legal Insights for Business in Saudi Arabia | PrimeLex",
-    description: "Practical articles on trademarks, construction contracts, property registration and market entry in Saudi Arabia, from the PrimeLex team in Riyadh.",
+    description: DICTIONARY.en.insights.subtitle,
   },
   ar: {
     title: "مقالات قانونية للأعمال في السعودية | برايم ليكس",
-    description: "مقالات عملية عن العلامات التجارية وعقود الإنشاءات وتسجيل العقار ودخول السوق السعودي من فريق برايم ليكس في الرياض.",
+    description: DICTIONARY.ar.insights.subtitle,
   },
 } satisfies Record<Lang, object>;
 
 const contact = {
   en: {
     title: "Contact PrimeLex Advisory | Legal Consultation in Riyadh",
-    description: "Send PrimeLex your legal question or book a consultation. Our Riyadh team replies about trademarks, construction contracts, property registration and market entry.",
+    description: DICTIONARY.en.contact.intro,
   },
   ar: {
     title: "تواصل مع برايم ليكس | استشارة قانونية في الرياض",
-    description: "أرسل سؤالك القانوني إلى برايم ليكس أو احجز استشارة. يرد فريقنا في الرياض بشأن العلامات التجارية وعقود الإنشاءات وتسجيل العقار ودخول السوق.",
+    description: DICTIONARY.ar.contact.intro,
   },
 } satisfies Record<Lang, object>;
 
 const pageWords = (lang: Lang, page?: PageKey) =>
-  !page ? home[lang] : page === "about" ? about[lang] : page === "insights" ? insights[lang] : page === "contact" ? contact[lang] : SERVICES[page][lang].meta;
+  !page ? home[lang] : page === "services" ? { title: DICTIONARY[lang].services.title + " | PrimeLex", description: DICTIONARY[lang].services.intro } : page === "about" ? about[lang] : page === "insights" ? insights[lang] : page === "contact" ? contact[lang] : SERVICES[page][lang].meta;
 
 const shareImage = (image?: string | null) => new URL(image ?? "/registry-riyadh.webp", origin).href;
 
@@ -116,8 +117,8 @@ export function StructuredData({ lang, page, article }: { lang: Lang; page?: Pag
     headline: article.title, description: article.excerpt,
     datePublished: article.publishedAt, image: shareImage(article.image),
     author: firm, publisher: firm,
-  } : !page ? firm : page === "about" || page === "insights" || page === "contact" ? {
-    "@type": page === "about" ? "AboutPage" : page === "contact" ? "ContactPage" : "Blog", url: urls(page)[key], inLanguage: key,
+  } : !page ? firm : page === "services" || page === "about" || page === "insights" || page === "contact" ? {
+    "@type": page === "services" ? "CollectionPage" : page === "about" ? "AboutPage" : page === "contact" ? "ContactPage" : "Blog", url: urls(page)[key], inLanguage: key,
     name: pageWords(lang, page).title, description: pageWords(lang, page).description,
     ...(page === "about" || page === "contact" ? { mainEntity: firm } : { publisher: firm }),
   } : {

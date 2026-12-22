@@ -1,0 +1,84 @@
+{
+  "en": {
+    "meta": {
+      "title": "Projects Advisory | PrimeLex",
+      "description": "We advise government entities, developers, contractors and funders on major projects. We work the way we learned at international firms: understand the project first, then allocate risk clearly in the contracts."
+    },
+    "name": "Projects Advisory",
+    "cta": "Book a consultation",
+    "choose": "What we do",
+    "bookingCta": "Book a consultation",
+    "title": "Legal advice for projects, from structuring to operation.",
+    "intro": "We advise government entities, developers, contractors and funders on major projects. We work the way we learned at international firms: understand the project first, then allocate risk clearly in the contracts.",
+    "items": [
+      {
+        "title": "Project structuring and risk allocation",
+        "desc": ""
+      },
+      {
+        "title": "Government tenders and procurement",
+        "desc": ""
+      },
+      {
+        "title": "Development, operation and maintenance contracts",
+        "desc": ""
+      },
+      {
+        "title": "Joint venture and supply agreements",
+        "desc": ""
+      },
+      {
+        "title": "Regulatory compliance and licensing",
+        "desc": ""
+      }
+    ],
+    "audience": "Sectors",
+    "people": [
+      "Energy",
+      "Telecommunications",
+      "Infrastructure"
+    ],
+    "booking": "Planning a project? We review its structure with you early."
+  },
+  "ar": {
+    "meta": {
+      "title": "استشارات المشاريع | برايم ليكس",
+      "description": "نقدم المشورة للجهات الحكومية والمطورين والمقاولين والممولين في المشاريع الكبرى. ونعمل بالأسلوب الذي اكتسبناه في المكاتب الدولية: فهم المشروع أولًا، ثم توزيع المخاطر بوضوح في العقود."
+    },
+    "name": "استشارات المشاريع",
+    "cta": "احجز استشارة",
+    "choose": "ما نقدمه",
+    "bookingCta": "احجز استشارة",
+    "title": "مشورة قانونية للمشاريع، من الهيكلة إلى التشغيل.",
+    "intro": "نقدم المشورة للجهات الحكومية والمطورين والمقاولين والممولين في المشاريع الكبرى. ونعمل بالأسلوب الذي اكتسبناه في المكاتب الدولية: فهم المشروع أولًا، ثم توزيع المخاطر بوضوح في العقود.",
+    "items": [
+      {
+        "title": "هيكلة المشاريع وتوزيع المخاطر",
+        "desc": ""
+      },
+      {
+        "title": "المنافسات والمشتريات الحكومية",
+        "desc": ""
+      },
+      {
+        "title": "عقود التطوير والتشغيل والصيانة",
+        "desc": ""
+      },
+      {
+        "title": "اتفاقيات المشاريع المشتركة والتوريد",
+        "desc": ""
+      },
+      {
+        "title": "الامتثال التنظيمي والتراخيص",
+        "desc": ""
+      }
+    ],
+    "audience": "القطاعات",
+    "people": [
+      "الطاقة",
+      "الاتصالات",
+      "البنية التحتية"
+    ],
+    "booking": "لديك مشروع في مرحلة التخطيط؟ نراجع هيكلته معك مبكرًا."
+  }
+}

@@ -66,7 +66,7 @@ export default function Header({ active, onOpenConsult }: SiteHeaderProps) {
               aria-label={lang === "ar" ? "English" : "العربية"}
               className="font-mono text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground transition-colors"
             >
-              {lang === "en" ? "AR" : "EN"}
+              {lang === "en" ? "ع" : "EN"}
             </button>
 
             <button

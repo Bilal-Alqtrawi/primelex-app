@@ -601,3 +601,23 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+
+/* Justified text on every page (v2 meeting notes). Paragraphs in main only, so headings, chips,
+   buttons and the narrow footer columns keep their alignment (justified, the footer's short English
+   lines opened wide gaps between words). Centred blocks (.text-center and everything inside one)
+   stay centred, and in the base layer an alignment utility on the paragraph itself still wins.
+   From 640px up only: on phones a line holds too few words to justify without gaps. */
+@layer base {
+  @media (min-width: 640px) {
+    :where(main) p:not(:where(.text-center, .text-center *)) {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+  }
+  /* English breaks long words at line ends, so justified lines don't open wide gaps; only words
+     of 8+ letters, keeping at least 4 on each side. Arabic is not hyphenated. */
+  :lang(en) :where(main) p {
+    hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
+  }
+}

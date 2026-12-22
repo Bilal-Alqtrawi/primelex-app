@@ -1,0 +1,86 @@
+{
+  "en": {
+    "meta": {
+      "title": "Litigation & Dispute Resolution | PrimeLex",
+      "description": "We represent companies and individuals before Saudi courts and judicial and quasi-judicial committees. We assess your position candidly and choose the right route: settlement or litigation."
+    },
+    "name": "Litigation & Dispute Resolution",
+    "cta": "Book a consultation",
+    "choose": "What we do",
+    "bookingCta": "Book a consultation",
+    "title": "Litigation grounded in the commercial case.",
+    "intro": "We represent companies and individuals before Saudi courts and judicial and quasi-judicial committees. We assess your position candidly and choose the right route: settlement or litigation.",
+    "items": [
+      {
+        "title": "Commercial disputes",
+        "desc": ""
+      },
+      {
+        "title": "Administrative justice and grievances",
+        "desc": ""
+      },
+      {
+        "title": "IP disputes",
+        "desc": ""
+      },
+      {
+        "title": "Construction disputes",
+        "desc": ""
+      },
+      {
+        "title": "Settlement and mediation",
+        "desc": ""
+      }
+    ],
+    "audience": "Who we help",
+    "people": [
+      "Companies",
+      "Banks and financial institutions",
+      "Contractors",
+      "IP rights holders"
+    ],
+    "booking": "Facing a dispute or a notice? We review your position before any step."
+  },
+  "ar": {
+    "meta": {
+      "title": "التقاضي وتسوية النزاعات | برايم ليكس",
+      "description": "نمثل الشركات والأفراد أمام المحاكم واللجان القضائية وشبه القضائية في المملكة. نقيّم موقفك بصراحة، ونختار الطريق الأنسب: التسوية أو التقاضي."
+    },
+    "name": "التقاضي وتسوية النزاعات",
+    "cta": "احجز استشارة",
+    "choose": "ما نقدمه",
+    "bookingCta": "احجز استشارة",
+    "title": "تقاضٍ مبني على فهم القضية التجارية.",
+    "intro": "نمثل الشركات والأفراد أمام المحاكم واللجان القضائية وشبه القضائية في المملكة. نقيّم موقفك بصراحة، ونختار الطريق الأنسب: التسوية أو التقاضي.",
+    "items": [
+      {
+        "title": "النزاعات التجارية",
+        "desc": ""
+      },
+      {
+        "title": "القضاء الإداري والتظلمات",
+        "desc": ""
+      },
+      {
+        "title": "نزاعات الملكية الفكرية",
+        "desc": ""
+      },
+      {
+        "title": "نزاعات الإنشاءات",
+        "desc": ""
+      },
+      {
+        "title": "التسوية الودية والوساطة",
+        "desc": ""
+      }
+    ],
+    "audience": "من نساعد",
+    "people": [
+      "الشركات",
+      "البنوك والمؤسسات المالية",
+      "المقاولون",
+      "أصحاب الحقوق الفكرية"
+    ],
+    "booking": "لديك نزاع أو إنذار؟ نراجع موقفك قبل أي خطوة."
+  }
+}

@@ -4,7 +4,7 @@ import { SERVICE_PAGES } from "@/lib/routes";
 import { articleUrls, urls } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = [urls(), urls("about"), urls("insights"), urls("contact"), ...SERVICE_PAGES.map(slug => urls(slug))];
+  const pages = [urls(), urls("about"), urls("services"), urls("insights"), urls("contact"), ...SERVICE_PAGES.map(slug => urls(slug))];
   const articles = await getArticleIndex();
   return [
     ...pages.map(languages => ({ languages, lastModified: undefined })),

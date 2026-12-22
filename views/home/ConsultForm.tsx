@@ -11,9 +11,10 @@ export const email = "info@primelexlawyers.com";
 
 /** Position in `t.contact.services` of each service page. Intellectual property covers several, so it stays open. */
 export const OPTIONS: Partial<Record<ServiceSlug, number>> = {
-  "real-estate-registry": 9,
-  "construction-law": 10,
-  "market-entry": 11,
+  projects: 4,
+  "construction-law": 5,
+  litigation: 6,
+  "market-entry": 8,
 };
 
 interface ConsultFormProps {
@@ -134,14 +135,12 @@ export default function ConsultForm({ id, slug, prefill, compact, className = ""
         {c.form}
       </Title>
       <div className={`grid sm:grid-cols-2 gap-x-4 text-start ${compact ? "gap-y-4" : "gap-y-5"}`}>
-        <label className={compact ? "sm:col-span-2" : undefined}>{c.name}
+        <label>{c.name}
           <input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={80} />
         </label>
-        {!compact && (
-          <label>{c.company} <small>({c.optional})</small>
-            <input name="company" autoComplete="organization" maxLength={100} />
-          </label>
-        )}
+        <label>{c.company} <small>({c.optional})</small>
+          <input name="company" autoComplete="organization" maxLength={100} />
+        </label>
         <label>{c.email}
           <input name="email" type="email" autoComplete="email" dir="ltr" required maxLength={150} />
         </label>
@@ -171,16 +170,14 @@ export default function ConsultForm({ id, slug, prefill, compact, className = ""
         {c.submit}<ArrowUpRight className="size-4 rtl:-scale-x-100" />
       </button>
       <p className="text-center text-xs leading-5 mt-3 text-muted-foreground">{c.note}</p>
-      {!compact && (
-        <a
-          href="https://calendly.com/primelexlawyers-info/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-border py-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
-        >
-          <CalendarDays size={16} aria-hidden="true" />{c.book}
-        </a>
-      )}
+      <a
+        href="https://calendly.com/primelexlawyers-info/30min"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-border py-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
+      >
+        <CalendarDays size={16} aria-hidden="true" />{c.book}
+      </a>
     </form>
   );
 }

@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import samples from "./insights/articles.json";
-import { isService, LOCALES, type Lang, type ServiceSlug } from "./routes";
+import { hasPage, LOCALES, type Lang, type ServiceSlug } from "./routes";
 
 /** One language of an article, as the backend should return it. */
 interface ArticleCopy {
@@ -48,7 +48,7 @@ async function loadArticles(): Promise<ArticleRecord[]> {
   "use cache";
   cacheTag("insights");
   cacheLife("hours");
-  return (samples as ArticleRecord[]).toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return (samples as ArticleRecord[]).filter(item => item.category !== "real-estate-registry").toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 function words({ title, excerpt, intro, sections }: ArticleCopy) {
@@ -87,7 +87,7 @@ export interface ArticleList {
 export async function listArticles(lang: Lang, { category, query = "", page = 1 }: ArticleFilters): Promise<ArticleList> {
   const all = await loadArticles();
   const terms = normalize(query).split(/\s+/).filter(Boolean);
-  const inCategory = category && isService(category);
+  const inCategory = category && hasPage(category);
   const featured = inCategory || terms.length ? undefined : all.find(record => record.featured) ?? all[0];
   const matches = all.filter(record => {
     if (record === featured || (inCategory && record.category !== category)) return false;

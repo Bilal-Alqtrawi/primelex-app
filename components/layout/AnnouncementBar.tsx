@@ -7,7 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import Link from "next/link";
-import { Banknote, FileBadge, House, MapPin, Scale, X, type LucideIcon } from "lucide-react";
+import { Banknote, FileBadge, House, Scale, X, type LucideIcon } from "lucide-react";
 import { Registered, Trademark } from "@/components/icons/LegalMarks";
 import { useLang } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
@@ -15,7 +15,7 @@ import Logo from "@/components/Logo";
 import styles from "./AnnouncementBar.module.css";
 
 /** Change the version when the announcement changes, so visitors who closed the old one see the new one. */
-const KEY = "primelex-banner-v1";
+const KEY = "primelex-banner-v2";
 const EVENT = "primelex-banner";
 
 function subscribe(onChange: () => void) {
@@ -135,7 +135,7 @@ function SkylineTile() {
  * It sits in the page flow, so the sticky header starts below it, and it folds away when closed.
  */
 export default function AnnouncementBar() {
-  const { home, t, lang } = useLang();
+  const { href, t, lang } = useLang();
   const b = t.banner;
   // Hidden on the server and on first paint, then it unfolds unless the visitor closed it before.
   const open = useSyncExternalStore(subscribe, isOpen, () => false);
@@ -229,27 +229,9 @@ export default function AnnouncementBar() {
                   </li>
                 ))}
               </ul>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 py-0.5 ps-0.5 pe-3 font-mono text-[0.7rem] tracking-[0.12em] uppercase">
-                <span
-                  className={`${styles.badge} rounded-full px-2 py-0.5 font-semibold text-[#1c0f0a]`}
-                >
-                  {b.badge}
-                </span>
-                {b.title}
-              </span>
-              <span className="text-white/90">{b.text}</span>
-              <span
-                aria-hidden="true"
-                className="hidden text-white/40 2xl:inline"
-              >
-                ·
-              </span>
-              <span className="hidden items-center gap-1 text-white/70 2xl:inline-flex">
-                <MapPin aria-hidden="true" className="size-3.5 text-[#fdba74]" />
-                {b.place}
-              </span>
+              <span className={`${styles.badge} rounded-full px-3 py-1 font-semibold text-[#1c0f0a]`}>{b.title}</span>
               <Link
-                href={home + "#services"}
+                href={href("/services/intellectual-property")}
                 className="group inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline decoration-[#fdba74]"
               >
                 <span className={styles.cta}>{b.cta}</span>

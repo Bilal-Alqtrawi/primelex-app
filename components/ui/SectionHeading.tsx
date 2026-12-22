@@ -4,7 +4,7 @@ interface SectionHeadingProps {
   id?: string;
   eyebrow: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
 }
 
 export default function SectionHeading({
@@ -22,9 +22,9 @@ export default function SectionHeading({
       >
         {title}
       </h2>
-      <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+      {subtitle && <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
         {subtitle}
-      </p>
+      </p>}
     </Reveal>
   );
 }

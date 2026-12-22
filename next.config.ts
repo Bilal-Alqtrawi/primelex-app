@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [
         { source: "/", destination: "/" + DEFAULT_LANG },
+        { source: "/services", destination: "/" + DEFAULT_LANG + "/services" },
         { source: ABOUT_PATH, destination: "/" + DEFAULT_LANG + ABOUT_PATH },
         { source: CONTACT_PATH, destination: "/" + DEFAULT_LANG + CONTACT_PATH },
         { source: INSIGHTS_PATH + "/:slug*", destination: "/" + DEFAULT_LANG + INSIGHTS_PATH + "/:slug*" },
@@ -28,7 +29,7 @@ const nextConfig: NextConfig = {
     };
   },
   async redirects() {
-    const withoutPage = SERVICE_SLUGS.filter(slug => !SERVICE_PAGES.includes(slug));
+    const withoutPage = SERVICE_SLUGS.filter(slug => !SERVICE_PAGES.some(page => page === slug));
     return [
       { source: "/" + DEFAULT_LANG + "/:path*", destination: "/:path*", permanent: true },
       // Each service has one layout and one URL; the separate standalone URLs are retired.
@@ -36,7 +37,7 @@ const nextConfig: NextConfig = {
       // Temporary, because these pages may come back.
       ...withoutPage.flatMap(slug => LANGS.map(lang => ({
         source: LOCALES[lang].prefix + "/services/" + slug,
-        destination: (LOCALES[lang].prefix || "/") + "#services",
+        destination: LOCALES[lang].prefix + "/services#registry",
         permanent: false,
       }))),
     ];

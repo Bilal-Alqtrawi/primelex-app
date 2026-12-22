@@ -1,318 +1,76 @@
 {
   "en": {
     "meta": {
-      "title": "Construction Law Services in Saudi Arabia | PrimeLex",
-      "description": "FIDIC and EPC contracts, variations, delay claims, joint ventures and construction disputes in Saudi Arabia. Talk to a PrimeLex advisor in Riyadh."
+      "title": "Construction & FIDIC | PrimeLex",
+      "description": "We work with owners, contractors, engineers and consultants at every stage of a project. We know FIDIC forms and Saudi government contracts from practice."
     },
-    "title": "Construction Law Services",
-    "intro": "From the first draft of the contract to the final account, PrimeLex supports developers, contractors and investors on Saudi projects. We review how risk is shared, help you keep the records a claim depends on, and work to settle disputes before they stop the job.",
-    "cta": "Talk to us about your project",
-    "help": "How we help",
-    "choose": "Find support for your project",
-    "type": "Your role in the project",
-    "types": [
-      "Developer",
-      "Main contractor",
-      "Subcontractor",
-      "Engineering consultant",
-      "Supplier",
-      "Investor",
-      "Another role"
-    ],
-    "process": "How we work",
-    "steps": [
-      "Discuss the project and your role",
-      "Review contracts and correspondence",
-      "Draft, negotiate or prepare the claim",
-      "Follow up until the matter is closed"
-    ],
-    "people": [
-      "Developers and landowners",
-      "Contractors and subcontractors",
-      "Investors and consultants"
-    ],
-    "questions": [
-      "What should I review before signing a FIDIC contract?",
-      "What should I do when the scope changes?",
-      "How do I claim more time for a delay?",
-      "What can I do about a late payment?",
-      "Does every dispute have to go to court?"
-    ],
-    "booking": "Discuss your project with a construction advisor",
-    "bookingNote": "Request a free consultation and tell us your role in the project and the service you need.",
-    "groups": [
+    "name": "Construction & FIDIC",
+    "cta": "Book a consultation",
+    "choose": "What we do",
+    "bookingCta": "Request a contract review",
+    "title": "Clear construction contracts. Claims managed early.",
+    "intro": "We work with owners, contractors, engineers and consultants at every stage of a project. We know FIDIC forms and Saudi government contracts from practice.",
+    "items": [
       {
-        "title": "Construction Contracts",
-        "services": [
-          {
-            "title": "Contract Drafting and Review",
-            "headline": "Know your obligations before work starts",
-            "description": "Gaps in scope, payment or handover terms often turn into disputes on site. PrimeLex drafts and reviews construction contracts in Arabic and English, points out the clauses that expose you and proposes wording you can negotiate.",
-            "steps": [
-              "Review the scope, price, programme and handover terms.",
-              "Identify unclear or one-sided clauses.",
-              "Draft amendments and support the negotiation."
-            ],
-            "cta": "Review your contract"
-          },
-          {
-            "title": "FIDIC and EPC Contracts",
-            "headline": "Understand the risk each clause puts on you",
-            "description": "FIDIC and EPC forms divide risk in different ways, and the particular conditions can change that balance. PrimeLex compares the amendments with the standard form, checks how they fit Saudi law and explains notice periods and liability limits before you sign.",
-            "steps": [
-              "Compare the particular conditions with the standard form.",
-              "Review risk allocation, liability and security.",
-              "Summarise the notices and deadlines your team must follow."
-            ],
-            "cta": "Discuss a FIDIC or EPC contract"
-          },
-          {
-            "title": "Subcontracts and Supply Agreements",
-            "headline": "Align your subcontracts with the main contract",
-            "description": "When a subcontract does not match the main contract, you can be left carrying the difference. PrimeLex aligns payment, programme, defects and termination terms so that each party knows what it is responsible for.",
-            "steps": [
-              "Compare the subcontract with the main contract.",
-              "Align payment, delay and defects terms.",
-              "Draft or amend the agreement."
-            ],
-            "cta": "Review a subcontract"
-          }
-        ]
+        "title": "Drafting and reviewing construction contracts.",
+        "desc": "FIDIC Red, Yellow and Silver Books, and government and private contracts."
       },
       {
-        "title": "Managing the Project",
-        "services": [
-          {
-            "title": "Variations and Scope Changes",
-            "headline": "Record the change before you build it",
-            "description": "Extra work carried out on a verbal instruction can be difficult to recover later. PrimeLex reviews what the contract requires for a variation, helps you give notice and prepares the documents that support its value.",
-            "steps": [
-              "Check the contract’s variation procedure.",
-              "Prepare notices and confirm instructions in writing.",
-              "Document the effect on cost and time."
-            ],
-            "cta": "Discuss a variation"
-          },
-          {
-            "title": "Delay and Extension of Time Claims",
-            "headline": "Support your claim with the right records",
-            "description": "A delay claim depends on its cause, the notice given and the records kept. PrimeLex reviews the programme and correspondence, works with your technical team on the causes of delay and prepares or answers the claim.",
-            "steps": [
-              "Review the programme, notices and site records.",
-              "Link each delay to its cause and contract clause.",
-              "Prepare the claim or the response to it."
-            ],
-            "cta": "Discuss a delay claim"
-          },
-          {
-            "title": "Payment and Final Account Claims",
-            "headline": "Pursue what the contract entitles you to",
-            "description": "Unpaid certificates, retention and disputed final accounts can put pressure on a project’s cash flow. PrimeLex reviews your entitlement, sends the required notices and negotiates payment, then prepares a formal claim if one is needed.",
-            "steps": [
-              "Review certificates, invoices and deductions.",
-              "Send notices and negotiate the amount due.",
-              "Prepare the claim and its supporting documents."
-            ],
-            "cta": "Discuss a payment claim"
-          }
-        ]
+        "title": "Adapting FIDIC to Saudi law.",
+        "desc": "We tailor the particular conditions to Saudi law and the project’s needs."
       },
       {
-        "title": "Partnerships and Disputes",
-        "services": [
-          {
-            "title": "Development Joint Ventures",
-            "headline": "Agree how the partnership works before you build",
-            "description": "Landowners, developers and investors bring different things to a project and expect different returns. PrimeLex helps structure the partnership, sets out contributions and decision-making, and plans for delay, deadlock or exit.",
-            "steps": [
-              "Clarify contributions, returns and responsibilities.",
-              "Propose a structure that suits the project.",
-              "Draft the agreement and its exit terms."
-            ],
-            "cta": "Plan a joint venture"
-          },
-          {
-            "title": "Negotiation and Settlement",
-            "headline": "Settle the dispute and keep the project moving",
-            "description": "Not every disagreement needs a court or tribunal. PrimeLex assesses the strength of each side’s position, negotiates on your behalf and records any settlement in clear written terms.",
-            "steps": [
-              "Assess the claims and the evidence.",
-              "Set a negotiation strategy and represent you in talks.",
-              "Draft the settlement agreement."
-            ],
-            "cta": "Explore a settlement"
-          },
-          {
-            "title": "Arbitration and Litigation Support",
-            "headline": "Prepare your case from the first document",
-            "description": "When settlement is not possible, the dispute clause helps determine where the case goes. PrimeLex reviews the clause, organises the evidence, coordinates technical experts and prepares the submissions for the competent forum.",
-            "steps": [
-              "Review the dispute clause and any steps required first.",
-              "Organise the evidence and expert input.",
-              "Prepare submissions and follow the proceedings."
-            ],
-            "cta": "Discuss your case"
-          }
-        ]
+        "title": "Contract administration.",
+        "desc": "Notices, variations and extensions of time."
+      },
+      {
+        "title": "Claims and disputes.",
+        "desc": "Preparing and answering claims, settlement, arbitration and litigation."
+      },
+      {
+        "title": "Subcontracts and supply.",
+        "desc": "Drafted to align with the main contract."
       }
-    ]
+    ],
+    "audience": "",
+    "people": [],
+    "booking": "We explain the contract to engineers and contractors in practical terms, not legal jargon."
   },
   "ar": {
     "meta": {
-      "title": "خدمات قانون الإنشاءات في السعودية | برايم ليكس",
-      "description": "عقود FIDIC و EPC والأوامر التغييرية ومطالبات التأخير والمشاريع المشتركة ومنازعات الإنشاءات في السعودية. استشر فريق برايم ليكس في الرياض."
+      "title": "الإنشاءات وعقود فيديك | برايم ليكس",
+      "description": "نعمل مع الملاك والمقاولين والمهندسين والاستشاريين في كل مراحل المشروع. ونعرف نماذج فيديك والعقود الحكومية في المملكة من التطبيق العملي."
     },
-    "title": "خدمات قانون الإنشاءات",
-    "intro": "من أول مسودة للعقد حتى الحساب الختامي، يقف برايم ليكس مع المطورين والمقاولين والمستثمرين في مشاريع المملكة. نراجع توزيع المخاطر، ونساعدك في حفظ السجلات التي تعتمد عليها مطالبتك، ونعمل على تسوية الخلاف قبل أن يوقف المشروع.",
-    "cta": "كلّمنا عن مشروعك",
-    "help": "كيف نساعدك",
-    "choose": "وش يحتاج مشروعك؟",
-    "type": "دورك في المشروع",
-    "types": [
-      "مطور",
-      "مقاول رئيسي",
-      "مقاول من الباطن",
-      "استشاري هندسي",
-      "مورّد",
-      "مستثمر",
-      "دور آخر"
-    ],
-    "process": "كيف نتابع طلبك؟",
-    "steps": [
-      "نناقش المشروع ودورك فيه",
-      "نراجع العقود والمراسلات",
-      "نصوغ أو نتفاوض أو نعد المطالبة",
-      "نتابع حتى إغلاق الموضوع"
-    ],
-    "people": [
-      "المطورون وملاك الأراضي",
-      "المقاولون ومقاولو الباطن",
-      "المستثمرون والاستشاريون"
-    ],
-    "questions": [
-      "وش أراجع قبل ما أوقّع عقد FIDIC؟",
-      "وش أسوي إذا تغيّر نطاق العمل؟",
-      "كيف أطالب بتمديد المدة بسبب التأخير؟",
-      "وش أسوي إذا تأخرت مستحقاتي؟",
-      "لازم كل خلاف يوصل للمحكمة؟"
-    ],
-    "booking": "عندك استفسار عن مشروعك؟",
-    "bookingNote": "اطلب استشارة مجانية من فريق برايم ليكس، ووضّح لنا دورك في المشروع والخدمة اللي تحتاجها.",
-    "groups": [
+    "name": "الإنشاءات وعقود فيديك",
+    "cta": "احجز استشارة",
+    "choose": "ما نقدمه",
+    "bookingCta": "اطلب مراجعة عقد",
+    "title": "عقود إنشاء واضحة، ومطالبات تدار مبكرًا.",
+    "intro": "نعمل مع الملاك والمقاولين والمهندسين والاستشاريين في كل مراحل المشروع. ونعرف نماذج فيديك والعقود الحكومية في المملكة من التطبيق العملي.",
+    "items": [
       {
-        "title": "عقود الإنشاءات",
-        "services": [
-          {
-            "title": "صياغة العقود ومراجعتها",
-            "headline": "اعرف التزاماتك قبل بدء العمل",
-            "description": "كثيراً ما يتحول غموض نطاق العمل أو شروط الدفع والتسليم إلى خلاف في الموقع. يصوغ برايم ليكس عقود الإنشاءات ويراجعها بالعربية والإنجليزية، ويبيّن البنود التي ترفع مخاطرك، ويقترح صياغة يمكنك التفاوض عليها.",
-            "steps": [
-              "نراجع النطاق والسعر والبرنامج الزمني والتسليم.",
-              "نحدد البنود الغامضة أو غير المتوازنة.",
-              "نصوغ التعديلات وندعمك في التفاوض."
-            ],
-            "cta": "راجع عقدك"
-          },
-          {
-            "title": "عقود FIDIC و EPC",
-            "headline": "افهم ما يحمّلك إياه كل بند من مخاطر",
-            "description": "تختلف نماذج FIDIC و EPC في توزيع المخاطر، وقد تغيّر الشروط الخاصة هذا التوازن. يقارن برايم ليكس التعديلات بالنموذج الأصلي، ويتحقق من ملاءمتها للأنظمة السعودية، ويوضح مدد الإشعارات وحدود المسؤولية قبل التوقيع.",
-            "steps": [
-              "نقارن الشروط الخاصة بالنموذج الأصلي.",
-              "نراجع توزيع المخاطر والمسؤولية والضمانات.",
-              "نلخص الإشعارات والمواعيد التي يلتزم بها فريقك."
-            ],
-            "cta": "ناقش عقد FIDIC أو EPC"
-          },
-          {
-            "title": "عقود الباطن والتوريد",
-            "headline": "وائم عقود الباطن مع العقد الرئيسي",
-            "description": "إذا اختلف عقد الباطن عن العقد الرئيسي، فقد تتحمل أنت الفرق. يوائم برايم ليكس شروط الدفع والمدة والعيوب والإنهاء حتى يعرف كل طرف مسؤوليته.",
-            "steps": [
-              "نقارن عقد الباطن بالعقد الرئيسي.",
-              "نوائم شروط الدفع والتأخير والعيوب.",
-              "نصوغ العقد أو نعدله."
-            ],
-            "cta": "راجع عقد الباطن"
-          }
-        ]
+        "title": "صياغة عقود الإنشاء ومراجعتها.",
+        "desc": "نماذج فيديك (الأحمر والأصفر والفضي) والعقود الحكومية والخاصة."
       },
       {
-        "title": "إدارة المشروع",
-        "services": [
-          {
-            "title": "الأوامر التغييرية وتعديل النطاق",
-            "headline": "وثّق التغيير قبل تنفيذه",
-            "description": "قد يصعب تحصيل قيمة أعمال إضافية نُفذت بتوجيه شفهي. يراجع برايم ليكس ما يشترطه العقد للأوامر التغييرية، ويساعدك في توجيه الإشعار، ويعد المستندات التي تدعم قيمتها.",
-            "steps": [
-              "نراجع إجراء الأوامر التغييرية في العقد.",
-              "نعد الإشعارات ونثبت التوجيهات كتابياً.",
-              "نوثق الأثر في التكلفة والمدة."
-            ],
-            "cta": "ناقش الأمر التغييري"
-          },
-          {
-            "title": "مطالبات التأخير وتمديد المدة",
-            "headline": "ادعم مطالبتك بالسجلات الصحيحة",
-            "description": "تعتمد مطالبة التأخير على سببه والإشعار المقدم والسجلات المحفوظة. يراجع برايم ليكس البرنامج الزمني والمراسلات، ويعمل مع فريقك الفني على تحديد أسباب التأخير، ويعد المطالبة أو الرد عليها.",
-            "steps": [
-              "نراجع البرنامج الزمني والإشعارات وسجلات الموقع.",
-              "نربط كل تأخير بسببه وببند العقد.",
-              "نعد المطالبة أو الرد عليها."
-            ],
-            "cta": "ناقش مطالبة التأخير"
-          },
-          {
-            "title": "مطالبات الدفع والحساب الختامي",
-            "headline": "طالب بما يمنحك إياه العقد",
-            "description": "قد تضغط المستخلصات غير المدفوعة والمحتجزات والخلاف على الحساب الختامي على سيولة المشروع. يراجع برايم ليكس استحقاقك، ويوجه الإشعارات اللازمة ويتفاوض على السداد، ثم يعد مطالبة رسمية إذا لزم الأمر.",
-            "steps": [
-              "نراجع المستخلصات والفواتير والحسميات.",
-              "نوجه الإشعارات ونتفاوض على المبلغ المستحق.",
-              "نعد المطالبة ومستنداتها الداعمة."
-            ],
-            "cta": "ناقش مستحقاتك"
-          }
-        ]
+        "title": "مواءمة شروط فيديك مع النظام السعودي.",
+        "desc": "نعدل الشروط الخاصة بما يتوافق مع النظام ومتطلبات المشروع."
       },
       {
-        "title": "الشراكات والمنازعات",
-        "services": [
-          {
-            "title": "المشاريع المشتركة للتطوير العقاري",
-            "headline": "اتفقوا على آلية الشراكة قبل البناء",
-            "description": "يقدم مالك الأرض والمطور والمستثمر مساهمات مختلفة، ويتوقع كل منهم عائداً مختلفاً. يساعد برايم ليكس في هيكلة الشراكة، وتحديد المساهمات وآلية اتخاذ القرار، والاستعداد للتأخير أو تعثر الاتفاق أو التخارج.",
-            "steps": [
-              "نوضح المساهمات والعوائد والمسؤوليات.",
-              "نقترح هيكلاً يناسب المشروع.",
-              "نصوغ الاتفاقية وأحكام التخارج."
-            ],
-            "cta": "خطط لمشروع مشترك"
-          },
-          {
-            "title": "التفاوض والتسوية",
-            "headline": "سوِّ الخلاف وحافظ على سير المشروع",
-            "description": "لا يحتاج كل خلاف إلى محكمة أو هيئة تحكيم. يقيّم برايم ليكس قوة موقف كل طرف، ويتفاوض نيابة عنك، ويوثق التسوية بأحكام مكتوبة وواضحة.",
-            "steps": [
-              "نقيّم المطالبات والأدلة.",
-              "نضع خطة التفاوض ونمثلك في المحادثات.",
-              "نصوغ اتفاقية التسوية."
-            ],
-            "cta": "ابحث عن تسوية"
-          },
-          {
-            "title": "دعم التحكيم والتقاضي",
-            "headline": "جهّز قضيتك من أول مستند",
-            "description": "إذا تعذرت التسوية، يساعد بند تسوية المنازعات في تحديد الجهة التي تنظر في القضية. يراجع برايم ليكس البند، وينظم الأدلة، وينسق مع الخبراء الفنيين، ويعد المذكرات للجهة المختصة.",
-            "steps": [
-              "نراجع بند المنازعات وما يلزم قبل رفع الدعوى.",
-              "ننظم الأدلة وتقارير الخبراء.",
-              "نعد المذكرات ونتابع الإجراءات."
-            ],
-            "cta": "ناقش قضيتك"
-          }
-        ]
+        "title": "إدارة العقد أثناء التنفيذ.",
+        "desc": "الإشعارات والأوامر التغييرية والتمديدات الزمنية."
+      },
+      {
+        "title": "المطالبات والنزاعات.",
+        "desc": "إعداد المطالبات والرد عليها، والتسوية الودية، والتحكيم والتقاضي."
+      },
+      {
+        "title": "عقود الباطن والتوريد.",
+        "desc": "نصيغها بما يتسق مع العقد الرئيسي."
       }
-    ]
+    ],
+    "audience": "",
+    "people": [],
+    "booking": "نشرح العقد للمهندس والمقاول بلغة عملية، لا بلغة قانونية معقدة."
   }
 }

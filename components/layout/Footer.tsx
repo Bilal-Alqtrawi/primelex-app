@@ -8,7 +8,7 @@ import { useLang } from "@/components/LanguageProvider";
 import {
   CONTACT_PATH,
   INSIGHTS_PATH,
-  PILLAR_SERVICES,
+  MAIN_SERVICES,
   servicePath,
 } from "@/lib/routes";
 
@@ -47,22 +47,11 @@ interface SiteFooterProps {
 
 export default function Footer({ registry }: SiteFooterProps) {
   const { home, href, t, lang } = useLang();
-  /** The services as listed on the live site, then the practice areas. Each has its own detail page. */
-  const links = [
-    ...t.footer.services.map((label) => ({ label, to: home + "#services" })),
-    {
-      label: t.service.registry,
-      to: href(servicePath("real-estate-registry")),
-    },
-    {
-      label: t.practice.pillars.construction.title,
-      to: href(servicePath(PILLAR_SERVICES.construction)),
-    },
-    {
-      label: t.practice.pillars.entry.title,
-      to: href(servicePath(PILLAR_SERVICES.entry)),
-    },
-  ];
+  const links = t.footer.services.map((label, index) => ({
+    label,
+    to: href(index < MAIN_SERVICES.length ? servicePath(MAIN_SERVICES[index]) :
+      index === 4 ? "/services#other" : "/services#registry"),
+  }));
   const brand = (
     <div className={`flex items-center gap-2.5 ${registry ? "mb-4" : "mb-10"}`}>
       <Logo className="size-8" />
@@ -106,7 +95,7 @@ export default function Footer({ registry }: SiteFooterProps) {
               >
                 {t.footer.about}
               </p>
-              <p className="mt-4 w-fit rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
+              <p className="mt-4 w-fit rounded-xl border border-border px-3 py-1.5 text-xs text-muted-foreground">
                 {t.footer.badge}
               </p>
               <ul className="mt-4 flex gap-2">
@@ -210,23 +199,9 @@ export default function Footer({ registry }: SiteFooterProps) {
                       +966 53 002 8660
                     </a>
                   </li>
-                  {registry ? (
-                    <li className="wrap-anywhere">
-                      <a
-                        href="mailto:advisory@primelexlawyers.com"
-                        className="hover:text-primary"
-                        dir="ltr"
-                      >
-                        advisory@primelexlawyers.com
-                      </a>
-                    </li>
-                  ) : (
-                    <li className="wrap-anywhere">
-                      <a href="mailto:info@primelexlawyers.com" dir="ltr">
-                        info@primelexlawyers.com
-                      </a>
-                    </li>
-                  )}
+                  <li className="wrap-anywhere">
+                    <a href="mailto:info@primelexlawyers.com" dir="ltr">info@primelexlawyers.com</a>
+                  </li>
                   <li>{t.footer.hours}</li>
                 </ul>
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -25,7 +26,7 @@ import styles from "./AboutPage.module.css";
 
 /** A rendering, until the firm supplies a photo of its office. */
 const PHOTO = "/registry-entrance.webp";
-/** Same order as `t.aboutPage.values.list`. */
+/** Same order as `t.why.reasons`. */
 const VALUE_ICONS: LucideIcon[] = [ShieldCheck, Crosshair, DoorOpen, Handshake];
 /** Same order as `t.aboutPage.licences.list`. */
 const LICENCE_ICONS: LucideIcon[] = [Landmark, BadgeCheck, FileBadge];
@@ -47,6 +48,7 @@ export default function AboutPage() {
         <Story />
         <VisionMission />
         <Values />
+        <Founder />
         <Licences />
         <ConsultCta />
       </main>
@@ -99,46 +101,35 @@ function Intro() {
 }
 
 function Story() {
-  const { title, paragraphs, quote, stats } = useLang().t.aboutPage.story;
-  const [lead, ...rest] = paragraphs;
-
+  const { title, text } = useLang().t.aboutPage.story;
   return (
     <section className="border-y border-border bg-card px-4 py-20 sm:px-6 sm:py-28">
-      <div className={container}>
-        <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <Reveal>
-            <h2 className={heading}>{title}</h2>
-          </Reveal>
-          <Reveal delay={80}>
-            <p className="text-xl font-medium leading-relaxed sm:text-2xl sm:leading-relaxed rtl:leading-loose">
-              {lead}
-            </p>
-            <div className="mt-8 grid gap-6 leading-relaxed text-muted-foreground sm:grid-cols-2 sm:gap-10">
-              {rest.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <blockquote className="mt-10 border-s-2 border-primary ps-6 text-lg font-medium leading-relaxed text-balance sm:text-xl">
-              {quote}
-            </blockquote>
-          </Reveal>
-        </div>
+      <div className={`${container} grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
+        <h2 className={heading}>{title}</h2>
+        <p className="text-xl leading-relaxed rtl:leading-loose">{text}</p>
+      </div>
+    </section>
+  );
+}
 
-        <dl className="mt-14 grid grid-cols-2 gap-3 sm:mt-20 sm:gap-5 lg:grid-cols-4">
-          {stats.map(({ value, suffix, label }, index) => (
-            <Reveal key={label} delay={index * 60}>
-              <div data-spotlight className="relative flex h-full flex-col-reverse justify-end gap-3 rounded-3xl border border-border bg-background p-5 transition-colors duration-300 hover:border-primary/50 sm:p-7">
-                <dt className="text-sm leading-snug text-muted-foreground">{label}</dt>
-                <dd className="text-3xl font-semibold leading-none tracking-tight tabular-nums whitespace-nowrap sm:text-5xl lg:text-[2.75rem]">
-                  <bdi dir="ltr" data-count>
-                    {value}
-                    <span className="text-primary">{suffix}</span>
-                  </bdi>
-                </dd>
-              </div>
-            </Reveal>
-          ))}
-        </dl>
+function Founder() {
+  const { t, href } = useLang();
+  const founder = t.aboutPage.founder;
+  return (
+    <section className="border-t border-border px-4 py-20 sm:px-6 sm:py-28">
+      <div className={`${container} grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
+        <div>
+          <p className="nash-eyebrow mb-4">{founder.role}</p>
+          <h2 className={heading}>{founder.name}</h2>
+          <p className="mt-6 leading-relaxed">{founder.areas}</p>
+          <p className="mt-4 text-muted-foreground">{founder.languages}</p>
+        </div>
+        <div className="space-y-5 text-lg leading-relaxed">
+          {founder.paragraphs.map(text => <p key={text}>{text}</p>)}
+          <Link className="inline-block font-semibold text-primary hover:underline" href={href(CONTACT_PATH)}>
+            {founder.cta}
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -150,7 +141,7 @@ function VisionMission() {
   return (
     <section className="px-4 py-20 sm:px-6 sm:py-28">
       <div className={`${container} grid gap-5 lg:grid-cols-2`}>
-        {[vision, mission].map(({ title, statement, detail }, index) => {
+        {[vision, mission].map(({ title, statement }, index) => {
           const dark = index === 0;
           return (
             <Reveal key={title} delay={index * 80}>
@@ -168,13 +159,6 @@ function VisionMission() {
                 <p className="mt-5 text-2xl font-semibold leading-snug tracking-tight text-balance rtl:leading-relaxed rtl:tracking-normal sm:text-3xl">
                   {statement}
                 </p>
-                <p
-                  className={`mt-auto pt-8 leading-relaxed ${
-                    dark ? "text-white/75" : "text-muted-foreground"
-                  }`}
-                >
-                  {detail}
-                </p>
               </article>
             </Reveal>
           );
@@ -185,7 +169,7 @@ function VisionMission() {
 }
 
 function Values() {
-  const { title, list } = useLang().t.aboutPage.values;
+  const { eyebrow: title, reasons: list } = useLang().t.why;
 
   return (
     <section className="px-4 pb-20 sm:px-6 sm:pb-28">
@@ -193,8 +177,8 @@ function Values() {
         <Reveal>
           <h2 className={heading}>{title}</h2>
         </Reveal>
-        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:mt-14 sm:gap-x-8 lg:grid-cols-4">
-          {list.map(({ name, desc }, index) => {
+        <ul className="mt-10 grid sm:grid-cols-2 gap-x-5 gap-y-10 sm:mt-14 sm:gap-x-8 lg:grid-cols-2">
+          {list.map(({ title: name, desc }, index) => {
             const Icon = VALUE_ICONS[index];
             return (
               <li key={name}>
