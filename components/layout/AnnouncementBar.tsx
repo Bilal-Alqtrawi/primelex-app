@@ -73,43 +73,65 @@ const CARS: { car: string; time: number; delay: number; back?: boolean }[] = [
   { car: "#fdba74", time: 11, delay: 7, back: true },
 ];
 
+/** The blinking windows blink in this many groups, each on a layer of its own. */
+const LIGHTS = [0, 1, 2];
+/** Four identical tiles fill the widest screens. */
+const TILES = [0, 1, 2, 3];
+
+/** The windows on the taller blocks: every third one, some of them lit and blinking. */
+const WINDOWS = BUILDINGS.flatMap(([x, width, height], building) =>
+  height <= 15
+    ? []
+    : Array.from({ length: Math.floor((height - 6) / 6) }, (_, row) =>
+        Array.from({ length: Math.floor((width - 2) / 5) }, (_, col) => ({
+          key: `${x}-${row}-${col}`,
+          x: x + 2 + col * 5,
+          y: 40 - height + 4 + row * 6,
+          shown: (building + row * 2 + col) % 3 === 0,
+          lit: (building + row + col) % 4 === 0,
+          group: (building * 7 + row * 3 + col) % LIGHTS.length,
+        })),
+      )
+        .flat()
+        .filter(({ shown }) => shown),
+);
+
+/** The lit windows of one group; the first also holds the glowing sphere of Al Faisaliah. */
+function LightsTile({ group }: { group: number }) {
+  return (
+    <svg viewBox="0 0 600 40" className={styles.tile} aria-hidden="true">
+      {WINDOWS.filter((item) => item.lit && item.group === group).map(({ key, x, y }) => (
+        <rect key={key} x={x} y={y} width={2} height={2} className={styles.lit} />
+      ))}
+      {group === 0 && (
+        <>
+          <circle cx={130} cy={20} r={5.5} className={styles.sphere} opacity={0.3} />
+          <circle cx={130} cy={20} r={3} className={styles.sphere} />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /** One tile of the Riyadh skyline, with Kingdom Centre and Al Faisaliah among the blocks. */
 function SkylineTile() {
   return (
     <svg viewBox="0 0 600 40" className={styles.tile} aria-hidden="true">
-      {BUILDINGS.map(([x, width, height], building) => (
-        <g key={x}>
-          <rect x={x} y={40 - height} width={width} height={height} className={styles.building} />
-          {/* A few windows on the taller blocks; some of them blink. */}
-          {height > 15 &&
-            Array.from({ length: Math.floor((height - 6) / 6) }, (_, row) =>
-              Array.from({ length: Math.floor((width - 2) / 5) }, (_, col) => {
-                if ((building + row * 2 + col) % 3 !== 0) return null;
-                const lit = (building + row + col) % 4 === 0;
-                return (
-                  <rect
-                    key={`${row}-${col}`}
-                    x={x + 2 + col * 5}
-                    y={40 - height + 4 + row * 6}
-                    width={2}
-                    height={2}
-                    className={lit ? styles.lit : styles.window}
-                    style={
-                      lit
-                        ? {
-                            animationDelay: `${((building * 7 + row * 3 + col) % 30) / 10}s`,
-                          }
-                        : undefined
-                    }
-                  />
-                );
-              }),
-            )}
-        </g>
+      {BUILDINGS.map(([x, width, height]) => (
+        <rect
+          key={x}
+          x={x}
+          y={40 - height}
+          width={width}
+          height={height}
+          className={styles.building}
+        />
       ))}
-      {/* Al Faisaliah: the pyramid with its glowing sphere. */}
+      {WINDOWS.filter(({ lit }) => !lit).map(({ key, x, y }) => (
+        <rect key={key} x={x} y={y} width={2} height={2} className={styles.window} />
+      ))}
+      {/* Al Faisaliah: the pyramid; its sphere is in LightsTile. */}
       <path d="M118 40 L130 5 L142 40 Z" className={styles.building} />
-      <circle cx={130} cy={20} r={3} className={styles.sphere} />
       {/* Kingdom Centre: the tall tower with the opening at the top. */}
       <path
         fillRule="evenodd"
@@ -164,10 +186,20 @@ export default function AnnouncementBar() {
           <div aria-hidden="true" className={styles.sweep} />
           <div aria-hidden="true" className={styles.skyline}>
             <div className={styles.track}>
-              <SkylineTile />
-              <SkylineTile />
-              <SkylineTile />
-              <SkylineTile />
+              {TILES.map((tile) => (
+                <SkylineTile key={tile} />
+              ))}
+              {LIGHTS.map((group) => (
+                <div
+                  key={group}
+                  className={styles.lights}
+                  style={{ animationDelay: `${-group * 1.1}s` }}
+                >
+                  {TILES.map((tile) => (
+                    <LightsTile key={tile} group={group} />
+                  ))}
+                </div>
+              ))}
             </div>
             <span className={styles.road} />
             {CARS.map(({ car, time, delay, back }) => (
@@ -208,7 +240,7 @@ export default function AnnouncementBar() {
                   </span>
                 )}
               </span>
-              <ul
+              {/*              <ul
                 aria-label={b.signsLabel}
                 className="hidden shrink-0 items-center gap-1.5 lg:flex"
               >
@@ -223,7 +255,7 @@ export default function AnnouncementBar() {
                     <span className="sr-only">{b.signs[index]}</span>
                   </li>
                 ))}
-              </ul>
+              </ul> */}
               <span
                 className={`${styles.badge} rounded-full px-3 py-1 font-semibold text-[#1c0f0a]`}
               >
@@ -233,7 +265,12 @@ export default function AnnouncementBar() {
                 href={href("/services/intellectual-property")}
                 className="group inline-flex items-center gap-1.5 font-semibold underline-offset-4 hover:underline decoration-[#fdba74]"
               >
-                <span className={styles.cta}>{b.cta}</span>
+                <span className={styles.cta}>
+                  {b.cta}
+                  <span aria-hidden="true" className={styles.glint}>
+                    <span>{b.cta}</span>
+                  </span>
+                </span>
                 <span className="inline-block rtl:-scale-x-100">
                   <span aria-hidden="true" className={styles.arrow}>
                     →

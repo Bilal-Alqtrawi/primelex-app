@@ -19,6 +19,7 @@ import {
   CalendarDays,
   ArrowUpRight,
   Check,
+  Ellipsis,
   Mail,
   MessageCircle,
 } from "lucide-react";
@@ -36,6 +37,7 @@ import type { ServiceSlug } from "@/lib/routes";
 import type { Catalogue, Overview, Service } from "@/lib/services";
 import { PRESENTATION } from "./presentation";
 import ExaminationFile from "./ExaminationFile";
+import HeroViewSwitcher, { useHeroView } from "./HeroViewSwitcher";
 import RegistryFeature from "./RegistryFeature";
 import styles from "./service.module.css";
 
@@ -438,18 +440,29 @@ const ServiceHero = memo(function ServiceHero({
   const words = data.title.split(" ");
   const split = lang === "ar" ? 1 : 2;
   const r = t.service;
+  const view = useHeroView();
+  const centered = view === "centered";
+  const { photo, itemIcons = [], typeIcons } = PRESENTATION[slug];
+  /** What the service covers, shown under the centered text in place of the photo. */
+  const highlights =
+    "items" in data
+      ? data.items.map(({ title }, i) => ({
+          label: title.replace(/\.$/, ""),
+          Icon: itemIcons[i] ?? Check,
+        }))
+      : data.types
+          .map((label, i) => ({ label, Icon: typeIcons[i] ?? Check }))
+          .filter(({ Icon }) => Icon !== Ellipsis);
   return (
-    <section className={styles.hero}>
+    <section className={centered ? `${styles.hero} ${styles.centered}` : styles.hero}>
       <div className={styles.photo} aria-hidden="true">
-        <div className={styles.city}>
-          <Image
-            src={PRESENTATION[slug].photo}
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 896px) 56vw, 100vw"
-          />
-        </div>
+        {centered ? (
+          <Logo className={styles.heroMark} />
+        ) : (
+          <div className={styles.city}>
+            <Image src={photo} alt="" fill preload sizes="(min-width: 896px) 56vw, 100vw" />
+          </div>
+        )}
       </div>
       <div className={`${container} ${styles.controls} flex items-center justify-between gap-3`}>
         <Breadcrumb
@@ -459,16 +472,19 @@ const ServiceHero = memo(function ServiceHero({
           ]}
           current={data.name ?? data.title}
         />
-        {standalone && (
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label={lang === "ar" ? "English" : "العربية"}
-            className="shrink-0 rounded-full border border-border bg-card px-4 py-2 text-sm"
-          >
-            {lang === "en" ? "AR" : "EN"}
-          </button>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          <HeroViewSwitcher view={view} />
+          {standalone && (
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={lang === "ar" ? "English" : "العربية"}
+              className="shrink-0 rounded-full border border-border bg-card px-4 py-2 text-sm"
+            >
+              {lang === "en" ? "AR" : "EN"}
+            </button>
+          )}
+        </div>
       </div>
       <div className={`${container} ${styles.heroContent}`}>
         <div className={styles.copy}>
@@ -478,7 +494,7 @@ const ServiceHero = memo(function ServiceHero({
             <span className="ltr:block">{words.slice(split).join(" ")}</span>
           </h1>
           <p className="my-6 leading-7 text-muted-foreground">{data.intro}</p>
-          <div className="flex flex-wrap gap-3">
+          <div className={`${styles.heroActions} flex flex-wrap gap-3`}>
             <button
               ref={heroButton}
               onClick={
@@ -512,6 +528,16 @@ const ServiceHero = memo(function ServiceHero({
               </a>
             )}
           </div>
+          {centered && highlights.length > 0 && (
+            <ul className={styles.highlights}>
+              {highlights.map(({ label, Icon }) => (
+                <li key={label}>
+                  <Icon aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
       <a href="#finder" aria-label={data.choose} className={styles.scrollCue}>

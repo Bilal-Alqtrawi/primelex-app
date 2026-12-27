@@ -50,6 +50,7 @@ export default function ExaminationFile() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span
                   aria-hidden="true"
+                  data-number={i + 1}
                   style={{ "--i": i, "--n": stages.length } as CSSProperties}
                   className={`${styles.node} grid size-[2.1rem] shrink-0 place-items-center rounded-full border border-primary bg-card text-xs font-semibold text-primary`}
                 >

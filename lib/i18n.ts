@@ -18,6 +18,7 @@ export const DICTIONARY = {
       read: "View service",
       insights: "Related insights",
       details: "View service details",
+      heroView: { label: "Header layout", photo: "With photo", centered: "Centered, no photo" },
       count: "{n} services",
       /** From 11 up: Arabic counts take the singular. */
       countMany: "{n} services",
@@ -376,8 +377,7 @@ export const DICTIONARY = {
       title: "From Riyadh to clients across the region and beyond",
       subtitle:
         "We work with clients in the Kingdom and abroad, entirely online when that suits them. Pick a location to see the work we do there.",
-      label: "Map linking the PrimeLex office to the cities and countries where our clients are",
-      hq: "PrimeLex",
+      label: "Globe marking the cities and countries where our clients are",
       tagline: "We serve every kind of client digitally",
       client: "OUR CLIENT IN",
       cta: "View the service",
@@ -418,6 +418,30 @@ export const DICTIONARY = {
           service: "Foreign market entry",
           note: "MISA licensing and company setup for Chinese manufacturers and technology firms.",
         },
+        {
+          short: "Morocco",
+          name: "Morocco",
+          service: "Foreign market entry",
+          note: "Company setup and investment licences for Moroccan firms expanding into the Kingdom.",
+        },
+        {
+          short: "Sudan",
+          name: "Sudan",
+          service: "Litigation",
+          note: "Commercial claims and disputes in Saudi courts for Sudanese business owners.",
+        },
+        {
+          short: "UK",
+          name: "United Kingdom",
+          service: "Intellectual property",
+          note: "Registering British brands with SAIP and enforcing them in the Saudi market.",
+        },
+        {
+          short: "India",
+          name: "India",
+          service: "Construction law",
+          note: "FIDIC contracts, claims and disputes for Indian contractors on Saudi projects.",
+        },
       ],
     },
     aboutPage: {
@@ -425,7 +449,7 @@ export const DICTIONARY = {
       statement: "International experience. Regulator-side knowledge.",
       intro:
         "PrimeLex Advisory is a digital Saudi law firm providing comprehensive legal services to business, led by intellectual property and followed by projects advisory, construction and FIDIC, real estate and litigation.",
-      photoAlt: "The PrimeLex sign at a building entrance, with the Riyadh skyline behind it",
+      photoAlt: "Illuminated PrimeLex sign on a building facade against the Riyadh skyline",
       story: {
         title: "International-firm standards, without the overheads",
         text: "We are a fully digital firm. Our time goes into the work itself, and clients see the difference in speed and fees. Every matter is handled directly by a licensed lawyer, with no intermediaries.",
@@ -671,6 +695,7 @@ export const DICTIONARY = {
       read: "عرض الخدمة",
       insights: "مقالات ذات صلة",
       details: "عرض تفاصيل الخدمة",
+      heroView: { label: "شكل الواجهة", photo: "مع صورة", centered: "في المنتصف بدون صورة" },
       count: "{n} خدمات",
       countMany: "{n} خدمة",
     },
@@ -1015,8 +1040,7 @@ export const DICTIONARY = {
       title: "من الرياض إلى عملائنا في المنطقة وخارجها",
       subtitle:
         "نعمل مع عملاء داخل المملكة وخارجها، وعن بُعد بالكامل متى ناسبهم ذلك. اختر موقعاً لترى ما ننجزه لعملائنا فيه.",
-      label: "خريطة تربط مكتب برايم ليكس بالمدن والدول التي يوجد فيها عملاؤنا",
-      hq: "برايم ليكس",
+      label: "كرة أرضية تحدد المدن والدول التي يوجد فيها عملاؤنا",
       tagline: "نقدم الخدمات رقمياً لجميع أنواع العملاء",
       client: "عميلنا في",
       cta: "اطّلع على الخدمة",
@@ -1057,6 +1081,30 @@ export const DICTIONARY = {
           service: "دخول السوق السعودي",
           note: "تراخيص MISA وتأسيس الشركات للمصنّعين وشركات التقنية الصينية.",
         },
+        {
+          short: "المغرب",
+          name: "المغرب",
+          service: "دخول السوق السعودي",
+          note: "تأسيس الشركات وتراخيص الاستثمار للشركات المغربية المتوسعة إلى المملكة.",
+        },
+        {
+          short: "السودان",
+          name: "السودان",
+          service: "التقاضي",
+          note: "المطالبات والنزاعات التجارية أمام المحاكم السعودية لأصحاب الأعمال السودانيين.",
+        },
+        {
+          short: "بريطانيا",
+          name: "المملكة المتحدة",
+          service: "الملكية الفكرية",
+          note: "تسجيل العلامات البريطانية لدى SAIP وحمايتها في السوق السعودي.",
+        },
+        {
+          short: "الهند",
+          name: "الهند",
+          service: "قانون الإنشاءات",
+          note: "عقود FIDIC ومطالباتها ونزاعاتها للمقاولين الهنود في مشاريع المملكة.",
+        },
       ],
     },
     aboutPage: {
@@ -1064,7 +1112,7 @@ export const DICTIONARY = {
       statement: "خبرة دولية، ومعرفة من داخل الجهة.",
       intro:
         "برايم ليكس للاستشارات مكتب محاماة سعودي رقمي، نقدّم من خلاله خدمات قانونية متكاملة لقطاع الأعمال، وفي مقدمتها الملكية الفكرية، تليها استشارات المشاريع والإنشاءات وعقود فيديك والعقارات والتقاضي.",
-      photoAlt: "شعار برايم ليكس على مدخل مبنى وخلفه أفق مدينة الرياض",
+      photoAlt: "شعار برايم ليكس المضاء على واجهة مبنى وخلفه أبراج الرياض",
       story: {
         title: "معايير المكاتب الدولية، دون تكاليفها",
         text: "مكتبنا رقمي بالكامل. نضع الوقت والجهد في العمل نفسه، ويصل هذا الفرق إلى العميل في السرعة والأتعاب. ويتولى كل ملف محامٍ مرخص مباشرة، دون وسطاء.",

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import type { ApiLogo } from "@/lib/api";
 import Reveal from "@/components/ui/Reveal";
@@ -10,13 +9,15 @@ import styles from "./TrustedBy.module.css";
 /**
  * Circuit lines framing the logo wall, as on nash.ai: dotted traces that turn at 45°, with a
  * light running along each one to a node. Drawn at a fixed size and centred on the rows, so
- * nothing stretches; the ends run off screen. Shown from md up.
+ * nothing stretches; the ends run off screen. Shown from md up. The lights are elements over the
+ * drawing, moved by the trace0 to trace3 keyframes in TrustedBy.module.css, which repeat these
+ * corners: change both together.
  */
-const TRACES: [string, number][] = [
-  ["M1000 4 H480 L444 40 V160 L480 196 H700", 5.5],
-  ["M1000 196 H1520 L1556 160 V40 L1520 4 H1300", 6.5],
-  ["M0 100 H444", 4.2],
-  ["M2000 100 H1556", 4.8],
+const TRACES = [
+  "M1000 4 H480 L444 40 V160 L480 196 H700",
+  "M1000 196 H1520 L1556 160 V40 L1520 4 H1300",
+  "M0 100 H444",
+  "M2000 100 H1556",
 ];
 const NODES = [
   [700, 196],
@@ -27,32 +28,26 @@ const NODES = [
 
 function Circuit() {
   return (
-    <svg aria-hidden="true" data-loop viewBox="0 0 2000 200" className={styles.circuit}>
-      {TRACES.map(([d], index) => (
-        <path key={index} d={d} className={styles.trace} />
-      ))}
-      {TRACES.map(([d, seconds], index) => (
-        <g
-          key={index}
-          style={
-            {
-              "--run": seconds + "s",
-              "--delay": -index * 1.4 + "s",
-            } as CSSProperties
-          }
-          className={styles.pulse}
-        >
-          <path d={d} pathLength={100} className={styles.halo} />
-          <path d={d} pathLength={100} className={styles.spark} />
-        </g>
+    <div aria-hidden="true" data-loop className={styles.circuit}>
+      <svg viewBox="0 0 2000 200">
+        {TRACES.map((d) => (
+          <path key={d} d={d} className={styles.trace} />
+        ))}
+        {NODES.map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="3.5" className={styles.node} />
+        ))}
+      </svg>
+      {TRACES.map((d) => (
+        <span key={d} className={styles.spark} />
       ))}
       {NODES.map(([x, y], index) => (
-        <g key={index} transform={`translate(${x} ${y})`}>
-          <circle r="4" className={styles.ring} style={{ animationDelay: index * 0.6 + "s" }} />
-          <circle r="3.5" className={styles.node} />
-        </g>
+        <span
+          key={x}
+          className={styles.ring}
+          style={{ left: x, top: y, animationDelay: index * 0.6 + "s" }}
+        />
       ))}
-    </svg>
+    </div>
   );
 }
 
@@ -60,7 +55,7 @@ function Circuit() {
 function Row({ logos, reverse = false }: { logos: ApiLogo[]; reverse?: boolean }) {
   const repeats = Math.ceil(8 / logos.length);
   return (
-    <div data-no-reveal aria-hidden={reverse || undefined} className={styles.row}>
+    <div data-loop data-no-reveal aria-hidden={reverse || undefined} className={styles.row}>
       <div className={`${styles.track} ${reverse ? styles.reverse : ""}`}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1 || undefined} className={styles.sequence}>

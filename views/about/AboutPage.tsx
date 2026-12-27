@@ -24,8 +24,7 @@ import Reveal from "@/components/ui/Reveal";
 import { ABOUT_PATH, CONTACT_PATH } from "@/lib/routes";
 import styles from "./AboutPage.module.css";
 
-/** A rendering, until the firm supplies a photo of its office. */
-const PHOTO = "/registry-entrance.webp";
+const PHOTO = "/registry-facade.webp";
 /** Same order as `t.why.reasons`. */
 const VALUE_ICONS: LucideIcon[] = [ShieldCheck, Crosshair, DoorOpen, Handshake];
 /** Same order as `t.aboutPage.licences.list`. */
@@ -90,7 +89,7 @@ function Intro() {
               fill
               preload
               sizes="(min-width: 640px) 560px, 125vw"
-              className="object-cover object-[37%_50%]"
+              className="object-cover"
             />
           </div>
           <div aria-hidden="true" className={styles.steps} />

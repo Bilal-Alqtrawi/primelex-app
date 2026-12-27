@@ -62,10 +62,13 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] rounded-full ambient-light" />
-        {/* Behind the text column, turning without a pause. */}
-        <Logo
-          className={`${styles.mark} absolute top-10 start-[-6rem] lg:start-[8%] size-[34rem] opacity-[0.045] text-primary`}
-        />
+        {/* Behind the text column, turning all the time it is on screen. */}
+        <div
+          data-loop
+          className={`${styles.mark} absolute top-10 start-[-6rem] lg:start-[8%] size-[34rem] opacity-[0.045]`}
+        >
+          <Logo className="size-full text-primary" />
+        </div>
       </div>
 
       <div
@@ -134,7 +137,7 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
             </Reveal>
 
             <Reveal delay={160}>
-              <p className="mt-6 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed text-muted-foreground lg:text-justify hyphens-auto">
+              <p className="mt-6 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed text-muted-foreground">
                 {t.hero.subtitle}
               </p>
             </Reveal>
@@ -213,45 +216,54 @@ export default function Hero({ onOpenConsult }: HeroSectionProps) {
         <HeroSkyline />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-linear-to-b from-transparent via-background/70 to-background"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-linear-to-b from-transparent via-background/40 to-background"
         />
       </div>
     </section>
   );
 }
 
-/** A clock face whose first two hours are shaded: the response promise, drawn rather than said. */
+/**
+ * A clock face whose first two hours are shaded: the response promise, drawn rather than said.
+ * The hand is an svg of its own: a part moving inside an svg makes the browser lay the page out
+ * again on every frame, a whole svg does not.
+ */
 function ResponseDial() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 48 48" className="size-12 shrink-0 text-primary">
-      <circle cx="24" cy="24" r="21" fill="var(--card)" stroke="currentColor" strokeOpacity=".35" />
-      {/* 12 to 2 o'clock: 60 degrees of the dial. */}
-      <path d="M24 24V6A18 18 0 0 1 39.6 15Z" fill="currentColor" fillOpacity=".18" />
-      {[0, 90, 180, 270].map((angle) => (
-        <path
-          key={angle}
-          d="M24 5.5V8.5"
+    <span data-loop aria-hidden="true" className="relative size-12 shrink-0 text-primary">
+      <svg viewBox="0 0 48 48" className="size-full">
+        <circle
+          cx="24"
+          cy="24"
+          r="21"
+          fill="var(--card)"
           stroke="currentColor"
+          strokeOpacity=".35"
+        />
+        {/* 12 to 2 o'clock: 60 degrees of the dial. */}
+        <path d="M24 24V6A18 18 0 0 1 39.6 15Z" fill="currentColor" fillOpacity=".18" />
+        {[0, 90, 180, 270].map((angle) => (
+          <path
+            key={angle}
+            d="M24 5.5V8.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            transform={`rotate(${angle} 24 24)`}
+          />
+        ))}
+        <path
+          d="M24 24L31 18"
+          stroke="currentColor"
+          strokeOpacity=".5"
           strokeWidth="1.6"
           strokeLinecap="round"
-          transform={`rotate(${angle} 24 24)`}
         />
-      ))}
-      <path
-        d="M24 24L31 18"
-        stroke="currentColor"
-        strokeOpacity=".5"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        className={styles.hand}
-        d="M24 24V9"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <circle cx="24" cy="24" r="2.2" fill="currentColor" />
-    </svg>
+      </svg>
+      <svg viewBox="0 0 48 48" className={`${styles.hand} absolute inset-0 size-full`}>
+        <path d="M24 24V9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="24" cy="24" r="2.2" fill="currentColor" />
+      </svg>
+    </span>
   );
 }
