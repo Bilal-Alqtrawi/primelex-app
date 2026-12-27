@@ -356,7 +356,7 @@ export default function ConsultForm({
           rel="noopener noreferrer"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-border py-3 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
         >
-          <CalendarDays size={16} aria-hidden="true" />
+          <CalendarDays className="size-4" aria-hidden="true" />
           {c.book}
         </a>
       </div>

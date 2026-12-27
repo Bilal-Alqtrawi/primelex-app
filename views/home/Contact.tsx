@@ -60,7 +60,7 @@ export default function Contact({ slug, page, formRef }: ContactProps) {
                     href={`https://wa.me/${number}`}
                     className="inline-flex items-center gap-1.5 text-sm text-primary"
                   >
-                    <MessageCircle size={16} />
+                    <MessageCircle className="size-4" />
                     {c.whatsapp}
                   </a>
                 </div>
@@ -90,9 +90,9 @@ export default function Contact({ slug, page, formRef }: ContactProps) {
           </div>
           <details className="mt-7 max-w-md">
             <summary className="flex items-center gap-2 text-sm font-medium">
-              <BadgeCheck className="text-primary" size={18} />
+              <BadgeCheck className="size-4.5 text-primary" />
               {c.credentials}
-              <ChevronDown size={16} />
+              <ChevronDown className="size-4" />
             </summary>
             <ul className="mt-3 ps-6 list-disc space-y-2 text-sm text-muted-foreground">
               {c.licences.map((item) => (

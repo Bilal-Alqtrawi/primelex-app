@@ -188,7 +188,7 @@ function OverviewPage({ slug, data }: { slug: ServiceSlug; data: Overview }) {
               onClick={consult}
             >
               {data.bookingCta}
-              <CalendarDays size={18} />
+              <CalendarDays className="size-4.5" />
             </button>
           </section>
         </div>
@@ -409,7 +409,7 @@ function CataloguePage({ slug, data }: { slug: ServiceSlug; data: Catalogue }) {
                 className={`${styles.action} ${styles.orbit}`}
                 onClick={() => consult(subject)}
               >
-                <CalendarDays size={18} />
+                <CalendarDays className="size-4.5" />
                 {data.bookingCta ?? t.footer.ctaBtn}
               </button>
             </div>
@@ -541,7 +541,7 @@ const ServiceHero = memo(function ServiceHero({
         </div>
       </div>
       <a href="#finder" aria-label={data.choose} className={styles.scrollCue}>
-        <ArrowDown size={18} strokeWidth={1.5} />
+        <ArrowDown className="size-4.5" strokeWidth={1.5} />
       </a>
     </section>
   );
@@ -591,7 +591,7 @@ const ServiceSearch = memo(function ServiceSearch({
         </span>
       </div>
       <label className={styles.search}>
-        <Search size={18} className="shrink-0" />
+        <Search className="size-4.5 shrink-0" />
         <input
           type="search"
           aria-label={r.search}
@@ -720,7 +720,7 @@ const ServiceInfo = memo(function ServiceInfo({
             className="inline-flex items-center gap-2 text-primary font-semibold"
           >
             {r.ask}
-            <ArrowUpRight size={18} className="rtl:-scale-x-100" />
+            <ArrowUpRight className="size-4.5 rtl:-scale-x-100" />
           </button>
         </div>
         <div>
@@ -756,7 +756,7 @@ const ServiceInfo = memo(function ServiceInfo({
             href={href("/insights?category=" + slug)}
           >
             {data.name}
-            <ArrowUpRight size={18} className="rtl:-scale-x-100" />
+            <ArrowUpRight className="size-4.5 rtl:-scale-x-100" />
           </Link>
         ) : (
           <div className={styles.insights}>
@@ -772,7 +772,7 @@ const ServiceInfo = memo(function ServiceInfo({
                   </span>
                   <span className="flex items-center gap-2 text-sm font-medium">
                     {r.read}
-                    <ArrowUpRight size={16} className="rtl:-scale-x-100" />
+                    <ArrowUpRight className="size-4 rtl:-scale-x-100" />
                   </span>
                 </span>
               </button>

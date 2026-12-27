@@ -136,6 +136,13 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Large screens and display boards: past 1536px wide the root size grows with the window, and
+     everything sized in rem grows with it, so the page keeps its laptop proportions. The height
+     holds it back on ultrawide screens. Size new things in rem, not px, or they stay small. */
+  html {
+    font-size: max(100%, min(100vw / 96, 100vh / 46));
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-primary/25 selection:text-foreground;
   }
@@ -169,10 +176,10 @@
   background-color: var(--background);
   background-image:
     radial-gradient(ellipse 70% 45% at 50% -10%, var(--brand-glow), transparent 70%),
-    radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    radial-gradient(var(--grid-dot) 0.0625rem, transparent 0.0625rem);
   background-size:
     100% 100%,
-    24px 24px;
+    1.5rem 1.5rem;
 }
 
 /* Highlighted CTA / featured card with PrimeLex orange rim glow */

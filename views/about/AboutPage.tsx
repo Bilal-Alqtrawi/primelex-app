@@ -88,7 +88,7 @@ function Intro() {
               alt={photoAlt}
               fill
               preload
-              sizes="(min-width: 640px) 560px, 125vw"
+              sizes="(min-width: 1536px) 37vw, (min-width: 640px) 560px, 125vw"
               className="object-cover"
             />
           </div>

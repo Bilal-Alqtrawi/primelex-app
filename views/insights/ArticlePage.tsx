@@ -62,7 +62,11 @@ export default function ArticlePage({
         </header>
 
         <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl border border-border sm:aspect-[21/9] sm:rounded-[2rem]">
-          <Cover article={article} preload sizes="(min-width: 1152px) 1104px, 100vw" />
+          <Cover
+            article={article}
+            preload
+            sizes="(min-width: 1536px) 72vw, (min-width: 1152px) 1104px, 100vw"
+          />
         </div>
 
         <div className="mt-12 grid items-start gap-12 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
