@@ -159,6 +159,7 @@ Extra motion in globals.css ("Extra motion" block): a light streak across `bg-pr
 
 - Paragraphs inherit alignment so English and Arabic keep natural word spacing. Preserve explicitly centered sections and avoid full justification.
 
+- Large screens and display boards: past 1536px wide the root font size grows with the window (`html` in the base layer of globals.css; the height limits it on ultrawide screens), so everything in rem keeps its laptop proportions. Size new things in rem, not px. Globe.tsx scales its canvas measures by `unit`; the announcement bar's skyline tile is at least a third of the window, so its loop always fills the width.
 - Logo cursor via `--cursor-logo` (globals.css). The SVG fill is baked per theme (dark, .light, .registry-theme); update the data URIs if the logo or primary colors change.
 - Motion respects reduced motion and continuous animations pause outside the viewport.
 - Tailwind v4: no config file, no `theme.extend`; add tokens in `@theme inline`.

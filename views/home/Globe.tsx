@@ -34,10 +34,10 @@ const RAD = Math.PI / 180;
 const TURN_MS = 1300;
 /** Globe radius as a share of the shorter side of the space under the mark. */
 const RADIUS = 0.47;
-/** Space above the globe for the PrimeLex mark, and where its arrows start, in pixels. */
+/** Space above the globe for the PrimeLex mark, and where its arrows start, in units (see unit). */
 const HEADROOM = 84;
 const ARROW_START = 62;
-/** Below this radius the names would cover each other, so only the active one shows. */
+/** Below this radius, in units, the names would cover each other, so only the active one shows. */
 const CROWDED = 190;
 /** Land stands this far above the ball, as a share of the radius. */
 const RELIEF = 1.022;
@@ -94,19 +94,22 @@ function projector({ lon, lat }: View) {
 const shadeAlpha = (shade: number) => 0.35 + (0.65 * (shade + 1)) / SHADES;
 
 /** Where the ball sits in a box of this size. */
-function placeBall(width: number, height: number) {
-  const room = height - HEADROOM;
-  return { radius: Math.min(width, room) * RADIUS, cx: width / 2, cy: HEADROOM + room / 2 };
+function placeBall(width: number, height: number, unit: number) {
+  const headroom = HEADROOM * unit;
+  const room = height - headroom;
+  return { radius: Math.min(width, room) * RADIUS, cx: width / 2, cy: headroom + room / 2 };
 }
 
 /** An arrow that leaves the mark and bows down to just short of a marker. */
-function arrow(startX: number, x: number, y: number, bow: number) {
+function arrow(startX: number, x: number, y: number, bow: number, unit: number) {
+  const startY = ARROW_START * unit;
+  const gap = 14 * unit;
   const controlX = (startX + x) / 2 + bow;
-  const controlY = ARROW_START + (y - ARROW_START) * 0.45;
+  const controlY = startY + (y - startY) * 0.45;
   const length = Math.hypot(x - controlX, y - controlY) || 1;
-  const endX = x - ((x - controlX) / length) * 14;
-  const endY = y - ((y - controlY) / length) * 14;
-  return `M${startX} ${ARROW_START} Q${controlX} ${controlY} ${endX} ${endY}`;
+  const endX = x - ((x - controlX) / length) * gap;
+  const endY = y - ((y - controlY) / length) * gap;
+  return `M${startX} ${startY} Q${controlX} ${controlY} ${endX} ${endY}`;
 }
 
 /**
@@ -124,6 +127,8 @@ export default function Globe({ spots, names, active, label, onPick, onGrab }: G
   const arrows = useRef<(SVGGElement | null)[]>([]);
   const view = useRef<View>(START);
   const seen = useRef(false);
+  /** One 16th of the root font size: 1 pixel, more on large screens, where the root size grows. */
+  const unit = useRef(1);
   const frame = useRef(0);
   const current = useRef(active);
   const draw = useRef<(moving?: boolean) => void>(() => {});
@@ -150,7 +155,7 @@ export default function Globe({ spots, names, active, label, onPick, onGrab }: G
 
     draw.current = (moving = false) => {
       if (!width) return;
-      const { radius, cx, cy } = placeBall(width, height);
+      const { radius, cx, cy } = placeBall(width, height, unit.current);
       const project = projector(view.current);
       const selected = spots[current.current].country;
       const { lon, lat } = view.current;
@@ -221,7 +226,7 @@ export default function Globe({ spots, names, active, label, onPick, onGrab }: G
         if (!link) return;
         link.style.opacity = opacity;
         link.style.visibility = visibility;
-        const d = arrow(cx, left, top, spot.bend * radius);
+        const d = arrow(cx, left, top, spot.bend * radius, unit.current);
         for (const path of link.children) path.setAttribute("d", d);
       });
     };
@@ -266,11 +271,12 @@ export default function Globe({ spots, names, active, label, onPick, onGrab }: G
       const ratio = Math.min(devicePixelRatio || 1, 2);
       width = node.clientWidth;
       height = node.clientHeight;
+      unit.current = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
       if (sphere.current) {
-        const { radius, cy } = placeBall(width, height);
+        const { radius, cy } = placeBall(width, height, unit.current);
         sphere.current.style.width = sphere.current.style.height = `${radius * 2}px`;
         sphere.current.style.top = `${cy}px`;
-        node.toggleAttribute("data-crowded", radius < CROWDED);
+        node.toggleAttribute("data-crowded", radius < CROWDED * unit.current);
       }
       surface.width = Math.round(width * ratio);
       surface.height = Math.round(height * ratio);
@@ -326,7 +332,11 @@ export default function Globe({ spots, names, active, label, onPick, onGrab }: G
         onPointerMove={(event) => {
           if (!drag.current || !box.current) return;
           const { x, y, from } = drag.current;
-          const { radius } = placeBall(box.current.clientWidth, box.current.clientHeight);
+          const { radius } = placeBall(
+            box.current.clientWidth,
+            box.current.clientHeight,
+            unit.current,
+          );
           const degrees = 1 / (radius * RAD);
           view.current = {
             lon: from.lon - (event.clientX - x) * degrees,
@@ -348,8 +358,8 @@ export default function Globe({ spots, names, active, label, onPick, onGrab }: G
             viewBox="-1 -1 12 12"
             refX="6"
             refY="5"
-            markerWidth="16"
-            markerHeight="16"
+            markerWidth="1rem"
+            markerHeight="1rem"
             markerUnits="userSpaceOnUse"
             orient="auto"
           >

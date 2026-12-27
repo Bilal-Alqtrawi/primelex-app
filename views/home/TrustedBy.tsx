@@ -44,7 +44,7 @@ function Circuit() {
         <span
           key={x}
           className={styles.ring}
-          style={{ left: x, top: y, animationDelay: index * 0.6 + "s" }}
+          style={{ left: `${x / 16}rem`, top: `${y / 16}rem`, animationDelay: index * 0.6 + "s" }}
         />
       ))}
     </div>

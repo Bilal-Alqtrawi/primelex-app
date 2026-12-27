@@ -222,7 +222,7 @@
 /* Sticky like on the homepage, so it starts below the announcement bar; the negative margin
    (its 1rem top margin plus its height) lets the hero photo run up behind it. */
 .page > header {
-  margin-bottom: calc(-1 * (1rem + var(--header-height, 58px)));
+  margin-bottom: calc(-1 * (1rem + var(--header-height, 3.625rem)));
 }
 @media (max-width: 39.999rem) {
   .page > header {

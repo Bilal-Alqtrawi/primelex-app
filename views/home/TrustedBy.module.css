@@ -22,10 +22,10 @@
     ),
     radial-gradient(
         circle,
-        color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
-        transparent 1.5px
+        color-mix(in srgb, var(--foreground) 14%, transparent) 0.0625rem,
+        transparent 0.09375rem
       )
-      0 0 / 22px 22px;
+      0 0 / 1.375rem 1.375rem;
   mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
 }
 
@@ -165,8 +165,8 @@
   top: 50%;
   left: 50%;
   z-index: -1;
-  width: 2000px;
-  height: 200px;
+  width: 125rem;
+  height: 12.5rem;
   translate: -50% -50%;
   overflow: visible;
   pointer-events: none;
@@ -194,21 +194,21 @@
 /* The light on a trace: its bright end is the point that follows the line. */
 .spark {
   position: absolute;
-  top: -1.5px;
-  left: -46px;
-  width: 46px;
-  height: 3px;
-  border-radius: 3px;
+  top: -0.09375rem;
+  left: -2.875rem;
+  width: 2.875rem;
+  height: 0.1875rem;
+  border-radius: 0.1875rem;
   background: linear-gradient(90deg, transparent, var(--primary));
-  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--primary) 30%, transparent);
+  box-shadow: 0 0 0.5rem 0.0625rem color-mix(in srgb, var(--primary) 30%, transparent);
   transform-origin: 100% 50%;
   opacity: 0;
 }
 .ring {
   position: absolute;
-  width: 9px;
-  height: 9px;
-  margin: -4.5px;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin: -0.28125rem;
   border-radius: 50%;
   background: color-mix(in srgb, var(--primary) 45%, transparent);
   opacity: 0;
@@ -217,82 +217,82 @@
 /* Corners of TRACES in TrustedBy.tsx */
 @keyframes trace0 {
   0% {
-    transform: translate(1000px, 4px) rotate(180deg);
+    transform: translate(62.5rem, 0.25rem) rotate(180deg);
   }
   54.1% {
-    transform: translate(480px, 4px) rotate(180deg);
+    transform: translate(30rem, 0.25rem) rotate(180deg);
   }
   55.1% {
-    transform: translate(480px, 4px) rotate(135deg);
+    transform: translate(30rem, 0.25rem) rotate(135deg);
   }
   59.4% {
-    transform: translate(444px, 40px) rotate(135deg);
+    transform: translate(27.75rem, 2.5rem) rotate(135deg);
   }
   60.4% {
-    transform: translate(444px, 40px) rotate(90deg);
+    transform: translate(27.75rem, 2.5rem) rotate(90deg);
   }
   71.8% {
-    transform: translate(444px, 160px) rotate(90deg);
+    transform: translate(27.75rem, 10rem) rotate(90deg);
   }
   72.8% {
-    transform: translate(444px, 160px) rotate(45deg);
+    transform: translate(27.75rem, 10rem) rotate(45deg);
   }
   77.1% {
-    transform: translate(480px, 196px) rotate(45deg);
+    transform: translate(30rem, 12.25rem) rotate(45deg);
   }
   78.1% {
-    transform: translate(480px, 196px) rotate(0deg);
+    transform: translate(30rem, 12.25rem) rotate(0deg);
   }
   100% {
-    transform: translate(700px, 196px) rotate(0deg);
+    transform: translate(43.75rem, 12.25rem) rotate(0deg);
   }
 }
 @keyframes trace1 {
   0% {
-    transform: translate(1000px, 196px) rotate(0deg);
+    transform: translate(62.5rem, 12.25rem) rotate(0deg);
   }
   54.1% {
-    transform: translate(1520px, 196px) rotate(0deg);
+    transform: translate(95rem, 12.25rem) rotate(0deg);
   }
   55.1% {
-    transform: translate(1520px, 196px) rotate(-45deg);
+    transform: translate(95rem, 12.25rem) rotate(-45deg);
   }
   59.4% {
-    transform: translate(1556px, 160px) rotate(-45deg);
+    transform: translate(97.25rem, 10rem) rotate(-45deg);
   }
   60.4% {
-    transform: translate(1556px, 160px) rotate(-90deg);
+    transform: translate(97.25rem, 10rem) rotate(-90deg);
   }
   71.8% {
-    transform: translate(1556px, 40px) rotate(-90deg);
+    transform: translate(97.25rem, 2.5rem) rotate(-90deg);
   }
   72.8% {
-    transform: translate(1556px, 40px) rotate(-135deg);
+    transform: translate(97.25rem, 2.5rem) rotate(-135deg);
   }
   77.1% {
-    transform: translate(1520px, 4px) rotate(-135deg);
+    transform: translate(95rem, 0.25rem) rotate(-135deg);
   }
   78.1% {
-    transform: translate(1520px, 4px) rotate(-180deg);
+    transform: translate(95rem, 0.25rem) rotate(-180deg);
   }
   100% {
-    transform: translate(1300px, 4px) rotate(-180deg);
+    transform: translate(81.25rem, 0.25rem) rotate(-180deg);
   }
 }
 @keyframes trace2 {
   0% {
-    transform: translate(0px, 100px) rotate(0deg);
+    transform: translate(0, 6.25rem) rotate(0deg);
   }
   100% {
-    transform: translate(444px, 100px) rotate(0deg);
+    transform: translate(27.75rem, 6.25rem) rotate(0deg);
   }
 }
 @keyframes trace3 {
   0% {
-    transform: translate(2000px, 100px) rotate(180deg);
+    transform: translate(125rem, 6.25rem) rotate(180deg);
   }
   100% {
-    transform: translate(1556px, 100px) rotate(180deg);
+    transform: translate(97.25rem, 6.25rem) rotate(180deg);
   }
 }
 @keyframes sparkFade {
