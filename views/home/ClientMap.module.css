@@ -1,224 +1,237 @@
-/* Client map (ClientMap.tsx). Looping effects run only while .frame has data-visible
+/* Client globe (ClientMap.tsx and Globe.tsx). The ping and the light on
+   the active arrow run only while .frame has data-visible
    (set by SiteMotion through data-loop), and stop under [data-lite] and reduced motion. */
 
 .frame {
-  min-height: 100%;
-}
-
-.map {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  font-family: inherit;
-}
-
-.gridDot {
-  fill: color-mix(in srgb, var(--foreground) 14%, transparent);
+  display: flex;
+  flex-direction: column;
 }
 
 .globe {
-  fill: none;
-  stroke: color-mix(in srgb, var(--foreground) 12%, transparent);
-  stroke-width: 1.5;
-  stroke-dasharray: 2 6;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: min(88vw + 5rem, 38rem);
 }
 
-/* Lines hanging from the mark to each pin */
-.route,
-.comet {
+/* The ball; Globe.tsx sets its size and place. Lit from the top left, shaded at the far edge */
+.sphere {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at 34% 26%,
+    color-mix(in srgb, var(--foreground) 4%, #fff) 0%,
+    color-mix(in srgb, var(--primary) 4%, #f6f5f3) 38%,
+    color-mix(in srgb, var(--primary) 12%, #dedbd8) 78%,
+    color-mix(in srgb, var(--primary) 30%, #b5b0ac) 100%
+  );
+  box-shadow:
+    inset 0 0 1.5rem color-mix(in srgb, var(--primary) 22%, transparent),
+    0 0 3.5rem color-mix(in srgb, var(--primary) 22%, transparent),
+    0 2.25rem 3rem -1.5rem rgb(0 0 0 / 32%);
+}
+:global(html:not(.light)) .sphere {
+  background: radial-gradient(
+    circle at 34% 26%,
+    #3a4256 0%,
+    #1d2230 38%,
+    #0d1018 78%,
+    color-mix(in srgb, var(--primary) 20%, #05070b) 100%
+  );
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* Swiping up or down on a phone still scrolls the page */
+  touch-action: pan-y;
+}
+.canvas:active {
+  cursor: grabbing;
+}
+
+/* Arrows from the mark to every location */
+.arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.arrowHead {
+  stroke: var(--background);
+  stroke-width: 1;
+  fill: var(--primary);
+}
+.line,
+.light {
   fill: none;
+  stroke: var(--primary);
   stroke-linecap: round;
 }
-.route {
-  stroke: color-mix(in srgb, var(--primary) 34%, transparent);
+.line {
   stroke-width: 1.5;
-  stroke-dasharray: 100;
-  transition:
-    stroke 0.4s ease,
-    stroke-width 0.4s ease;
-}
-.comet {
-  stroke: var(--primary);
-  stroke-width: 3;
-  stroke-dasharray: 9 91;
   opacity: 0.55;
-  filter: drop-shadow(0 0 4px var(--primary));
   transition:
-    opacity 0.4s ease,
-    stroke-width 0.4s ease;
+    opacity 0.35s ease,
+    stroke-width 0.35s ease;
 }
-.link[data-active] .route {
-  stroke: var(--primary);
-  stroke-width: 2.5;
-}
-.link[data-active] .comet {
-  opacity: 1;
-  stroke-width: 4;
-}
-
-/* Pins */
-.spot {
-  cursor: pointer;
-}
-.hit {
-  fill: transparent;
-}
-.shadow {
-  fill: color-mix(in srgb, var(--foreground) 22%, transparent);
-}
-.pin {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.pinBody {
-  fill: var(--background);
-  stroke: var(--primary);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  transition: fill 0.35s ease;
-}
-.pinDot {
-  fill: var(--primary);
-  transition: fill 0.35s ease;
-}
-.ping {
-  fill: var(--primary);
+.light {
+  stroke-width: 5;
+  stroke-dasharray: 8 92;
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
 }
-.label {
-  fill: var(--foreground);
-  font-size: 13px;
-  font-weight: 600;
-  opacity: 0.75;
-  paint-order: stroke;
-  stroke: var(--background);
-  stroke-width: 4px;
-  stroke-linejoin: round;
-  transition: opacity 0.3s ease;
-}
-.spot[data-active] .pin,
-.spot:hover .pin {
-  transform: scale(1.25);
-}
-.spot[data-active] .pinBody,
-.spot:hover .pinBody {
-  fill: var(--primary);
-}
-.spot[data-active] .pinDot,
-.spot:hover .pinDot {
-  fill: var(--background);
-}
-.spot[data-active] .label {
+.arrow[data-active] .line {
+  stroke-width: 3;
   opacity: 1;
-  fill: var(--primary);
 }
 
-/* The PrimeLex mark */
-.hqBase {
-  fill: var(--background);
-  stroke: var(--primary);
-  stroke-width: 2;
+/* The PrimeLex mark above the globe */
+.mark {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  padding: 9px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--primary) 30%, transparent);
+  pointer-events: none;
 }
-.hqMark {
+.mark svg {
+  display: block;
   fill: var(--logo-mark, var(--primary));
 }
-.hqLabel {
-  fill: var(--foreground);
-  font-size: 16px;
-  font-weight: 700;
-  paint-order: stroke;
-  stroke: var(--background);
-  stroke-width: 4px;
+
+/* Zero-size anchor on the location; Globe.tsx moves it */
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  cursor: pointer;
+  visibility: hidden;
 }
-.radar {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 1.5;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
+.marker[data-active] {
+  z-index: 1;
 }
 
-@keyframes draw {
-  from {
-    stroke-dashoffset: 100;
+.dot,
+.ping {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+}
+.dot {
+  background: var(--background);
+  border: 3px solid var(--primary);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease;
+}
+.marker:hover .dot {
+  transform: scale(1.25);
+}
+.marker[data-active] .dot {
+  background: var(--primary);
+  border-color: var(--background);
+  box-shadow: 0 0 0 2px var(--primary);
+  transform: scale(1.3);
+}
+.ping {
+  background: var(--primary);
+  opacity: 0;
+}
+
+.name {
+  position: absolute;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+.globe[data-crowded] .marker:not([data-active]) .name {
+  display: none;
+}
+.marker[data-active] .name {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+/* Beside the arrow, which comes down from above */
+.marker[data-side="top"] .name {
+  bottom: 10px;
+  left: 8px;
+}
+.marker[data-side="bottom"] .name {
+  top: 12px;
+  left: 0;
+  transform: translateX(-50%);
+}
+.marker[data-side="left"] .name {
+  right: 12px;
+  top: 0;
+  transform: translateY(-50%);
+}
+.marker[data-side="right"] .name {
+  left: 12px;
+  top: 0;
+  transform: translateY(-50%);
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4.5);
   }
 }
+
+/* Once per chosen location: a moving dash repaints the arrows, so it must not loop. */
 @keyframes travel {
   from {
     stroke-dashoffset: 100;
+    opacity: 0.6;
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes ping {
-  0% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(4);
-  }
-}
-@keyframes radar {
-  0% {
-    opacity: 0.7;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(5);
-  }
-}
-@keyframes breathe {
-  50% {
-    opacity: 0.65;
+    opacity: 0.6;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .frame[data-visible] .route {
-    animation: draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  .frame[data-visible] .arrow[data-active] .light {
+    animation: travel 1.6s ease-in-out 0.5s;
   }
-  .comet {
-    animation: travel 3.2s linear infinite;
-  }
-  .ping {
-    animation: ping 2.4s ease-out infinite;
-  }
-  .radar {
-    animation: radar 3.3s ease-out infinite;
-  }
-  .glow {
-    animation: breathe 6s ease-in-out infinite;
-  }
-
-  .frame:not([data-visible]) :is(.comet, .ping, .radar, .glow) {
-    animation-play-state: paused;
+  .frame[data-visible] .marker[data-active] .ping {
+    animation: ping 2s ease-out infinite;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .comet,
-  .link[data-active] .comet {
-    opacity: 0;
-  }
-  .pin {
-    transition: none;
-  }
-}
-
-/* Weak devices: a still map with every line drawn. */
-:global([data-lite]) .frame :is(.route, .comet, .ping, .radar, .glow) {
+:global([data-lite]) .frame .marker[data-active] .ping,
+:global([data-lite]) .frame .arrow[data-active] .light {
   animation: none;
-}
-:global([data-lite]) .comet,
-:global([data-lite]) .link[data-active] .comet {
   opacity: 0;
 }

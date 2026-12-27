@@ -26,6 +26,20 @@
   }
 }
 .node {
+  position: relative;
+}
+/* The lit state lies over the node and only its opacity changes, so nothing is repainted. */
+.node::after {
+  content: attr(data-number);
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 0 18px var(--brand-glow);
+  opacity: 0;
   /* The light's centre runs from -15% to 117% of the track: reach stage i when it passes it. */
   animation: lit var(--run) linear calc(var(--run) * (var(--i) / (var(--n) - 1) + 0.15) / 1.32)
     infinite;
@@ -33,31 +47,27 @@
 @keyframes lit {
   0%,
   22% {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    box-shadow: 0 0 18px var(--brand-glow);
+    opacity: 1;
   }
   30%,
   100% {
-    background: var(--card);
-    color: var(--primary);
-    box-shadow: none;
+    opacity: 0;
   }
 }
 .file:not([data-visible]) .track::after {
   animation-play-state: paused;
 }
-.file:not([data-visible]) .node {
+.file:not([data-visible]) .node::after {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .track::after,
-  .node {
+  .node::after {
     animation: none;
   }
 }
 :global([data-lite]) .track::after,
-:global([data-lite]) .node {
+:global([data-lite]) .node::after {
   animation: none;
 }

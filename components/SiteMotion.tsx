@@ -50,10 +50,20 @@ export default function SiteMotion() {
       }
     });
 
-    const watch = (node: Element) => {
+    // Loops start a little before they scroll into view, so nobody sees them standing still.
+    const loops = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          target.toggleAttribute("data-visible", isIntersecting);
+        }
+      },
+      { rootMargin: "80px" },
+    );
+
+    const watch = (node: Element, by = observer) => {
       if (seen.has(node)) return;
       seen.add(node);
-      observer.observe(node);
+      by.observe(node);
     };
 
     const scan = () => {
@@ -71,9 +81,9 @@ export default function SiteMotion() {
         for (const node of document.querySelectorAll("[data-reveal]")) {
           if (!node.closest("main > section:first-child")) watch(node);
         }
-        document.querySelectorAll("[data-count]").forEach(watch);
+        document.querySelectorAll("[data-count]").forEach((node) => watch(node));
       }
-      document.querySelectorAll(LOOPS).forEach(watch);
+      document.querySelectorAll(LOOPS).forEach((node) => watch(node, loops));
     };
 
     let frame = 0;
@@ -115,6 +125,7 @@ export default function SiteMotion() {
       clearTimeout(idle);
       mutations.disconnect();
       observer.disconnect();
+      loops.disconnect();
       document.removeEventListener("pointermove", move);
     };
   }, []);

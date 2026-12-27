@@ -4,8 +4,10 @@
 .skyline {
   --sweep: 11s;
   position: relative;
-  /* The canvas's own proportions (1200 × 260), so no tower top is cut off on wide screens. */
-  height: clamp(9rem, 21.6vw, 21rem);
+  /* Crop only the outer neighbourhoods on phones. Keep the bridge in view on wide screens. */
+  max-width: 96rem;
+  margin-inline: auto;
+  height: min(43vw, max(11rem, 21.67vw), 20.8rem);
   color: var(--foreground);
   pointer-events: none;
   /* The beam comes from the mark at the start side: mirror the scene for right-to-left pages. */
@@ -87,36 +89,38 @@
   position: absolute;
   top: 0.5rem;
   left: 1.5%;
-  width: 2.75rem;
+  width: clamp(1.5rem, 5vw, 2.75rem);
   aspect-ratio: 1;
   color: var(--primary);
-  filter: drop-shadow(0 0 14px var(--brand-glow));
-  animation:
-    flare var(--sweep) ease-out infinite,
-    turn 18s linear infinite;
+  border-radius: 50%;
+  box-shadow: 0 0 22px 2px var(--brand-glow);
+  animation: flare var(--sweep) ease-out infinite;
+}
+.beacon > svg {
+  animation: turn 18s linear infinite;
 }
 @keyframes flare {
   0%,
   100% {
     opacity: 0.55;
-    scale: 0.92;
+    transform: scale(0.92);
   }
   4% {
     opacity: 1;
-    scale: 1.08;
+    transform: scale(1.08);
   }
   30% {
     opacity: 0.7;
-    scale: 1;
+    transform: scale(1);
   }
 }
 @keyframes turn {
   to {
-    rotate: 360deg;
+    transform: rotate(360deg);
   }
 }
 
-.skyline:not([data-visible]) :is(.window, .lit, .ray, .beacon) {
+.skyline:not([data-visible]) :is(.window, .lit, .ray, .beacon, .beacon > svg) {
   animation-play-state: paused;
 }
 /* Still states: the beam rests on the Kingdom Centre. */
@@ -124,7 +128,8 @@
   .window,
   .lit,
   .ray,
-  .beacon {
+  .beacon,
+  .beacon > svg {
     animation: none;
   }
   .window {
@@ -140,7 +145,8 @@
 :global([data-lite]) .window,
 :global([data-lite]) .lit,
 :global([data-lite]) .ray,
-:global([data-lite]) .beacon {
+:global([data-lite]) .beacon,
+:global([data-lite]) .beacon > svg {
   animation: none;
 }
 :global([data-lite]) .window {

@@ -67,17 +67,16 @@
     transform: translateY(0.3em) scale(0.92);
   }
 }
+/* No blur here: this one never ends, and blurring letters repaints them on every frame. */
 @keyframes wave {
   0%,
   12%,
   100% {
     opacity: 1;
-    filter: blur(0);
     transform: none;
   }
   5% {
     opacity: 0.25;
-    filter: blur(5px);
     transform: translateY(0.12em) scale(0.96);
   }
 }
